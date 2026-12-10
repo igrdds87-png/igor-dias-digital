@@ -64,7 +64,8 @@ export const siteConfig: SiteConfig = {
   },
   contact: {
     email: cleanEnv(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
-    whatsappNumber: cleanEnv(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER),
+    whatsappNumber:
+      cleanEnv(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) ?? "5596992089782",
     whatsappDefaultMessage:
       "Olá, Igor! Visitei o site da IGOR DIAS DIGITAL e gostaria de conversar sobre um projeto.",
     formEndpoint: cleanEnv(process.env.NEXT_PUBLIC_CONTACT_ENDPOINT),

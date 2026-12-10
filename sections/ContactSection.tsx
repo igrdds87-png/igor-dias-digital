@@ -324,7 +324,9 @@ export function ContactSection({
                         ? "Enviar solicitação"
                         : hasEmail
                           ? "Preparar envio por e-mail"
-                          : "Gerar resumo da solicitação"}
+                          : whatsappBaseUrl
+                            ? "Preparar solicitação para WhatsApp"
+                            : "Gerar resumo da solicitação"}
                   </span>
                 </button>
 
@@ -354,28 +356,41 @@ export function ContactSection({
                     <p className="text-xs font-semibold text-[#17191C]">
                       Resumo da solicitação pronto
                     </p>
-                    <button
-                      type="button"
-                      onClick={handleCopyBrief}
-                      className="inline-flex items-center gap-1.5 border border-[#17191C] bg-[#17191C] px-3 py-1.5 text-[11px] font-medium text-[#F4F2ED] hover:bg-[#A58D68] hover:border-[#A58D68] transition-colors"
-                    >
-                      {copiedBrief ? (
-                        <>
-                          <Check className="h-3 w-3" />
-                          <span>Copiado</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3 w-3" />
-                          <span>Copiar resumo</span>
-                        </>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {dynamicWhatsAppUrl && (
+                        <a
+                          href={dynamicWhatsAppUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 border border-[#A58D68] bg-[#A58D68] px-3 py-1.5 text-[11px] font-medium text-[#FFFFFF] hover:bg-[#17191C] hover:border-[#17191C] transition-colors"
+                        >
+                          <MessageSquare className="h-3 w-3" />
+                          <span>Enviar pelo WhatsApp</span>
+                        </a>
                       )}
-                    </button>
+                      <button
+                        type="button"
+                        onClick={handleCopyBrief}
+                        className="inline-flex items-center gap-1.5 border border-[#17191C] bg-[#17191C] px-3 py-1.5 text-[11px] font-medium text-[#F4F2ED] hover:bg-[#A58D68] hover:border-[#A58D68] transition-colors"
+                      >
+                        {copiedBrief ? (
+                          <>
+                            <Check className="h-3 w-3" />
+                            <span>Copiado</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3 w-3" />
+                            <span>Copiar resumo</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                   <pre className="whitespace-pre-wrap break-words bg-[#FAF9F6] border border-[#DFDBD2] p-3.5 font-sans text-xs leading-relaxed text-[#17191C]">
                     {composedBrief}
                   </pre>
-                  {!hasEndpoint && !hasEmail && (
+                  {!hasEndpoint && !hasEmail && !whatsappBaseUrl && (
                     <p className="text-[11px] text-[#777873]">
                       O envio automático ainda não foi vinculado a um e-mail ou
                       endpoint. Copie este resumo para encaminhar pelo seu canal
