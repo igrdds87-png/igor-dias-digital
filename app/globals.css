@@ -1,26 +1,266 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "../styles/design-tokens.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-muted: var(--bg-surface-muted);
+  --color-obsidian: var(--bg-dark);
+  --color-obsidian-elevated: var(--bg-dark-elevated);
+  --color-graphite: var(--text-primary);
+  --color-stone-muted: var(--text-secondary);
+  --color-bronze: var(--accent-bronze);
+  --color-bronze-deep: var(--accent-bronze-deep);
+  --color-bronze-light: var(--accent-bronze-light);
+  --color-hairline: var(--border-light);
+  --color-hairline-dark: var(--border-dark);
+
+  --font-display: var(--font-sora), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-sora), system-ui, -apple-system, sans-serif;
+  }
+
+  ::selection {
+    background-color: rgba(165, 141, 104, 0.28);
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-bronze);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Editorial utilities */
+.editorial-container {
+  width: 100%;
+  max-width: 1360px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 4vw, 3.5rem);
+  padding-right: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.hairline-rule {
+  height: 1px;
+  background-color: var(--border-light);
+}
+
+.hairline-rule-dark {
+  height: 1px;
+  background-color: var(--border-dark);
+}
+
+.eyebrow-label {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Subtle paper/stone atmospheric texture for editorial depth */
+.surface-grain {
+  background-image: radial-gradient(
+    rgba(23, 25, 28, 0.03) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+/* Editorial underline link animation */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-editorial);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Button magnetic/wipe microinteraction */
+.btn-editorial-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background-color: var(--text-primary);
+  color: var(--bg-canvas);
+  padding: 0.95rem 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--text-primary);
+  overflow: hidden;
+  transition:
+    background-color 0.35s var(--ease-editorial),
+    border-color 0.35s var(--ease-editorial),
+    color 0.35s var(--ease-editorial),
+    transform 0.25s var(--ease-snappy);
+}
+
+.btn-editorial-primary:hover {
+  background-color: var(--accent-bronze);
+  border-color: var(--accent-bronze);
+  color: #ffffff;
+}
+
+.btn-editorial-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-editorial-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background-color: transparent;
+  color: var(--text-primary);
+  padding: 0.95rem 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--border-light-strong);
+  transition:
+    border-color 0.35s var(--ease-editorial),
+    background-color 0.35s var(--ease-editorial),
+    color 0.35s var(--ease-editorial),
+    transform 0.25s var(--ease-snappy);
+}
+
+.btn-editorial-secondary:hover {
+  border-color: var(--text-primary);
+  background-color: var(--bg-surface);
+}
+
+.btn-editorial-secondary:active {
+  transform: translateY(1px);
+}
+
+.btn-editorial-dark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background-color: var(--accent-bronze);
+  color: #ffffff;
+  padding: 0.95rem 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--accent-bronze);
+  transition:
+    background-color 0.35s var(--ease-editorial),
+    border-color 0.35s var(--ease-editorial),
+    transform 0.25s var(--ease-snappy);
+}
+
+.btn-editorial-dark:hover {
+  background-color: var(--accent-bronze-light);
+  border-color: var(--accent-bronze-light);
+  color: var(--bg-dark);
+}
+
+/* Custom subtle scrollbars inside interactive demos */
+.demo-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.demo-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.demo-scroll::-webkit-scrollbar-thumb {
+  background: rgba(165, 141, 104, 0.35);
+}
+
+/* Bag add micro-animation */
+@keyframes bagPop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-bag-pop {
+  animation: bagPop 0.42s var(--ease-editorial);
+}
+
+@keyframes subtleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: subtleFadeUp 0.35s var(--ease-editorial) forwards;
+}
+
+/* Strict prefers-reduced-motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
