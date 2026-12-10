@@ -1,39 +1,44 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 export default function NotFound() {
   return (
     <main
       id="conteudo-principal"
-      className="min-h-[82vh] flex items-center bg-[#F4F2ED] pt-24 pb-20"
+      className="section-shell"
+      style={{
+        minHeight: "calc(100svh - 164px)",
+        display: "flex",
+        alignItems: "center",
+        paddingTop: 64,
+        paddingBottom: 64,
+      }}
     >
-      <div className="editorial-container">
-        <div className="max-w-2xl space-y-6">
-          <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#A58D68]">
-            Erro 404 · Página não encontrada
-          </p>
-          <h1 className="font-display text-4xl sm:text-6xl font-medium tracking-[-0.035em] text-[#17191C] leading-[1.06]">
-            Este endereço não existe no estúdio.
-          </h1>
-          <p className="text-base leading-relaxed text-[#777873]">
-            O conteúdo procurado pode ter sido movido ou o endereço digitado
-            está incorreto. Você pode retornar à página inicial ou explorar os
-            projetos publicados.
-          </p>
-
-          <div className="pt-4 flex flex-wrap items-center gap-4">
-            <Link href="/" className="btn-editorial-primary">
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>Voltar ao início</span>
-            </Link>
-            <Link href="/#projetos" className="btn-editorial-secondary">
-              <span>Ver projetos</span>
-              <ArrowUpRight
-                className="h-4 w-4 text-[#A58D68]"
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
+      <div style={{ maxWidth: 680 }}>
+        <p className="eyebrow">
+          <span className="eyebrow-line" aria-hidden="true" /> ERRO 404 · PÁGINA
+          NÃO ENCONTRADA
+        </p>
+        <h1
+          style={{
+            fontSize: "clamp(42px, 6vw, 76px)",
+            lineHeight: 1.04,
+            letterSpacing: "-0.06em",
+            margin: "22px 0 18px",
+          }}
+        >
+          Este endereço não existe no estúdio.
+        </h1>
+        <p className="hero-lead">
+          O conteúdo procurado pode ter sido movido ou o endereço digitado está
+          incorreto. Volte à página inicial ou explore os projetos publicados.
+        </p>
+        <div className="hero-actions">
+          <Link href="/" className="button button-bright">
+            Voltar ao início <span aria-hidden="true">←</span>
+          </Link>
+          <Link href="/#projetos" className="button button-quiet">
+            Explorar projetos <span aria-hidden="true">↗</span>
+          </Link>
         </div>
       </div>
     </main>

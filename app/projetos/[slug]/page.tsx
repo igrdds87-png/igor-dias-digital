@@ -30,19 +30,11 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${project.name} — ${project.category}`,
-    description: project.shortDescription,
+    title: `${project.title} — ${project.subtitle}`,
+    description: project.description,
     openGraph: {
-      title: `${project.name} | IGOR DIAS DIGITAL`,
-      description: project.shortDescription,
-      images: [
-        {
-          url: project.coverImage,
-          width: 1200,
-          height: 675,
-          alt: project.coverAlt,
-        },
-      ],
+      title: `${project.title} | IGOR DIAS DIGITAL`,
+      description: project.description,
     },
   };
 }

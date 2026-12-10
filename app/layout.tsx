@@ -1,28 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Sora } from "next/font/google";
+import { DM_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
-import { Navbar } from "@/components/Navbar";
+import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { OpeningReveal } from "@/components/OpeningReveal";
-import { EditorialCursor } from "@/components/EditorialCursor";
 
-const sora = Sora({
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sora",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-manrope",
   display: "swap",
 });
 
-const inter = Inter({
+const dmMono = DM_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
+  weight: ["400", "500"],
+  variable: "--font-dm-mono",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#F4F2ED",
+  themeColor: "#0b0d0c",
   width: "device-width",
   initialScale: 1,
 };
@@ -30,10 +28,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.seo.siteUrl),
   title: {
-    default: siteConfig.seo.defaultTitle,
-    template: siteConfig.seo.titleTemplate,
+    default: "IGOR DIAS DIGITAL — Sistemas que resolvem",
+    template: "%s | IGOR DIAS DIGITAL",
   },
-  description: siteConfig.seo.description,
+  description:
+    "IGOR DIAS DIGITAL — sistemas, automações e experiências digitais criadas a partir de problemas reais.",
   applicationName: siteConfig.brand.name,
   authors: [{ name: siteConfig.brand.owner }],
   creator: siteConfig.brand.owner,
@@ -42,22 +41,15 @@ export const metadata: Metadata = {
     locale: siteConfig.seo.locale,
     url: siteConfig.seo.siteUrl,
     siteName: siteConfig.brand.name,
-    title: siteConfig.seo.defaultTitle,
-    description: siteConfig.seo.description,
-    images: [
-      {
-        url: "/images/meridian-cover.jpg",
-        width: 1200,
-        height: 675,
-        alt: "IGOR DIAS DIGITAL — Software, Automação e Experiências Digitais",
-      },
-    ],
+    title: "IGOR DIAS DIGITAL — Sistemas que resolvem",
+    description:
+      "Sistemas, automações e experiências digitais que nascem de necessidades concretas — e chegam a soluções que funcionam.",
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.seo.defaultTitle,
-    description: siteConfig.seo.description,
-    images: ["/images/meridian-cover.jpg"],
+    title: "IGOR DIAS DIGITAL — Sistemas que resolvem",
+    description:
+      "Sistemas, automações e experiências digitais criadas a partir de problemas reais.",
   },
   robots: {
     index: true,
@@ -71,18 +63,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${sora.variable} ${inter.variable}`}>
-      <body className="min-h-screen flex flex-col bg-[#F4F2ED] text-[#17191C] antialiased">
+    <html lang="pt-BR" className={`${manrope.variable} ${dmMono.variable}`}>
+      <body>
         <a
           href="#conteudo-principal"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:bg-[#131518] focus:text-[#F4F2ED] focus:px-4 focus:py-2 focus:text-xs focus:font-medium"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:bg-[#d6fb4d] focus:text-[#0b0d0c] focus:px-4 focus:py-2 focus:text-xs focus:font-bold"
         >
           Pular para o conteúdo principal
         </a>
-        <OpeningReveal />
-        <EditorialCursor />
-        <Navbar />
-        <div className="flex-1">{children}</div>
+        <div className="page-noise" aria-hidden="true" />
+        <Header />
+        {children}
         <Footer />
       </body>
     </html>

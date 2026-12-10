@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { RefreshCw } from "lucide-react";
 
 export default function GlobalError({
   reset,
@@ -12,31 +11,44 @@ export default function GlobalError({
   return (
     <main
       id="conteudo-principal"
-      className="min-h-[80vh] flex items-center bg-[#F4F2ED] pt-24 pb-20"
+      className="section-shell"
+      style={{
+        minHeight: "calc(100svh - 164px)",
+        display: "flex",
+        alignItems: "center",
+        paddingTop: 64,
+        paddingBottom: 64,
+      }}
     >
-      <div className="editorial-container">
-        <div className="max-w-xl space-y-5">
-          <p className="eyebrow-label text-[#A58D68]">Ocorreu um imprevisto</p>
-          <h1 className="font-display text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#17191C]">
-            Não foi possível carregar esta visualização agora.
-          </h1>
-          <p className="text-sm leading-relaxed text-[#777873]">
-            Você pode tentar recarregar o componente ou retornar para a página
-            inicial.
-          </p>
-          <div className="pt-2 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => reset()}
-              className="btn-editorial-primary"
-            >
-              <RefreshCw className="h-4 w-4" aria-hidden="true" />
-              <span>Tentar novamente</span>
-            </button>
-            <Link href="/" className="btn-editorial-secondary">
-              <span>Ir para o início</span>
-            </Link>
-          </div>
+      <div style={{ maxWidth: 620 }}>
+        <p className="eyebrow">
+          <span className="eyebrow-line" aria-hidden="true" /> OCORREU UM
+          IMPREVISTO
+        </p>
+        <h1
+          style={{
+            fontSize: "clamp(34px, 5vw, 56px)",
+            lineHeight: 1.08,
+            letterSpacing: "-0.05em",
+            margin: "20px 0 16px",
+          }}
+        >
+          Não foi possível carregar esta visualização agora.
+        </h1>
+        <p className="hero-lead">
+          Você pode tentar novamente ou retornar para a página inicial.
+        </p>
+        <div className="hero-actions">
+          <button
+            type="button"
+            onClick={() => reset()}
+            className="button button-bright"
+          >
+            Tentar novamente <span aria-hidden="true">↺</span>
+          </button>
+          <Link href="/" className="button button-quiet">
+            Ir para o início <span aria-hidden="true">←</span>
+          </Link>
         </div>
       </div>
     </main>

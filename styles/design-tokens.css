@@ -1,32 +1,15 @@
 :root {
-  /* Core Palette — IGOR DIAS DIGITAL */
-  --bg-canvas: #F4F2ED;
-  --bg-surface: #FFFFFF;
-  --bg-surface-muted: #ECE9E2;
-  --bg-dark: #131518;
-  --bg-dark-elevated: #1B1E23;
-  --bg-dark-subtle: #1F2329;
-
-  /* Ink / Typography */
-  --text-primary: #17191C;
-  --text-secondary: #777873;
-  --text-muted: #8E8F89;
-  --text-on-dark: #F4F2ED;
-  --text-on-dark-secondary: #9C9D98;
-
-  /* Signature Accent — Champagne Bronze */
-  --accent-bronze: #A58D68;
-  --accent-bronze-deep: #8C7552;
-  --accent-bronze-light: #C4AE8B;
-  --accent-bronze-wash: rgba(165, 141, 104, 0.12);
-
-  /* Architectural Hairline Borders */
-  --border-light: #DFDBD2;
-  --border-light-strong: #CCC6BA;
-  --border-dark: #262A31;
-  --border-dark-strong: #363B44;
-
-  /* Motion Timing */
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+  --ink: #0b0d0c;
+  --ink-2: #111512;
+  --paper: #eef0e9;
+  --paper-2: #e2e5dc;
+  --muted: #8d938b;
+  --line: rgba(237, 241, 231, 0.16);
+  --line-dark: rgba(15, 19, 16, 0.16);
+  --acid: #d6fb4d;
+  --acid-dark: #b7de31;
+  --white: #f5f6f0;
+  --mono: var(--font-dm-mono), "DM Mono", ui-monospace, SFMono-Regular, monospace;
+  --sans: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(0.2, 0.72, 0.18, 1);
 }
