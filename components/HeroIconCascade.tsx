@@ -26,7 +26,7 @@ const STREAM_NODES: CascadeNode[] = [
     id: "idea",
     label: "Ideação",
     Icon: Lightbulb,
-    offsetClass: "translate-x-4",
+    offsetClass: "translate-x-2 sm:translate-x-3 lg:translate-x-4",
     scaleClass: "scale-100",
     opacityClass: "opacity-90",
     accent: true,
@@ -35,7 +35,7 @@ const STREAM_NODES: CascadeNode[] = [
     id: "code",
     label: "Código",
     Icon: Code2,
-    offsetClass: "-translate-x-10",
+    offsetClass: "-translate-x-4 sm:-translate-x-7 lg:-translate-x-10",
     scaleClass: "scale-95",
     opacityClass: "opacity-75",
   },
@@ -43,7 +43,7 @@ const STREAM_NODES: CascadeNode[] = [
     id: "workflow",
     label: "Automação",
     Icon: Workflow,
-    offsetClass: "translate-x-12",
+    offsetClass: "translate-x-5 sm:translate-x-8 lg:translate-x-12",
     scaleClass: "scale-105",
     opacityClass: "opacity-95",
     accent: true,
@@ -52,7 +52,7 @@ const STREAM_NODES: CascadeNode[] = [
     id: "wallet",
     label: "Finanças",
     Icon: Wallet,
-    offsetClass: "-translate-x-6",
+    offsetClass: "-translate-x-3 sm:-translate-x-5 lg:-translate-x-6",
     scaleClass: "scale-90",
     opacityClass: "opacity-65",
   },
@@ -60,7 +60,7 @@ const STREAM_NODES: CascadeNode[] = [
     id: "monitor",
     label: "Sistemas",
     Icon: Monitor,
-    offsetClass: "translate-x-8",
+    offsetClass: "translate-x-4 sm:translate-x-6 lg:translate-x-8",
     scaleClass: "scale-100",
     opacityClass: "opacity-85",
   },
@@ -68,7 +68,7 @@ const STREAM_NODES: CascadeNode[] = [
     id: "bag",
     label: "Comércio",
     Icon: ShoppingBag,
-    offsetClass: "-translate-x-12",
+    offsetClass: "-translate-x-5 sm:-translate-x-8 lg:-translate-x-12",
     scaleClass: "scale-95",
     opacityClass: "opacity-75",
   },
@@ -76,7 +76,7 @@ const STREAM_NODES: CascadeNode[] = [
     id: "cpu",
     label: "Inteligência",
     Icon: Cpu,
-    offsetClass: "translate-x-5",
+    offsetClass: "translate-x-2.5 sm:translate-x-4 lg:translate-x-5",
     scaleClass: "scale-105",
     opacityClass: "opacity-90",
     accent: true,
@@ -85,7 +85,7 @@ const STREAM_NODES: CascadeNode[] = [
     id: "brain",
     label: "Estratégia",
     Icon: Brain,
-    offsetClass: "-translate-x-7",
+    offsetClass: "-translate-x-3.5 sm:-translate-x-5 lg:-translate-x-7",
     scaleClass: "scale-90",
     opacityClass: "opacity-70",
   },
@@ -93,7 +93,7 @@ const STREAM_NODES: CascadeNode[] = [
     id: "network",
     label: "Conexões",
     Icon: Network,
-    offsetClass: "translate-x-11",
+    offsetClass: "translate-x-4 sm:translate-x-8 lg:translate-x-11",
     scaleClass: "scale-95",
     opacityClass: "opacity-80",
   },
@@ -101,7 +101,7 @@ const STREAM_NODES: CascadeNode[] = [
     id: "sparkles",
     label: "Experiência",
     Icon: Sparkles,
-    offsetClass: "-translate-x-4",
+    offsetClass: "-translate-x-2 sm:-translate-x-3 lg:-translate-x-4",
     scaleClass: "scale-100",
     opacityClass: "opacity-85",
     accent: true,
@@ -110,7 +110,7 @@ const STREAM_NODES: CascadeNode[] = [
 
 function CascadeTrack({ suffix }: { suffix: string }) {
   return (
-    <div className="flex flex-col items-center gap-7 py-3.5">
+    <div className="flex flex-col items-center gap-5 py-2.5 lg:gap-7 lg:py-3.5">
       {STREAM_NODES.map((node) => {
         const Icon = node.Icon;
         return (
@@ -120,18 +120,18 @@ function CascadeTrack({ suffix }: { suffix: string }) {
           >
             {/* Subtle connecting dot */}
             <span
-              className={`absolute -top-3.5 h-1 w-1 rounded-full ${
+              className={`absolute -top-2.5 lg:-top-3.5 h-1 w-1 rounded-full ${
                 node.accent ? "bg-[#A58D68]" : "bg-[#858580]/50"
               }`}
             />
             <div
-              className={`flex h-12 w-12 items-center justify-center rounded-full border backdrop-blur-[2px] ${
+              className={`flex h-9 w-9 sm:h-11 sm:w-11 lg:h-12 lg:w-12 items-center justify-center rounded-full border backdrop-blur-[2px] ${
                 node.accent
                   ? "border-[#A58D68]/55 bg-[#FFFFFF]/85 text-[#A58D68] shadow-[0_6px_22px_rgba(165,141,104,0.12)]"
                   : "border-[#DDDAD1] bg-[#FFFFFF]/65 text-[#17191C]/75"
               }`}
             >
-              <Icon className="h-[18px] w-[18px] stroke-[1.45]" />
+              <Icon className="h-[15px] w-[15px] sm:h-4 sm:w-4 lg:h-[18px] lg:w-[18px] stroke-[1.45]" />
             </div>
           </div>
         );
@@ -146,8 +146,8 @@ export function HeroIconCascade() {
       aria-hidden="true"
       className="relative w-full"
     >
-      {/* Desktop Organic Vertical Waterfall */}
-      <div className="hidden lg:block relative h-[430px] w-full overflow-hidden">
+      {/* Responsive Organic Vertical Waterfall (side-by-side on mobile, tablet & desktop) */}
+      <div className="relative h-[340px] w-full overflow-hidden sm:h-[380px] lg:h-[430px]">
         {/* Fine architectural SVG connecting threads */}
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full"
@@ -188,26 +188,8 @@ export function HeroIconCascade() {
         </div>
 
         {/* Soft top & bottom fade masks into #F4F2ED canvas */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#F4F2ED] to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F4F2ED] to-transparent" />
-      </div>
-
-      {/* Mobile Simplified Horizontal Ribbon (non-intrusive) */}
-      <div className="lg:hidden flex items-center justify-between gap-2 pt-4 opacity-80">
-        {[Lightbulb, Code2, Workflow, Wallet, ShoppingBag, Cpu].map(
-          (Icon, idx) => (
-            <div
-              key={idx}
-              className={`flex h-9 w-9 items-center justify-center rounded-full border ${
-                idx % 2 === 0
-                  ? "border-[#A58D68]/50 bg-[#FFFFFF]/80 text-[#A58D68]"
-                  : "border-[#DDDAD1] bg-[#FFFFFF]/60 text-[#17191C]/70"
-              }`}
-            >
-              <Icon className="h-4 w-4 stroke-[1.45]" />
-            </div>
-          )
-        )}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-14 sm:h-16 lg:h-20 bg-gradient-to-b from-[#F4F2ED] to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-20 lg:h-24 bg-gradient-to-t from-[#F4F2ED] to-transparent" />
       </div>
     </div>
   );
