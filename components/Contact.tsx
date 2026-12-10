@@ -1,5 +1,4 @@
 import { ArrowUpRight } from "lucide-react";
-import { Reveal } from "@/components/Reveal";
 import { getWhatsAppUrl } from "@/config/site";
 
 export function Contact() {
@@ -11,48 +10,44 @@ export function Contact() {
     <section
       id="contato"
       aria-labelledby="contact-title"
-      className="bg-[#111214] text-[#F4F2ED] py-24 sm:py-32 border-t border-white/10"
+      className="bg-[#111214] text-[#F4F2ED] py-20 sm:py-24 border-t border-white/10"
     >
       <div className="section-shell">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10 mono text-[#9A9994]">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10 mono text-[#A8A7A2]">
           <span className="text-[#A58D68]">05 / CONTATO</span>
           <span>PRÓXIMO PASSO</span>
         </div>
 
-        <Reveal>
-          <div className="pt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-            <div className="lg:col-span-8 space-y-6">
-              <h2
-                id="contact-title"
-                className="font-display font-medium text-[#F4F2ED] tracking-[-0.03em] leading-[1.1] text-[clamp(2rem,4vw,3.25rem)]"
-              >
-                Pode começar com uma conversa
-                <span className="text-[#A58D68]">.</span>
-              </h2>
-              <p className="text-sm sm:text-base leading-[1.8] text-[#9A9994] max-w-lg">
-                Conte o que precisa funcionar melhor. A primeira etapa é
-                entender o cenário e alinhar a solução ideal para o seu projeto.
-              </p>
-              <div className="pt-2">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-on-dark"
-                >
-                  <span>Conversar pelo WhatsApp</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
+        <div className="mx-auto max-w-2xl pt-14 pb-6 text-center space-y-6">
+          <h2
+            id="contact-title"
+            className="font-display font-medium text-[#F4F2ED] tracking-[-0.03em] leading-[1.1] text-[clamp(2rem,4vw,3.25rem)]"
+          >
+            Pode começar com uma conversa
+            <span className="text-[#A58D68]">.</span>
+          </h2>
 
-            <div className="lg:col-span-4 lg:text-right">
-              <p className="mono text-[11px] text-[#A58D68]">
-                MACAPÁ, AP · ATENDIMENTO EM TODO O BRASIL
-              </p>
-            </div>
+          <p className="mx-auto max-w-xl text-sm sm:text-base leading-[1.8] text-[#B6B5B0]">
+            Conte o que precisa funcionar melhor. A primeira etapa é entender o
+            cenário e alinhar a solução ideal para o seu projeto.
+          </p>
+
+          <div className="pt-3 flex justify-center">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-on-dark !px-7 !py-3.5"
+            >
+              <span>Conversar pelo WhatsApp</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
-        </Reveal>
+
+          <p className="pt-4 mono text-[11px] text-[#A58D68]">
+            MACAPÁ, AP · ATENDIMENTO EM TODO O BRASIL
+          </p>
+        </div>
       </div>
     </section>
   );

@@ -1,8 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { STUDIO_ASSETS } from "@/data/projects";
+
+const AUTOPLAY_MS = 5000;
 
 const CEJUSC_SLIDES = [
   {
@@ -22,12 +24,72 @@ const CEJUSC_SLIDES = [
 ];
 
 export function CejuscCaseStudy() {
-  const [index, setIndex] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
   const dragStartX = useRef<number | null>(null);
 
-  const prev = () =>
+  const [index, setIndex] = useState(0);
+  const [isInView, setIsInView] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isTabVisible, setIsTabVisible] = useState(true);
+  const [interactionTick, setInteractionTick] = useState(0);
+
+  const goTo = useCallback((nextIndex: number) => {
+    setIndex((nextIndex + CEJUSC_SLIDES.length) % CEJUSC_SLIDES.length);
+    setInteractionTick((t) => t + 1);
+  }, []);
+
+  const prev = useCallback(() => {
     setIndex((i) => (i - 1 + CEJUSC_SLIDES.length) % CEJUSC_SLIDES.length);
-  const next = () => setIndex((i) => (i + 1) % CEJUSC_SLIDES.length);
+    setInteractionTick((t) => t + 1);
+  }, []);
+
+  const next = useCallback(() => {
+    setIndex((i) => (i + 1) % CEJUSC_SLIDES.length);
+    setInteractionTick((t) => t + 1);
+  }, []);
+
+  // Track viewport visibility so autoplay runs only when visible
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      const raf = window.requestAnimationFrame(() => setIsInView(true));
+      return () => window.cancelAnimationFrame(raf);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setIsInView(entry.isIntersecting);
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Suspend autoplay when browser tab loses visibility
+  useEffect(() => {
+    const handleVisibility = () => {
+      setIsTabVisible(!document.hidden);
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, []);
+
+  // Single controlled 5-second autoplay interval — resets cleanly after manual interaction
+  useEffect(() => {
+    if (!isInView || isHovered || !isTabVisible) return;
+
+    const timer = window.setInterval(() => {
+      setIndex((i) => (i + 1) % CEJUSC_SLIDES.length);
+    }, AUTOPLAY_MS);
+
+    return () => window.clearInterval(timer);
+  }, [isInView, isHovered, isTabVisible, interactionTick]);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     dragStartX.current = e.clientX;
@@ -54,7 +116,12 @@ export function CejuscCaseStudy() {
   const active = CEJUSC_SLIDES[index];
 
   return (
-    <div className="border border-[#DDDAD1] bg-[#FFFFFF] shadow-[0_18px_50px_rgba(23,25,28,0.05)]">
+    <div
+      ref={containerRef}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className="border border-[#DDDAD1] bg-[#FFFFFF] shadow-[0_18px_50px_rgba(23,25,28,0.05)]"
+    >
       {/* Top Bar */}
       <div className="flex items-center justify-between gap-4 border-b border-[#DDDAD1] bg-[#F4F2ED] px-5 py-3">
         <div className="flex items-center gap-2">
@@ -76,7 +143,7 @@ export function CejuscCaseStudy() {
         tabIndex={0}
         role="region"
         aria-roledescription="carrossel"
-        aria-label="Capturas do CEJUSC Empresarial — use as setas do teclado ou arraste para navegar"
+        aria-label="Capturas do CEJUSC Empresarial — avança automaticamente a cada 5 segundos; use as setas ou arraste para navegar"
         className="relative overflow-hidden bg-[#FFFFFF] cursor-grab active:cursor-grabbing select-none"
       >
         <div
@@ -136,7 +203,7 @@ export function CejuscCaseStudy() {
             <button
               key={slide.src}
               type="button"
-              onClick={() => setIndex(i)}
+              onClick={() => goTo(i)}
               aria-label={`Ir para captura ${i + 1}`}
               aria-current={i === index ? "true" : undefined}
               className={`h-1.5 transition-all duration-300 cursor-pointer ${

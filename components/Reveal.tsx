@@ -9,7 +9,7 @@ interface RevealProps {
 
 export function Reveal({ children, className = "" }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     const el = ref.current;
@@ -19,9 +19,16 @@ export function Reveal({ children, className = "" }: RevealProps) {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       typeof IntersectionObserver === "undefined"
     ) {
-      const raf = window.requestAnimationFrame(() => setVisible(true));
-      return () => window.cancelAnimationFrame(raf);
+      return;
     }
+
+    // Only animate elements that are currently below the viewport on initial load
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= window.innerHeight + 60) {
+      return;
+    }
+
+    const raf = window.requestAnimationFrame(() => setVisible(false));
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -32,11 +39,14 @@ export function Reveal({ children, className = "" }: RevealProps) {
           }
         });
       },
-      { threshold: 0.01, rootMargin: "0px 0px -10px 0px" }
+      { threshold: 0, rootMargin: "120px 0px 120px 0px" }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      window.cancelAnimationFrame(raf);
+      observer.disconnect();
+    };
   }, []);
 
   return (
