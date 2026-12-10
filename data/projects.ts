@@ -26,7 +26,7 @@ export const STUDIO_ASSETS = {
   meridianLogo: "/images/real/logo-meridian.png",
   meridianHome: "/images/real/meridian-home-anon.png",
   cejuscSlide1: "/images/real/cejusc-slide-1.png",
-  cejuscSlide2: "/images/real/cejusc-home.png",
+  cejuscSlide2: "/images/real/cejusc-slide-2.png",
 };
 
 export const STUDIO_LINKS = {

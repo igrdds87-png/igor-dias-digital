@@ -14,10 +14,10 @@ const CEJUSC_SLIDES = [
   },
   {
     src: STUDIO_ASSETS.cejuscSlide2,
-    alt: "Detalhe da interface do CEJUSC Empresarial — Assistente de Termos de Audiência",
-    label: "02 / 02 · Identidade e acesso guiado",
+    alt: "Tela interna do CEJUSC Empresarial exibindo etapas de horário, partes e prévia do termo de audiência",
+    label: "02 / 02 · Preparação de audiência e prévia do termo",
     caption:
-      "Visualização aproximada do módulo de preparação de termos de audiência, sem exposição de dados reais.",
+      "Fluxo guiado por etapas para organização de horário, partes e composição do termo padronizado, sem dados reais.",
   },
 ];
 
@@ -41,6 +41,16 @@ export function CejuscCaseStudy() {
     else if (delta > 40) prev();
   };
 
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      next();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      prev();
+    }
+  };
+
   const active = CEJUSC_SLIDES[index];
 
   return (
@@ -62,9 +72,11 @@ export function CejuscCaseStudy() {
         onPointerCancel={() => {
           dragStartX.current = null;
         }}
+        onKeyDown={onKeyDown}
+        tabIndex={0}
         role="region"
         aria-roledescription="carrossel"
-        aria-label="Capturas do CEJUSC Empresarial"
+        aria-label="Capturas do CEJUSC Empresarial — use as setas do teclado ou arraste para navegar"
         className="relative overflow-hidden bg-[#FFFFFF] cursor-grab active:cursor-grabbing select-none"
       >
         <div
@@ -74,14 +86,14 @@ export function CejuscCaseStudy() {
           {CEJUSC_SLIDES.map((slide) => (
             <div
               key={slide.src}
-              className="w-full shrink-0 flex items-center justify-center p-5 sm:p-8 bg-[#FFFFFF]"
+              className="w-full shrink-0 flex items-center justify-center p-4 sm:p-7 bg-[#FFFFFF]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={slide.src}
                 alt={slide.alt}
                 draggable={false}
-                className="w-full max-h-[440px] object-contain"
+                className="w-full max-h-[540px] object-contain"
               />
             </div>
           ))}
@@ -116,7 +128,10 @@ export function CejuscCaseStudy() {
           <p className="text-xs text-[#858580] mt-0.5">{active.caption}</p>
         </div>
 
-        <div className="flex items-center gap-2" aria-label="Indicadores do carrossel">
+        <div
+          className="flex items-center gap-2"
+          aria-label="Indicadores do carrossel"
+        >
           {CEJUSC_SLIDES.map((slide, i) => (
             <button
               key={slide.src}

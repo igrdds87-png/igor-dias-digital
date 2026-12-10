@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { ExternalLink, Maximize2 } from "lucide-react";
 import { STUDIO_LINKS } from "@/data/projects";
 
@@ -10,8 +9,6 @@ interface PaesDemoProps {
 }
 
 export function PaesDemo({ expanded = false, onExpand }: PaesDemoProps) {
-  const [loaded, setLoaded] = useState(false);
-
   return (
     <div className="border border-[#DDDAD1] bg-[#FFFFFF] shadow-[0_18px_50px_rgba(23,25,28,0.06)]">
       {/* Top Preview Chrome */}
@@ -27,7 +24,7 @@ export function PaesDemo({ expanded = false, onExpand }: PaesDemoProps) {
           </span>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           {!expanded && onExpand && (
             <button
               type="button"
@@ -50,33 +47,20 @@ export function PaesDemo({ expanded = false, onExpand }: PaesDemoProps) {
         </div>
       </div>
 
-      {/* Expanded Live Viewport — loads at top without hash offset */}
+      {/* Live Viewport — rendered immediately without blocking loading overlay */}
       <div
-        className={`relative w-full bg-[#0d1118] ${
+        className={`relative w-full bg-[#F4F2ED] ${
           expanded
             ? "h-[78vh] min-h-[560px]"
-            : "h-[600px] sm:h-[680px] lg:h-[720px]"
+            : "h-[580px] sm:h-[680px] lg:h-[740px]"
         }`}
       >
-        {!loaded && (
-          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[#111214] text-[#F4F2ED]">
-            <span className="mono text-[10px] text-[#A58D68]">
-              PAES SERVIÇOS
-            </span>
-            <p className="text-xs text-[#9A9994]">
-              Carregando prévia do site original...
-            </p>
-          </div>
-        )}
         <iframe
           src={STUDIO_LINKS.paesEmbed}
           title="Site original da PAES Serviços"
           loading="eager"
-          onLoad={() => setLoaded(true)}
           referrerPolicy="strict-origin-when-cross-origin"
-          className={`h-full w-full border-0 bg-[#0d1118] transition-opacity duration-500 ${
-            loaded ? "opacity-100" : "opacity-0"
-          }`}
+          className="h-full w-full border-0 block bg-[#FFFFFF]"
         />
       </div>
     </div>

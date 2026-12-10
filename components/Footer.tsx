@@ -7,7 +7,7 @@ export function Footer() {
       <div className="section-shell flex items-center justify-end">
         <a
           href="#top"
-          className="mono text-[10px] text-[#9A9994] hover:text-[#A58D68] transition-colors"
+          className="mono text-[10px] text-[#C8C6C0] hover:text-[#A58D68] transition-colors"
         >
           VOLTAR AO TOPO ↑
         </a>

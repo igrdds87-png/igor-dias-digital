@@ -15,7 +15,10 @@ export function Reveal({ children, className = "" }: RevealProps) {
     const el = ref.current;
     if (!el) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      typeof IntersectionObserver === "undefined"
+    ) {
       const raf = window.requestAnimationFrame(() => setVisible(true));
       return () => window.cancelAnimationFrame(raf);
     }
@@ -29,7 +32,7 @@ export function Reveal({ children, className = "" }: RevealProps) {
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.01, rootMargin: "0px 0px -10px 0px" }
     );
 
     observer.observe(el);

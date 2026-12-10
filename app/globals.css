@@ -97,7 +97,21 @@ select:focus-visible {
   padding: 0 clamp(22px, 5vw, 72px);
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
+}
+
+@keyframes waterfallFlow {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.waterfall-stream {
+  animation: waterfallFlow 28s linear infinite;
+  will-change: transform;
 }
 
 .brand {

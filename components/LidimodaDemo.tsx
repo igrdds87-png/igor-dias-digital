@@ -1,12 +1,7 @@
-"use client";
-
-import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { STUDIO_LINKS } from "@/data/projects";
 
 export function LidimodaDemo() {
-  const [loaded, setLoaded] = useState(false);
-
   return (
     <div className="border border-[#DDDAD1] bg-[#FFFFFF] shadow-[0_18px_50px_rgba(23,25,28,0.06)]">
       {/* Frame Header */}
@@ -26,32 +21,21 @@ export function LidimodaDemo() {
         </span>
       </div>
 
-      {/* Non-Interactive Visual Showcase of the True LidiModa Homepage */}
-      <div className="relative h-[520px] sm:h-[620px] w-full overflow-hidden bg-[#F3EEE7]">
-        {!loaded && (
-          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[#F3EEE7] text-[#17191C]">
-            <span className="mono text-[10px] text-[#A58D68]">LIDIMODA</span>
-            <p className="text-xs text-[#858580]">
-              Carregando prévia da página inicial...
-            </p>
-          </div>
-        )}
+      {/* Non-Interactive Visual Showcase of the True LidiModa Homepage — rendered immediately */}
+      <div className="relative h-[540px] sm:h-[640px] lg:h-[700px] w-full overflow-hidden bg-[#F3EEE7]">
         <iframe
           src={STUDIO_LINKS.lidimoda}
           title="Prévia visual da página inicial da LidiModa"
           loading="eager"
           tabIndex={-1}
           scrolling="no"
-          onLoad={() => setLoaded(true)}
           referrerPolicy="strict-origin-when-cross-origin"
-          className={`h-full w-full border-0 pointer-events-none select-none transition-opacity duration-500 ${
-            loaded ? "opacity-100" : "opacity-0"
-          }`}
+          className="h-full w-full border-0 block pointer-events-none select-none bg-[#F3EEE7]"
         />
         {/* Transparent protective shield ensuring strictly non-interactive visual showcase */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-20 bg-gradient-to-t from-[#111214]/15 via-transparent to-transparent"
+          className="absolute inset-0 z-20 bg-gradient-to-t from-[#111214]/12 via-transparent to-transparent"
         />
       </div>
 
