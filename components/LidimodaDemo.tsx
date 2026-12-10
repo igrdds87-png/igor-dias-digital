@@ -57,7 +57,7 @@ export function LidimodaDemo() {
 
       {/* External Original Store Footer */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#DDDAD1] bg-[#FFFFFF] px-6 py-4">
-        <span className="text-xs text-[#858580]">Conheça a loja original</span>
+        <span className="text-xs text-[#858580]">Conheça a loja original.</span>
         <a
           href={STUDIO_LINKS.lidimoda}
           target="_blank"

@@ -22,9 +22,11 @@ export interface StudioProject {
 }
 
 export const STUDIO_ASSETS = {
-  igrddsLogo: "/images/real/logo-igrdds.jpeg",
-  meridianLogo: "/images/real/logo-meridian.svg",
-  cejuscHome: "/images/real/cejusc-home.png",
+  igrddsLogo: "/images/real/logo-igrdds-transparent.png",
+  meridianLogo: "/images/real/logo-meridian.png",
+  meridianHome: "/images/real/meridian-home-anon.png",
+  cejuscSlide1: "/images/real/cejusc-slide-1.png",
+  cejuscSlide2: "/images/real/cejusc-home.png",
 };
 
 export const STUDIO_LINKS = {
@@ -59,11 +61,11 @@ export const projects: StudioProject[] = [
     subtitle: "Personal Command Center",
     category: "PROJETO AUTORAL",
     description:
-      "A Meridian é meu centro de comando pessoal. Criei o projeto para reunir em um único ambiente minhas finanças, faculdade, agenda, lembretes e viagens, com uma assistente contextual integrada. Ela nasceu da necessidade de reduzir a dispersão e organizar melhor minha rotina.",
+      "A Meridian é meu Personal Command Center, criado para reunir em um único ambiente minhas finanças, faculdade, agenda, lembretes e viagens, com uma assistente contextual integrada.",
     origin:
-      "A Meridian é meu centro de comando pessoal. Criei o projeto para reunir em um único ambiente minhas finanças, faculdade, agenda, lembretes e viagens, com uma assistente contextual integrada.",
+      "A Meridian é meu Personal Command Center, criado para reunir em um único ambiente minhas finanças, faculdade, agenda, lembretes e viagens, com uma assistente contextual integrada.",
     solution:
-      "Ela nasceu da necessidade de reduzir a dispersão e organizar melhor minha rotina — combinando módulos integrados e uma assistente contextual que consulta exclusivamente os dados internos do ambiente.",
+      "Interface própria construída para centralizar a rotina diária com clareza visual e uma assistente contextual operando apenas sobre o ambiente interno.",
     originalUrl: null,
   },
   {

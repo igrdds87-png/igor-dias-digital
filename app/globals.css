@@ -198,15 +198,15 @@ select:focus-visible {
 }
 
 .timeline-card {
-  flex: 0 0 min(82vw, 340px);
+  flex: 0 0 min(82vw, 330px);
   scroll-snap-align: start;
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
-  padding: 28px 26px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 210px;
+  min-height: 156px;
   transition: border-color 0.3s var(--ease);
 }
 
