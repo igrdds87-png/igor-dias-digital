@@ -14,8 +14,6 @@ export interface StudioProject {
   short: string;
   subtitle: string;
   category: string;
-  kicker: string;
-  liveBadge: string;
   description: string;
   origin: string;
   solution: string;
@@ -23,16 +21,16 @@ export interface StudioProject {
   originalUrl: string | null;
 }
 
-export const STUDIO_LINKS = {
-  paes: "https://igrdds87-png.github.io/paes-servicos/",
-  lidimoda: "https://lidimoda.vercel.app/",
-  meridianIcon: "/images/real/meridian-icon.svg",
+export const STUDIO_ASSETS = {
+  igrddsLogo: "/images/real/logo-igrdds.jpeg",
+  meridianLogo: "/images/real/logo-meridian.svg",
+  cejuscHome: "/images/real/cejusc-home.png",
 };
 
-export const LIDI_IMAGES = {
-  casual: "/images/real/lidi-conjunto-casual.jpg",
-  knit: "/images/real/lidi-casaco-trico.jpg",
-  dress: "/images/real/lidi-vestido-babados.jpg",
+export const STUDIO_LINKS = {
+  paesEmbed: "https://igrdds87-png.github.io/paes-servicos/",
+  paesExternal: "https://igrdds87-png.github.io/paes-servicos/#metodo",
+  lidimoda: "https://lidimoda.vercel.app/",
 };
 
 export const projects: StudioProject[] = [
@@ -40,79 +38,67 @@ export const projects: StudioProject[] = [
     id: "cejusc",
     slug: "cejusc-empresarial",
     number: "01",
-    title: "CEJUSC Empresarial",
+    title: "CEJUSC EMPRESARIAL",
     short: "CEJUSC EMPRESARIAL",
-    subtitle: "Automação de rotina jurídica",
-    category: "AUTOMAÇÃO DE PROCESSOS",
-    kicker: "PRIMEIRA SOLUÇÃO / FLUXO JURÍDICO",
-    liveBadge: "ESTUDO DE CASO",
+    subtitle: "Sistema de organização e preparação de audiências.",
+    category: "AUTOMAÇÃO DE ROTINA JURÍDICA",
     description:
-      "Uma ferramenta construída para organizar etapas da preparação de audiências e reduzir tarefas operacionais repetitivas.",
+      "Uma ferramenta criada a partir da experiência prática no estágio, para organizar informações e otimizar tarefas relacionadas à rotina de audiências de conciliação.",
     origin:
-      "A rotina de preparação de audiências exigia reunir dados, conferir etapas e organizar informações em sequência. A primeira solução nasceu para transformar esse fluxo em um processo guiado.",
+      "Uma ferramenta criada a partir da experiência prática no estágio, para organizar informações e otimizar tarefas relacionadas à rotina de audiências de conciliação.",
     solution:
-      "Uma aplicação de apoio com etapas para dados iniciais, polos, resultado e elaboração do termo, além de recursos auxiliares para organização das informações.",
+      "Estruturada em etapas claras para reduzir tarefas repetitivas na preparação de termos e conferência de informações, mantendo previsibilidade e agilidade no atendimento.",
     originalUrl: null,
   },
   {
     id: "meridian",
     slug: "meridian",
     number: "02",
-    title: "Meridian",
+    title: "MERIDIAN",
     short: "MERIDIAN",
     subtitle: "Personal Command Center",
-    category: "PERSONAL COMMAND CENTER",
-    kicker: "PROJETO AUTORAL / ORGANIZAÇÃO PESSOAL",
-    liveBadge: "AMBIENTE LOCAL",
+    category: "PROJETO AUTORAL",
     description:
-      "Um centro de comando pessoal criado para reunir organização, rotina e contexto em um único ambiente.",
+      "A Meridian é meu centro de comando pessoal. Criei o projeto para reunir em um único ambiente minhas finanças, faculdade, agenda, lembretes e viagens, com uma assistente contextual integrada. Ela nasceu da necessidade de reduzir a dispersão e organizar melhor minha rotina.",
     origin:
-      "A Meridian nasceu da vontade de reunir, em um só lugar, partes da vida que costumam ficar espalhadas: agenda, finanças, compromissos acadêmicos, lembretes e planejamento.",
+      "A Meridian é meu centro de comando pessoal. Criei o projeto para reunir em um único ambiente minhas finanças, faculdade, agenda, lembretes e viagens, com uma assistente contextual integrada.",
     solution:
-      "Uma aplicação modular com dados locais e uma assistente contextual feminina que consulta somente as informações internas disponibilizadas pelo próprio ambiente.",
+      "Ela nasceu da necessidade de reduzir a dispersão e organizar melhor minha rotina — combinando módulos integrados e uma assistente contextual que consulta exclusivamente os dados internos do ambiente.",
     originalUrl: null,
   },
   {
     id: "paes",
     slug: "paes-servicos",
     number: "03",
-    title: "PAES Serviços",
+    title: "PAES SERVIÇOS",
     short: "PAES SERVIÇOS",
-    subtitle: "Website institucional B2B",
-    category: "WEBSITE INSTITUCIONAL B2B",
-    kicker: "PRESENÇA DIGITAL / EXPERIÊNCIA COMERCIAL",
-    liveBadge: "SITE ORIGINAL",
+    subtitle: "Website institucional e qualificação comercial",
+    category: "GESTÃO DE FACILITIES B2B",
     description:
-      "Um site institucional para gestão de facilities, com apresentação dos serviços e um fluxo de qualificação comercial.",
+      "Site institucional para gestão de facilities e terceirização de serviços, combinando identidade corporativa, apresentação das frentes de atuação e fluxo estruturado de solicitação comercial.",
     origin:
-      "A empresa precisava apresentar sua atuação de forma mais clara e permitir que potenciais clientes descrevessem o tipo de operação e os serviços de que necessitavam.",
+      "Desenvolvido para apresentar a operação da empresa com clareza e permitir que potenciais clientes especificassem o perfil do estabelecimento e os serviços desejados.",
     solution:
-      "Um site institucional com identidade própria, narrativa comercial, apresentação das áreas de atuação e composição de uma solicitação estruturada.",
-    originalUrl: STUDIO_LINKS.paes,
+      "Presença digital corporativa com navegação fluida, apresentação dos serviços e qualificação comercial integrada.",
+    originalUrl: STUDIO_LINKS.paesExternal,
   },
   {
     id: "lidimoda",
     slug: "lidimoda",
     number: "04",
-    title: "Lidimoda",
+    title: "LIDIMODA",
     short: "LIDIMODA",
     subtitle: "E-commerce de moda feminina",
-    category: "E-COMMERCE",
-    kicker: "COMÉRCIO DIGITAL / MODA FEMININA",
-    liveBadge: "VITRINE DEMO",
+    category: "COMÉRCIO DIGITAL",
     description:
-      "Uma loja virtual criada para uma operação de moda feminina, conectando vitrine, escolha de peças, sacola e recebimento dos pedidos.",
+      "Loja virtual de moda feminina construída para unir vitrine editorial organizada, seleção de peças e tamanhos, sacola de compras e fluxo integrado de pedidos.",
     origin:
-      "O projeto foi desenvolvido para ajudar um familiar que possui uma loja de moda feminina. A proposta era oferecer uma vitrine digital organizada e simplificar o recebimento dos pedidos.",
+      "Criada para estruturar a presença digital e simplificar a jornada de compra online de uma operação real de moda feminina.",
     solution:
-      "Uma experiência de compra com categorias, seleção de tamanhos, sacola, fluxo de pedidos e integração de pagamento via InfinitePay, com parcelamento de até 12 vezes conforme a configuração da operação.",
+      "Vitrine organizada por categorias com experiência de navegação limpa e integração comercial.",
     originalUrl: STUDIO_LINKS.lidimoda,
   },
 ];
-
-export function getProjectById(id: ProjectId): StudioProject {
-  return projects.find((p) => p.id === id) ?? projects[0];
-}
 
 export function getProjectBySlug(slug: string): StudioProject | undefined {
   return projects.find((p) => p.slug === slug);

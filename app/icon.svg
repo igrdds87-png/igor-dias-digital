@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" fill="#d6fb4d"/>
-  <text x="11" y="45" fill="#0b0d0c" font-family="Arial, sans-serif" font-weight="800" font-size="30" letter-spacing="-2">ID</text>
-  <text x="44" y="21" fill="#0b0d0c" font-family="Arial, sans-serif" font-weight="700" font-size="15">↗</text>
+  <rect width="64" height="64" fill="#F4F2ED"/>
+  <rect x="4" y="4" width="56" height="56" stroke="#A58D68" stroke-width="1.5" stroke-opacity="0.6"/>
+  <text x="9" y="39" fill="#17191C" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="17" letter-spacing="-0.5">igrdds</text>
 </svg>

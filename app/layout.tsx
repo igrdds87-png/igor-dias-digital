@@ -1,14 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, Manrope } from "next/font/google";
+import { DM_Mono, Inter, Sora } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
-const manrope = Manrope({
+const sora = Sora({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-manrope",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sora",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -20,7 +27,7 @@ const dmMono = DM_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0b0d0c",
+  themeColor: "#F4F2ED",
   width: "device-width",
   initialScale: 1,
 };
@@ -28,11 +35,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.seo.siteUrl),
   title: {
-    default: "IGOR DIAS DIGITAL — Sistemas que resolvem",
+    default: "IGOR DIAS DIGITAL — Estúdio Digital Independente",
     template: "%s | IGOR DIAS DIGITAL",
   },
   description:
-    "IGOR DIAS DIGITAL — sistemas, automações e experiências digitais criadas a partir de problemas reais.",
+    "Sistemas, automação e experiências digitais que nascem de necessidades concretas. Macapá, AP · Atendimento em todo o Brasil.",
   applicationName: siteConfig.brand.name,
   authors: [{ name: siteConfig.brand.owner }],
   creator: siteConfig.brand.owner,
@@ -41,15 +48,15 @@ export const metadata: Metadata = {
     locale: siteConfig.seo.locale,
     url: siteConfig.seo.siteUrl,
     siteName: siteConfig.brand.name,
-    title: "IGOR DIAS DIGITAL — Sistemas que resolvem",
+    title: "IGOR DIAS DIGITAL — Estúdio Digital Independente",
     description:
-      "Sistemas, automações e experiências digitais que nascem de necessidades concretas — e chegam a soluções que funcionam.",
+      "Sistemas, automação e experiências digitais que nascem de necessidades concretas.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "IGOR DIAS DIGITAL — Sistemas que resolvem",
+    title: "IGOR DIAS DIGITAL — Estúdio Digital Independente",
     description:
-      "Sistemas, automações e experiências digitais criadas a partir de problemas reais.",
+      "Sistemas, automação e experiências digitais que nascem de necessidades concretas.",
   },
   robots: {
     index: true,
@@ -63,17 +70,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${manrope.variable} ${dmMono.variable}`}>
-      <body>
+    <html
+      lang="pt-BR"
+      className={`${sora.variable} ${inter.variable} ${dmMono.variable}`}
+    >
+      <body className="min-h-screen flex flex-col">
         <a
           href="#conteudo-principal"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:bg-[#d6fb4d] focus:text-[#0b0d0c] focus:px-4 focus:py-2 focus:text-xs focus:font-bold"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:bg-[#17191C] focus:text-[#F4F2ED] focus:px-4 focus:py-2 focus:text-xs focus:font-medium"
         >
           Pular para o conteúdo principal
         </a>
-        <div className="page-noise" aria-hidden="true" />
         <Header />
-        {children}
+        <div className="flex-1">{children}</div>
         <Footer />
       </body>
     </html>

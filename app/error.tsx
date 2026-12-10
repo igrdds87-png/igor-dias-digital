@@ -11,44 +11,25 @@ export default function GlobalError({
   return (
     <main
       id="conteudo-principal"
-      className="section-shell"
-      style={{
-        minHeight: "calc(100svh - 164px)",
-        display: "flex",
-        alignItems: "center",
-        paddingTop: 64,
-        paddingBottom: 64,
-      }}
+      className="bg-[#F4F2ED] text-[#17191C] min-h-[calc(100svh-160px)] flex items-center py-20"
     >
-      <div style={{ maxWidth: 620 }}>
-        <p className="eyebrow">
-          <span className="eyebrow-line" aria-hidden="true" /> OCORREU UM
-          IMPREVISTO
-        </p>
-        <h1
-          style={{
-            fontSize: "clamp(34px, 5vw, 56px)",
-            lineHeight: 1.08,
-            letterSpacing: "-0.05em",
-            margin: "20px 0 16px",
-          }}
-        >
-          Não foi possível carregar esta visualização agora.
-        </h1>
-        <p className="hero-lead">
-          Você pode tentar novamente ou retornar para a página inicial.
-        </p>
-        <div className="hero-actions">
-          <button
-            type="button"
-            onClick={() => reset()}
-            className="button button-bright"
-          >
-            Tentar novamente <span aria-hidden="true">↺</span>
-          </button>
-          <Link href="/" className="button button-quiet">
-            Ir para o início <span aria-hidden="true">←</span>
-          </Link>
+      <div className="section-shell">
+        <div className="max-w-xl space-y-5">
+          <p className="mono text-[#A58D68]">OCORREU UM IMPREVISTO</p>
+          <h1 className="font-display text-3xl sm:text-4xl font-medium tracking-[-0.03em]">
+            Não foi possível carregar esta visualização agora.
+          </h1>
+          <p className="text-sm leading-relaxed text-[#858580]">
+            Você pode tentar recarregar ou retornar para a página inicial.
+          </p>
+          <div className="pt-2 flex flex-wrap gap-3">
+            <button type="button" onClick={() => reset()} className="btn-primary">
+              Tentar novamente
+            </button>
+            <Link href="/" className="btn-outline">
+              Ir para o início
+            </Link>
+          </div>
         </div>
       </div>
     </main>

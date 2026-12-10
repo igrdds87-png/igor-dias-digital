@@ -1,86 +1,70 @@
 "use client";
 
 import { useState } from "react";
-import { STUDIO_LINKS } from "@/data/projects";
+import {
+  AudioLines,
+  Calendar,
+  CheckSquare,
+  GraduationCap,
+  Plane,
+  Plus,
+  Settings,
+  Wallet,
+  Zap,
+} from "lucide-react";
+import { STUDIO_ASSETS } from "@/data/projects";
 
-type MeridianTab =
-  | "overview"
+type MeridianModule =
   | "finance"
   | "faculty"
   | "tasks"
   | "agenda"
   | "travel";
 
-interface TabViewData {
-  kicker: string;
-  badge: string;
-  title: string;
+interface ModuleContent {
+  label: string;
   subtitle: string;
-  metrics: [string, string][];
-  listHeading: string;
+  metrics: { label: string; value: string }[];
   items: string[];
 }
 
-const TAB_VIEWS: Record<MeridianTab, TabViewData> = {
-  overview: {
-    kicker: "VISÃO GERAL / AMBIENTE LOCAL",
-    badge: "DEMONSTRAÇÃO",
-    title: "Seu espaço, em contexto.",
-    subtitle: "Um resumo dos módulos reunidos em um só ambiente.",
-    metrics: [
-      ["Saldo fictício", "R$ 2.880"],
-      ["Tarefas pendentes", "03"],
-      ["Agenda", "02"],
-    ],
-    listHeading: "Prioridades do ambiente",
-    items: [
-      "Revisar planejamento semanal",
-      "Organizar atividades acadêmicas",
-      "Conferir compromissos da agenda",
-    ],
-  },
+const MODULE_CONTENT: Record<MeridianModule, ModuleContent> = {
   finance: {
-    kicker: "MÓDULO / FINANÇAS",
-    badge: "AMBIENTE LOCAL",
-    title: "Panorama financeiro",
-    subtitle: "Valores ilustrativos, sem vínculo com qualquer conta real.",
+    label: "Finanças",
+    subtitle: "Organização financeira demonstrativa (valores fictícios).",
     metrics: [
-      ["Entradas", "R$ 4.200"],
-      ["Despesas", "R$ 1.320"],
-      ["Saldo", "R$ 2.880"],
+      { label: "Entradas (exemplo)", value: "R$ 4.200" },
+      { label: "Despesas (exemplo)", value: "R$ 1.320" },
+      { label: "Saldo (exemplo)", value: "R$ 2.880" },
     ],
-    listHeading: "Itens deste módulo",
-    items: ["Moradia · R$ 850", "Transporte · R$ 220", "Alimentação · R$ 250"],
+    items: [
+      "Moradia e infraestrutura · R$ 850 (fictício)",
+      "Transporte · R$ 220 (fictício)",
+      "Alimentação · R$ 250 (fictício)",
+    ],
   },
   faculty: {
-    kicker: "MÓDULO / FACULDADE",
-    badge: "AMBIENTE LOCAL",
-    title: "Rotina acadêmica",
-    subtitle: "Organização de atividades e entregas fictícias.",
+    label: "Faculdade",
+    subtitle: "Acompanhamento de disciplinas, leituras e prazos fictícios.",
     metrics: [
-      ["Disciplinas", "05"],
-      ["Leituras", "03"],
-      ["Entregas", "02"],
+      { label: "Disciplinas", value: "05" },
+      { label: "Leituras pendentes", value: "03" },
+      { label: "Entregas na semana", value: "02" },
     ],
-    listHeading: "Itens deste módulo",
     items: [
-      "Revisar material da semana",
-      "Consolidar leitura pendente",
-      "Organizar cronograma de estudo",
+      "Revisar fichamento da semana",
+      "Consolidar leitura de apoio",
+      "Organizar cronograma de revisão",
     ],
   },
   tasks: {
-    kicker: "MÓDULO / LEMBRETES",
-    badge: "AMBIENTE LOCAL",
-    title: "O que precisa acontecer",
-    subtitle:
-      "Marque as tarefas para atualizar o estado local da demonstração.",
+    label: "Lembretes",
+    subtitle: "Marque os itens para atualizar o estado local da demonstração.",
     metrics: [
-      ["Pendentes", "03"],
-      ["Concluídas", "01"],
-      ["Total", "04"],
+      { label: "Pendentes", value: "03" },
+      { label: "Concluídos", value: "01" },
+      { label: "Prioridade alta", value: "01" },
     ],
-    listHeading: "Atualize suas tarefas",
     items: [
       "Revisar planejamento semanal",
       "Organizar atividades acadêmicas",
@@ -88,209 +72,287 @@ const TAB_VIEWS: Record<MeridianTab, TabViewData> = {
     ],
   },
   agenda: {
-    kicker: "MÓDULO / AGENDA",
-    badge: "AMBIENTE LOCAL",
-    title: "Compromissos organizados",
-    subtitle: "Eventos demonstrativos, sem datas pessoais ou integração externa.",
+    label: "Agenda",
+    subtitle: "Compromissos fictícios organizados por período.",
     metrics: [
-      ["Hoje", "02"],
-      ["Semana", "05"],
-      ["Alertas", "01"],
+      { label: "Hoje", value: "02" },
+      { label: "Esta semana", value: "05" },
+      { label: "Alertas", value: "01" },
     ],
-    listHeading: "Itens deste módulo",
     items: [
       "09:00 · Bloco de planejamento",
       "14:00 · Atividade acadêmica",
-      "16:30 · Revisão de tarefas",
+      "16:30 · Revisão de prioridades",
     ],
   },
   travel: {
-    kicker: "MÓDULO / VIAGENS",
-    badge: "AMBIENTE LOCAL",
-    title: "Planejamento de viagem",
-    subtitle: "Um espaço para organizar destinos, orçamento e etapas.",
+    label: "Viagem",
+    subtitle: "Planejamento de destinos, etapas e orçamento ilustrativo.",
     metrics: [
-      ["Destino", "Exemplo"],
-      ["Etapas", "04"],
-      ["Orçamento", "R$ 1.800"],
+      { label: "Destino", value: "Exemplo" },
+      { label: "Etapas", value: "04" },
+      { label: "Orçamento", value: "R$ 1.800" },
     ],
-    listHeading: "Itens deste módulo",
     items: [
       "Definir deslocamento",
       "Conferir hospedagem",
-      "Organizar roteiro",
+      "Organizar roteiro diário",
     ],
   },
 };
 
-const NAV_TABS: { key: MeridianTab; icon: string; label: string }[] = [
-  { key: "finance", icon: "▱", label: "Finanças" },
-  { key: "faculty", icon: "⌂", label: "Faculdade" },
-  { key: "tasks", icon: "☑", label: "Lembretes" },
-  { key: "agenda", icon: "▦", label: "Agenda" },
-  { key: "travel", icon: "↗", label: "Viagem" },
+const NAV_ITEMS: {
+  key: MeridianModule;
+  label: string;
+  icon: typeof Wallet;
+  dot?: "bronze" | "alert";
+}[] = [
+  { key: "finance", label: "Finanças", icon: Wallet, dot: "bronze" },
+  { key: "faculty", label: "Faculdade", icon: GraduationCap },
+  { key: "tasks", label: "Lembretes", icon: CheckSquare, dot: "alert" },
+  { key: "agenda", label: "Agenda", icon: Calendar, dot: "bronze" },
+  { key: "travel", label: "Viagem", icon: Plane },
 ];
 
 export function MeridianDemo() {
-  const [activeTab, setActiveTab] = useState<MeridianTab>("overview");
-  const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
-  const [query, setQuery] = useState("");
+  const [activeModule, setActiveModule] = useState<MeridianModule>("finance");
+  const [assistantOpen, setAssistantOpen] = useState(false);
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
+  const [question, setQuestion] = useState("");
   const [reply, setReply] = useState(
-    "Meridian consulta somente os dados fictícios disponíveis neste ambiente demonstrativo."
+    "Sou a Meridian. Consulto somente os dados fictícios desta tela demonstrativa (finanças, faculdade, lembretes, agenda e viagem)."
   );
 
-  const view = TAB_VIEWS[activeTab];
+  const current = MODULE_CONTENT[activeModule];
 
-  const toggleItem = (key: string) => {
-    setCheckedItems((prev) => ({ ...prev, [key]: !prev[key] }));
+  const toggleCheck = (key: string) => {
+    setChecked((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
-  const handleAssistantSubmit = (e: React.FormEvent) => {
+  const handleAsk = (e: React.FormEvent) => {
     e.preventDefault();
-    const q = query.trim().toLowerCase();
+    const q = question.trim().toLowerCase();
     if (!q) return;
 
     let answer =
-      "Posso consultar os módulos desta demonstração: agenda, tarefas, finanças, faculdade e viagens. Os dados são fictícios e permanecem somente nesta tela.";
+      "Posso responder sobre os módulos fictícios desta demonstração: finanças, faculdade, lembretes, agenda e viagem.";
 
-    if (q.includes("agenda") || q.includes("compromisso")) {
+    if (q.includes("financ") || q.includes("saldo") || q.includes("despesa")) {
       answer =
-        "Na agenda demonstrativa há dois compromissos de exemplo: um bloco de planejamento e uma atividade acadêmica. Não existe conexão com calendários reais.";
-    } else if (q.includes("tarefa") || q.includes("pend") || q.includes("lembrete")) {
-      const doneCount = TAB_VIEWS.tasks.items.filter(
-        (item) => checkedItems[`tasks:${item}`] || checkedItems[`overview:${item}`]
-      ).length;
-      const openCount = Math.max(0, 3 - doneCount);
-      answer = `O painel demonstrativo apresenta ${openCount} tarefa(s) em aberto neste momento. Você pode marcar ou desmarcar cada item localmente nesta tela.`;
+        "No módulo Finanças (fictício): entradas de R$ 4.200, despesas de R$ 1.320 e saldo demonstrativo de R$ 2.880.";
+    } else if (q.includes("agenda") || q.includes("horário")) {
+      answer =
+        "Na agenda demonstrativa há dois compromissos de exemplo para hoje: bloco de planejamento às 09:00 e atividade acadêmica às 14:00.";
     } else if (
-      q.includes("finance") ||
-      q.includes("saldo") ||
-      q.includes("dinheiro")
+      q.includes("lembrete") ||
+      q.includes("tarefa") ||
+      q.includes("pend")
     ) {
       answer =
-        "O saldo ilustrativo deste ambiente é de R$ 2.880 (R$ 4.200 de entradas fictícias e R$ 1.320 de despesas fictícias). Nenhum dado bancário ou pessoal está conectado.";
-    } else if (q.includes("faculdade") || q.includes("acad")) {
+        "Há 3 lembretes demonstrativos na lista. Você pode marcá-los localmente no módulo Lembretes.";
+    } else if (q.includes("facul") || q.includes("acad")) {
       answer =
-        "O módulo acadêmico reúne disciplinas, leituras e entregas fictícias para ilustrar a organização da rotina.";
-    } else if (q.includes("viagem")) {
+        "O módulo Faculdade exibe 5 disciplinas e 2 entregas fictícias para a semana.";
+    } else if (q.includes("viag")) {
       answer =
-        "O módulo de viagens permite estruturar destino, etapas e orçamento. Nesta demonstração, as informações são exemplos.";
+        "O módulo Viagem organiza um roteiro demonstrativo em 4 etapas com orçamento ilustrativo de R$ 1.800.";
     }
 
     setReply(`Meridian: ${answer}`);
-    setQuery("");
+    setQuestion("");
   };
 
   return (
-    <div className="demo-container">
-      <p className="demo-note">
-        MERIDIAN ORIGINAL / AMBIENTE LOCAL DE DEMONSTRAÇÃO · DADOS FICTÍCIOS ·
-        SEM SINCRONIZAÇÃO EXTERNA
-      </p>
-
-      <div className="meridian-demo">
-        <header className="meridian-demo-topbar">
+    <div className="border border-[#DDDAD1] bg-[#FAF9F6] text-[#17191C] shadow-[0_18px_50px_rgba(23,25,28,0.05)]">
+      {/* True Meridian Top Bar */}
+      <div className="grid grid-cols-3 items-center px-5 sm:px-8 pt-6 pb-4">
+        <div className="justify-self-start">
           <button
-            className="meridian-shortcuts"
             type="button"
-            onClick={() => setActiveTab("overview")}
+            onClick={() => setActiveModule("finance")}
+            className="inline-flex items-center gap-2 rounded-full border border-[#DDDAD1] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-medium text-[#555652] hover:border-[#A58D68] transition-colors"
           >
-            ⌁ &nbsp; Atalhos
+            <Zap className="h-3.5 w-3.5 text-[#858580]" />
+            <span>Atalhos</span>
           </button>
-
-          <div className="meridian-demo-brand">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={STUDIO_LINKS.meridianIcon} alt="" />
-            <span>MERIDIAN</span>
-          </div>
-
-          <div className="meridian-demo-actions" aria-hidden="true">
-            <span>◉</span>
-            <span>＋</span>
-            <span>⚙</span>
-          </div>
-        </header>
-
-        <div className="meridian-demo-welcome">
-          <h3>Bem-vindo ao ambiente</h3>
-          <p>Ambiente demonstrativo &nbsp;·&nbsp; Dados fictícios</p>
-          <small>● &nbsp; 1 lembrete de exemplo</small>
         </div>
 
-        <nav className="meridian-demo-nav" aria-label="Módulos da Meridian">
-          {NAV_TABS.map((tab) => (
+        <div className="justify-self-center flex items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={STUDIO_ASSETS.meridianLogo}
+            alt="Logo oficial da Meridian"
+            className="h-7 w-7 rounded-md object-contain"
+          />
+          <span className="font-display text-sm sm:text-base font-medium tracking-[0.26em] text-[#17191C]">
+            MERIDIAN
+          </span>
+        </div>
+
+        <div className="justify-self-end flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setAssistantOpen((prev) => !prev)}
+            aria-label="Abrir assistente contextual Meridian"
+            title="Assistente Meridian"
+            className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+              assistantOpen
+                ? "border-[#A58D68] bg-[#A58D68]/15 text-[#8C7552]"
+                : "border-[#DDDAD1] bg-[#FFFFFF] text-[#A58D68] hover:border-[#A58D68]"
+            }`}
+          >
+            <AudioLines className="h-4 w-4" />
+          </button>
+          <span
+            aria-hidden="true"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#A58D68] text-[#FFFFFF]"
+          >
+            <Plus className="h-4 w-4" />
+          </span>
+          <span
+            aria-hidden="true"
+            className="hidden sm:flex h-9 w-9 items-center justify-center text-[#858580]"
+          >
+            <Settings className="h-4 w-4" />
+          </span>
+        </div>
+      </div>
+
+      {/* Centered Welcome Block (Strictly Anonymized — No Personal Name) */}
+      <div className="px-6 pt-3 pb-7 text-center">
+        <p className="font-display text-lg sm:text-xl font-medium text-[#17191C]">
+          Bem-vindo ao ambiente
+        </p>
+        <p className="mt-1.5 text-xs text-[#858580] flex items-center justify-center gap-2">
+          <span>Ambiente demonstrativo</span>
+          <span className="h-1.5 w-1.5 rounded-full bg-[#A58D68]" />
+          <span className="font-medium text-[#17191C]">Dados fictícios</span>
+        </p>
+        <div className="mt-4 inline-flex items-center gap-2 text-xs text-[#555652]">
+          <span className="h-2 w-2 rounded-full bg-[#C9544D] shadow-[0_0_8px_rgba(201,84,77,0.45)]" />
+          <span>1 lembrete de exemplo neste painel</span>
+        </div>
+      </div>
+
+      {/* Horizontal 5-Module Navigation (Faithful to True Meridian Home) */}
+      <nav
+        aria-label="Módulos da Meridian"
+        className="flex flex-wrap items-center justify-center gap-2 sm:gap-6 border-y border-[#E6E3DC] bg-[#FFFFFF]/70 px-4 py-3.5"
+      >
+        {NAV_ITEMS.map((item) => {
+          const Icon = item.icon;
+          const active = activeModule === item.key;
+          return (
             <button
-              key={tab.key}
+              key={item.key}
               type="button"
-              onClick={() => setActiveTab(tab.key)}
-              className={`meridian-demo-tab ${
-                activeTab === tab.key ? "active" : ""
+              onClick={() => setActiveModule(item.key)}
+              className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs sm:text-[13px] transition-colors rounded-md ${
+                active
+                  ? "bg-[#F4F2ED] text-[#17191C] font-medium"
+                  : "text-[#6D6E6A] hover:text-[#17191C]"
               }`}
             >
-              {tab.icon} &nbsp; {tab.label}
-            </button>
-          ))}
-        </nav>
-
-        <section className="meridian-demo-main">
-          <div className="meridian-demo-top">
-            <span>{view.kicker}</span>
-            <b>{view.badge}</b>
-          </div>
-
-          <h3>{view.title}</h3>
-          <p>{view.subtitle}</p>
-
-          <div className="meridian-cards">
-            {view.metrics.map(([label, value]) => (
-              <div key={label} className="meridian-card">
-                <small>{label}</small>
-                <strong>{value}</strong>
-              </div>
-            ))}
-          </div>
-
-          <div className="meridian-demo-list">
-            <h4>{view.listHeading}</h4>
-            {view.items.map((item) => {
-              const key = `${activeTab}:${item}`;
-              const checked = Boolean(checkedItems[key]);
-              return (
-                <label key={key} className="meridian-demo-task">
-                  <input
-                    type="checkbox"
-                    checked={checked}
-                    onChange={() => toggleItem(key)}
-                  />
+              <span className="relative inline-flex">
+                <Icon className="h-4 w-4 stroke-[1.6]" />
+                {item.dot && (
                   <span
-                    style={{
-                      textDecoration: checked ? "line-through" : "none",
-                      opacity: checked ? 0.55 : 1,
-                    }}
-                  >
-                    {item}
-                  </span>
-                </label>
-              );
-            })}
+                    className={`absolute -top-0.5 -right-1 h-1.5 w-1.5 rounded-full ${
+                      item.dot === "alert" ? "bg-[#C9544D]" : "bg-[#A58D68]"
+                    }`}
+                  />
+                )}
+              </span>
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* Active Module View */}
+      <div className="mx-auto max-w-3xl px-5 sm:px-8 py-7 space-y-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h4 className="font-display text-lg font-medium text-[#17191C]">
+              {current.label}
+            </h4>
+            <p className="text-xs text-[#858580] mt-0.5">{current.subtitle}</p>
+          </div>
+          <span className="mono text-[10px] text-[#A58D68]">
+            PRÉVIA INTERATIVA LOCAL
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {current.metrics.map((m) => (
+            <div
+              key={m.label}
+              className="border border-[#E6E3DC] bg-[#FFFFFF] px-4 py-3.5"
+            >
+              <p className="text-[11px] text-[#858580]">{m.label}</p>
+              <p className="mt-1 font-display text-lg font-medium text-[#17191C]">
+                {m.value}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="border border-[#E6E3DC] bg-[#FFFFFF] p-4 space-y-2.5">
+          {current.items.map((item) => {
+            const key = `${activeModule}:${item}`;
+            const isDone = Boolean(checked[key]);
+            return (
+              <label
+                key={key}
+                className="flex items-center gap-3 text-xs sm:text-[13px] text-[#4A4B47] cursor-pointer py-1 border-b last:border-b-0 border-[#F0EEE8]"
+              >
+                <input
+                  type="checkbox"
+                  checked={isDone}
+                  onChange={() => toggleCheck(key)}
+                  className="accent-[#A58D68]"
+                />
+                <span className={isDone ? "line-through text-[#858580]" : ""}>
+                  {item}
+                </span>
+              </label>
+            );
+          })}
+        </div>
+
+        {/* Contextual Meridian Assistant */}
+        <div className="border border-[#E6E3DC] bg-[#FFFFFF] p-4 space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-2 text-xs font-medium text-[#17191C]">
+              <AudioLines className="h-3.5 w-3.5 text-[#A58D68]" />
+              <span>Assistente Meridian (contexto interno)</span>
+            </span>
+            <span className="text-[10px] text-[#858580]">
+              Dados fictícios locais
+            </span>
           </div>
 
-          <div className="assistant-response" aria-live="polite">
+          <p className="text-xs leading-relaxed text-[#555652]" aria-live="polite">
             {reply}
-          </div>
+          </p>
 
-          <form className="assistant-demo" onSubmit={handleAssistantSubmit}>
+          <form onSubmit={handleAsk} className="flex flex-col sm:flex-row gap-2">
             <input
               type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Pergunte à Meridian sobre este painel..."
-              aria-label="Pergunte à Meridian sobre este painel"
-              autoComplete="off"
+              value={question}
+              onChange={(e) => setQuestion(e.target.value)}
+              placeholder="Pergunte à Meridian sobre finanças, agenda ou lembretes..."
+              aria-label="Perguntar à assistente Meridian"
+              className="flex-1 border border-[#DDDAD1] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#17191C] placeholder:text-[#858580]"
             />
-            <button type="submit">CONSULTAR</button>
+            <button
+              type="submit"
+              className="border border-[#A58D68] bg-[#A58D68] px-4 py-2 text-xs font-medium text-[#FFFFFF] hover:bg-[#8C7552] transition-colors cursor-pointer"
+            >
+              Consultar
+            </button>
           </form>
-        </section>
+        </div>
       </div>
     </div>
   );

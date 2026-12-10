@@ -1,15 +1,20 @@
 :root {
-  --ink: #0b0d0c;
-  --ink-2: #111512;
-  --paper: #eef0e9;
-  --paper-2: #e2e5dc;
-  --muted: #8d938b;
-  --line: rgba(237, 241, 231, 0.16);
-  --line-dark: rgba(15, 19, 16, 0.16);
-  --acid: #d6fb4d;
-  --acid-dark: #b7de31;
-  --white: #f5f6f0;
-  --mono: var(--font-dm-mono), "DM Mono", ui-monospace, SFMono-Regular, monospace;
-  --sans: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
-  --ease: cubic-bezier(0.2, 0.72, 0.18, 1);
+  /* Paleta oficial — IGOR DIAS DIGITAL */
+  --bg-canvas: #F4F2ED;
+  --bg-surface: #FFFFFF;
+  --bg-graphite: #17191C;
+  --bg-black: #111214;
+  --text-primary: #17191C;
+  --text-secondary: #858580;
+  --text-on-dark: #F4F2ED;
+  --text-on-dark-muted: #9A9994;
+  --accent-bronze: #A58D68;
+  --accent-bronze-deep: #8C7552;
+  --border-subtle: #DDDAD1;
+  --border-dark: rgba(244, 242, 237, 0.14);
+
+  --font-display: var(--font-sora), "Sora", system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-dm-mono), "DM Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }

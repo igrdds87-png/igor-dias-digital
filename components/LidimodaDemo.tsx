@@ -1,168 +1,72 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { LIDI_IMAGES } from "@/data/projects";
+import { ArrowUpRight } from "lucide-react";
+import { STUDIO_LINKS } from "@/data/projects";
 
-interface ShopProduct {
-  id: string;
-  name: string;
-  category: string;
-  price: number;
-  image: string;
-  description: string;
-}
-
-const SHOP_PRODUCTS: ShopProduct[] = [
-  {
-    id: "casual",
-    name: "Conjunto casual",
-    category: "Conjuntos",
-    price: 219,
-    image: LIDI_IMAGES.casual,
-    description: "Conjunto demonstrativo inspirado na vitrine original.",
-  },
-  {
-    id: "knit",
-    name: "Casaco de tricô",
-    category: "Blusas & casacos",
-    price: 189,
-    image: LIDI_IMAGES.knit,
-    description: "Peça demonstrativa com imagem do acervo público da loja.",
-  },
-  {
-    id: "dress",
-    name: "Vestido babados",
-    category: "Vestidos",
-    price: 249,
-    image: LIDI_IMAGES.dress,
-    description: "Peça demonstrativa inspirada na coleção publicada.",
-  },
-];
-
-const formatMoney = (value: number) =>
-  value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-
-interface LidimodaDemoProps {
-  onNotify?: (message: string) => void;
-}
-
-export function LidimodaDemo({ onNotify }: LidimodaDemoProps) {
-  const [cart, setCart] = useState<ShopProduct[]>([]);
-  const [localNotice, setLocalNotice] = useState<string | null>(null);
-
-  const notify = (msg: string) => {
-    if (onNotify) {
-      onNotify(msg);
-    } else {
-      setLocalNotice(msg);
-      window.setTimeout(() => setLocalNotice(null), 2400);
-    }
-  };
-
-  const total = cart.reduce((sum, item) => sum + item.price, 0);
-
-  const handleAdd = (product: ShopProduct) => {
-    setCart((prev) => [...prev, product]);
-    notify(`${product.name} adicionada à sacola demonstrativa.`);
-  };
-
-  const handleInspectCart = () => {
-    notify(
-      `${cart.length} peça(s) · ${formatMoney(total)} — ambiente fictício.`
-    );
-  };
-
-  const handleSimulateOrder = () => {
-    if (cart.length === 0) {
-      notify("Adicione uma peça para simular o pedido.");
-      return;
-    }
-    notify("Simulação concluída. Nenhum pedido foi enviado.");
-    setCart([]);
-  };
+export function LidimodaDemo() {
+  const [loaded, setLoaded] = useState(false);
 
   return (
-    <div className="demo-container">
-      <p className="demo-note">
-        LIDIMODA / PRÉVIA LOCAL COM IMAGENS ORIGINAIS DA LOJA · PRODUTOS E
-        PREÇOS FICTÍCIOS · PAGAMENTO DESATIVADO
-      </p>
+    <div className="border border-[#DDDAD1] bg-[#FFFFFF] shadow-[0_18px_50px_rgba(23,25,28,0.06)]">
+      {/* Frame Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDDAD1] bg-[#F4F2ED] px-5 py-3">
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-[#DDDAD1]" />
+            <span className="h-2 w-2 rounded-full bg-[#DDDAD1]" />
+            <span className="h-2 w-2 rounded-full bg-[#A58D68]" />
+          </div>
+          <span className="mono text-[10px] text-[#555652]">
+            LIDIMODA · PRÉVIA VISUAL DA PÁGINA INICIAL
+          </span>
+        </div>
+        <span className="mono text-[10px] text-[#858580]">
+          APRESENTAÇÃO VISUAL
+        </span>
+      </div>
 
-      <div className="shop-demo">
-        <header className="shop-demo-header">
-          <span className="shop-demo-brand">LIDIMODA</span>
-          <button type="button" onClick={handleInspectCart}>
-            SACOLA ({cart.length})
-          </button>
-        </header>
-
-        <div className="shop-demo-hero">
-          <div>
-            <small>COLEÇÃO / DEMONSTRAÇÃO</small>
-            <h3>Uma vitrine digital pensada para a compra fluir.</h3>
-            <p>
-              Descubra as peças, escolha o tamanho e experimente a sacola. Este
-              ambiente não envia pedidos nem realiza cobranças.
+      {/* Non-Interactive Visual Showcase of the True LidiModa Homepage */}
+      <div className="relative h-[520px] sm:h-[620px] w-full overflow-hidden bg-[#F3EEE7]">
+        {!loaded && (
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[#F3EEE7] text-[#17191C]">
+            <span className="mono text-[10px] text-[#A58D68]">LIDIMODA</span>
+            <p className="text-xs text-[#858580]">
+              Carregando prévia da página inicial...
             </p>
           </div>
-          <div className="shop-demo-hero-img">
-            <Image
-              src={LIDI_IMAGES.casual}
-              alt="Conjunto da vitrine LidiModa"
-              fill
-              sizes="(max-width: 680px) 100vw, 480px"
-              style={{ objectFit: "cover" }}
-            />
-          </div>
-        </div>
-
-        <div className="shop-demo-grid">
-          {SHOP_PRODUCTS.map((product) => (
-            <article key={product.id} className="shop-item">
-              <div className="shop-item-img">
-                <Image
-                  src={product.image}
-                  alt={product.name}
-                  fill
-                  sizes="(max-width: 680px) 33vw, 280px"
-                  style={{ objectFit: "cover" }}
-                />
-              </div>
-              <b>{product.name}</b>
-              <small>{product.category} · valor ilustrativo</small>
-              <button type="button" onClick={() => handleAdd(product)}>
-                ADICIONAR · {formatMoney(product.price)}
-              </button>
-            </article>
-          ))}
-        </div>
-
-        <div className="shop-demo-cart">
-          <span>
-            {cart.length > 0
-              ? `${cart.length} peça(s) na sacola demonstrativa.`
-              : "Sua sacola demonstrativa está vazia."}
-          </span>
-          <strong>{formatMoney(total)}</strong>
-          <button type="button" onClick={handleSimulateOrder}>
-            SIMULAR PEDIDO
-          </button>
-        </div>
-
-        {localNotice && (
-          <p
-            role="status"
-            style={{
-              marginTop: 10,
-              fontSize: 11,
-              color: "#5d4f40",
-              fontWeight: 600,
-            }}
-          >
-            {localNotice}
-          </p>
         )}
+        <iframe
+          src={STUDIO_LINKS.lidimoda}
+          title="Prévia visual da página inicial da LidiModa"
+          loading="eager"
+          tabIndex={-1}
+          scrolling="no"
+          onLoad={() => setLoaded(true)}
+          referrerPolicy="strict-origin-when-cross-origin"
+          className={`h-full w-full border-0 pointer-events-none select-none transition-opacity duration-500 ${
+            loaded ? "opacity-100" : "opacity-0"
+          }`}
+        />
+        {/* Transparent protective shield ensuring strictly non-interactive visual showcase */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-20 bg-gradient-to-t from-[#111214]/15 via-transparent to-transparent"
+        />
+      </div>
+
+      {/* External Original Store Footer */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#DDDAD1] bg-[#FFFFFF] px-6 py-4">
+        <span className="text-xs text-[#858580]">Conheça a loja original</span>
+        <a
+          href={STUDIO_LINKS.lidimoda}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-primary !py-2.5 !px-5 !text-xs"
+        >
+          <span>Explorar projeto</span>
+          <ArrowUpRight className="h-3.5 w-3.5" />
+        </a>
       </div>
     </div>
   );

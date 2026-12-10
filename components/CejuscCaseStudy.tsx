@@ -1,134 +1,49 @@
-"use client";
-
-import { useState } from "react";
-
-const CEJUSC_STEPS = [
-  {
-    tab: "01 · INÍCIO",
-    fieldLabel: "REFERÊNCIA INTERNA",
-    fieldValue: "DEMO-0001 · Registro ilustrativo",
-    secondLabel: "HORÁRIO DA AUDIÊNCIA",
-    secondValue: "08:30 · Exemplo",
-    thirdLabel: "TIPO DE FLUXO",
-    thirdValue: "Conciliação empresarial",
-    nextAction: "Conferir informações básicas",
-  },
-  {
-    tab: "02 · POLO ATIVO",
-    fieldLabel: "POLO ATIVO",
-    fieldValue: "Parte requerente · Identificação fictícia",
-    secondLabel: "REPRESENTAÇÃO",
-    secondValue: "Comparecimento e procuração · Modelo demonstrativo",
-    thirdLabel: "PRÓXIMA AÇÃO",
-    thirdValue: "Organizar o polo ativo",
-    nextAction: "Organizar o polo ativo",
-  },
-  {
-    tab: "03 · POLO PASSIVO",
-    fieldLabel: "POLO PASSIVO",
-    fieldValue: "Parte requerida · Identificação fictícia",
-    secondLabel: "REPRESENTAÇÃO",
-    secondValue: "Preposto e advogado · Registro ilustrativo",
-    thirdLabel: "PRÓXIMA AÇÃO",
-    thirdValue: "Organizar o polo passivo",
-    nextAction: "Organizar o polo passivo",
-  },
-  {
-    tab: "04 · RESULTADO",
-    fieldLabel: "RESULTADO",
-    fieldValue: "Etapa demonstrativa · Sem registro real",
-    secondLabel: "OPÇÕES DO FLUXO",
-    secondValue: "Acordo, acordo parcial, sem acordo ou redesignação",
-    thirdLabel: "PRÓXIMA AÇÃO",
-    thirdValue: "Selecionar um resultado",
-    nextAction: "Selecionar um resultado",
-  },
-  {
-    tab: "05 · TERMO",
-    fieldLabel: "TERMO",
-    fieldValue: "Prévia conceitual · Não é documento oficial",
-    secondLabel: "EXPORTAÇÃO",
-    secondValue: "Estrutura organizada para conferência interna",
-    thirdLabel: "PRÓXIMA AÇÃO",
-    thirdValue: "Revisar a estrutura do termo",
-    nextAction: "Revisar a estrutura do termo",
-  },
-];
+import Image from "next/image";
+import { STUDIO_ASSETS } from "@/data/projects";
 
 export function CejuscCaseStudy() {
-  const [stepIndex, setStepIndex] = useState(0);
-  const current = CEJUSC_STEPS[stepIndex];
-
-  const handleNext = () => {
-    setStepIndex((prev) => (prev + 1) % CEJUSC_STEPS.length);
-  };
-
   return (
-    <div className="demo-container">
-      <p className="demo-note">
-        ESTUDO DE CASO VISUAL / AMBIENTE FICTÍCIO · SEM PROCESSOS, NOMES OU
-        DOCUMENTOS REAIS
-      </p>
-
-      <div className="cejust-demo">
-        <div className="cejust-head">
-          <strong>
-            CEJUSC EMPRESARIAL <span style={{ color: "#8e9d4a" }}>/</span> FLUXO
-            DE APOIO
-          </strong>
-          <span>DEMONSTRAÇÃO INDEPENDENTE</span>
+    <div className="border border-[#DDDAD1] bg-[#FFFFFF]">
+      {/* Subtle Browser/App Header */}
+      <div className="flex items-center justify-between gap-4 border-b border-[#DDDAD1] bg-[#F4F2ED] px-5 py-3">
+        <div className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-[#DDDAD1]" />
+          <span className="h-2 w-2 rounded-full bg-[#DDDAD1]" />
+          <span className="h-2 w-2 rounded-full bg-[#A58D68]/70" />
         </div>
+        <span className="mono text-[10px] text-[#858580]">
+          TELA INICIAL · REFERÊNCIA VISUAL ANONIMIZADA
+        </span>
+      </div>
 
-        <div className="cejust-progress" role="tablist" aria-label="Etapas do fluxo CEJUSC">
-          {CEJUSC_STEPS.map((step, index) => (
-            <button
-              key={step.tab}
-              type="button"
-              role="tab"
-              aria-selected={index === stepIndex}
-              className={index === stepIndex ? "active" : ""}
-              onClick={() => setStepIndex(index)}
-            >
-              {step.tab}
-            </button>
-          ))}
-        </div>
-
-        <div className="cejust-body">
-          <div className="cejust-info">
-            <small>ORIGEM DO PROJETO</small>
-            <h4>Automatizar uma rotina real.</h4>
-            <p>
-              O primeiro desenvolvimento foi pensado para organizar as
-              informações necessárias à preparação das audiências, em uma
-              sequência guiada e mais previsível.
-            </p>
-          </div>
-
-          <div className="cejust-fields">
-            <div className="cejust-field">
-              <small>{current.fieldLabel}</small>
-              <b>{current.fieldValue}</b>
-            </div>
-            <div className="cejust-field">
-              <small>{current.secondLabel}</small>
-              <b>{current.secondValue}</b>
-            </div>
-            <div className="cejust-field">
-              <small>{current.thirdLabel}</small>
-              <b>{current.thirdValue}</b>
-            </div>
-            <button
-              type="button"
-              className="cejust-next"
-              onClick={handleNext}
-            >
-              {stepIndex === CEJUSC_STEPS.length - 1
-                ? "RECOMEÇAR ↺"
-                : "PRÓXIMA ETAPA →"}
-            </button>
+      {/* Authentic Screenshot Showcase */}
+      <div className="bg-[#FAF9F7] p-6 sm:p-10">
+        <div className="relative mx-auto w-full max-w-3xl overflow-hidden border border-[#DDDAD1] bg-[#FFFFFF] shadow-[0_18px_50px_rgba(23,25,28,0.06)]">
+          <div className="relative aspect-[16/9] w-full">
+            <Image
+              src={STUDIO_ASSETS.cejuscHome}
+              alt="Captura da tela inicial do sistema CEJUSC Empresarial — Assistente de Termos de Audiência"
+              fill
+              sizes="(max-width: 1024px) 100vw, 760px"
+              style={{ objectFit: "contain", backgroundColor: "#FFFFFF" }}
+            />
           </div>
         </div>
+      </div>
+
+      {/* Editorial Caption */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DDDAD1] bg-[#FFFFFF] px-6 py-4">
+        <div>
+          <p className="font-display text-sm font-semibold tracking-[0.04em] text-[#17191C]">
+            CEJUSC EMPRESARIAL
+          </p>
+          <p className="text-xs text-[#858580]">
+            Sistema de organização e preparação de audiências.
+          </p>
+        </div>
+        <span className="mono text-[10px] text-[#858580]">
+          ESTUDO DE CASO · SEM DADOS PROCESSUAIS
+        </span>
       </div>
     </div>
   );
