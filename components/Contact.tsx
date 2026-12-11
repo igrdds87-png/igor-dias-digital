@@ -1,10 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
-import { getWhatsAppUrl } from "@/config/site";
+
+const WHATSAPP_URL =
+  "https://wa.me/5596992089782?text=Ol%C3%A1%2C%20Igor!%20Visitei%20o%20site%20da%20IGOR%20DIAS%20DIGITAL%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.";
 
 export function Contact() {
-  const whatsappUrl =
-    getWhatsAppUrl() ??
-    "https://wa.me/5596992089782?text=Ol%C3%A1%2C%20Igor!%20Visitei%20o%20site%20da%20IGOR%20DIAS%20DIGITAL%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.";
+  const whatsappUrl = WHATSAPP_URL;
 
   return (
     <section

@@ -14,6 +14,8 @@ export interface StudioProject {
   short: string;
   subtitle: string;
   category: string;
+  shortDescription: string;
+  fullDescription: string;
   description: string;
   origin: string;
   solution: string;
@@ -27,6 +29,7 @@ export const STUDIO_ASSETS = {
   meridianHome: "/images/real/meridian-home-anon.png",
   cejuscSlide1: "/images/real/cejusc-slide-1.png",
   cejuscSlide2: "/images/real/cejusc-slide-2.png",
+  lidimodaPoster: "/images/lidimoda-cover.jpg",
 };
 
 export const STUDIO_LINKS = {
@@ -40,64 +43,80 @@ export const projects: StudioProject[] = [
     id: "cejusc",
     slug: "cejusc-empresarial",
     number: "01",
-    title: "CEJUSC EMPRESARIAL",
+    title: "CEJUSC Empresarial",
     short: "CEJUSC EMPRESARIAL",
     subtitle: "Sistema de organização e preparação de audiências.",
     category: "AUTOMAÇÃO DE ROTINA JURÍDICA",
+    shortDescription:
+      "Sistema criado na rotina do estágio para transformar uma tarefa repetitiva em um fluxo ágil de preparação de audiências.",
+    fullDescription:
+      "Nasceu de uma necessidade real no estágio e hoje faz parte da rotina de trabalho. Em vez de redigir termos de audiência do zero a cada atendimento, o sistema organiza o fluxo e entrega o termo pronto — basta copiar e colar, poupando tempo e reduzindo retrabalho.",
     description:
-      "Uma ferramenta criada a partir da experiência prática no estágio, para organizar informações e otimizar tarefas relacionadas à rotina de audiências de conciliação.",
+      "Nasceu de uma necessidade real no estágio e hoje faz parte da rotina de trabalho. Em vez de redigir termos de audiência do zero a cada atendimento, o sistema organiza o fluxo e entrega o termo pronto — basta copiar e colar, poupando tempo e reduzindo retrabalho.",
     origin:
-      "Uma ferramenta criada a partir da experiência prática no estágio, para organizar informações e otimizar tarefas relacionadas à rotina de audiências de conciliação.",
+      "Sistema criado na rotina do estágio para transformar uma tarefa repetitiva em um fluxo ágil de preparação de audiências.",
     solution:
-      "Estruturada em etapas claras para reduzir tarefas repetitivas na preparação de termos e conferência de informações, mantendo previsibilidade e agilidade no atendimento.",
+      "Em vez de redigir termos de audiência do zero a cada atendimento, o sistema organiza o fluxo e entrega o termo pronto — basta copiar e colar, poupando tempo e reduzindo retrabalho.",
     originalUrl: null,
   },
   {
     id: "meridian",
     slug: "meridian",
     number: "02",
-    title: "MERIDIAN",
+    title: "Meridian",
     short: "MERIDIAN",
     subtitle: "Personal Command Center",
     category: "PROJETO AUTORAL",
+    shortDescription:
+      "Proposta autoral de Personal Command Center: nasceu como um centro de comando pessoal e evoluiu para uma ferramenta única de organização.",
+    fullDescription:
+      "Diferente dos projetos comerciais, a Meridian nasceu com a ideia de ser o meu próprio comandante no dia a dia — reunindo finanças, faculdade, agenda, lembretes e viagens em um único ambiente com assistente contextual integrada.",
     description:
-      "A Meridian é meu Personal Command Center, criado para reunir em um único ambiente minhas finanças, faculdade, agenda, lembretes e viagens, com uma assistente contextual integrada.",
+      "Diferente dos projetos comerciais, a Meridian nasceu com a ideia de ser o meu próprio comandante no dia a dia — reunindo finanças, faculdade, agenda, lembretes e viagens em um único ambiente com assistente contextual integrada.",
     origin:
-      "A Meridian é meu Personal Command Center, criado para reunir em um único ambiente minhas finanças, faculdade, agenda, lembretes e viagens, com uma assistente contextual integrada.",
+      "Proposta autoral de Personal Command Center: nasceu como um centro de comando pessoal e evoluiu para uma ferramenta única de organização.",
     solution:
-      "Interface própria construída para centralizar a rotina diária com clareza visual e uma assistente contextual operando apenas sobre o ambiente interno.",
+      "Interface própria construída para centralizar finanças, faculdade, agenda, lembretes e viagens em um único ambiente com assistente contextual integrada.",
     originalUrl: null,
   },
   {
     id: "paes",
     slug: "paes-servicos",
     number: "03",
-    title: "PAES SERVIÇOS",
+    title: "Paes Serviços",
     short: "PAES SERVIÇOS",
     subtitle: "Website institucional e qualificação comercial",
     category: "GESTÃO DE FACILITIES B2B",
+    shortDescription:
+      "Site institucional desenvolvido para apresentar os serviços da empresa com seriedade e direcionar o cliente direto para o WhatsApp.",
+    fullDescription:
+      "Estrutura corporativa pensada para transmitir profissionalismo e credibilidade imediata, organizando as frentes de atuação em facilities e conduzindo o interessado direto para o atendimento comercial via WhatsApp.",
     description:
-      "Site institucional para gestão de facilities e terceirização de serviços, combinando identidade corporativa, apresentação das frentes de atuação e fluxo estruturado de solicitação comercial.",
+      "Estrutura corporativa pensada para transmitir profissionalismo e credibilidade imediata, organizando as frentes de atuação em facilities e conduzindo o interessado direto para o atendimento comercial via WhatsApp.",
     origin:
-      "Desenvolvido para apresentar a operação da empresa com clareza e permitir que potenciais clientes especificassem o perfil do estabelecimento e os serviços desejados.",
+      "Site institucional desenvolvido para apresentar os serviços da empresa com seriedade e direcionar o cliente direto para o WhatsApp.",
     solution:
-      "Presença digital corporativa com navegação fluida, apresentação dos serviços e qualificação comercial integrada.",
+      "Estrutura corporativa pensada para transmitir profissionalismo e credibilidade imediata, organizando as frentes de atuação em facilities e conduzindo o interessado direto para o atendimento comercial via WhatsApp.",
     originalUrl: STUDIO_LINKS.paesExternal,
   },
   {
     id: "lidimoda",
     slug: "lidimoda",
     number: "04",
-    title: "LIDIMODA",
+    title: "Lidimoda",
     short: "LIDIMODA",
     subtitle: "E-commerce de moda feminina",
     category: "COMÉRCIO DIGITAL",
+    shortDescription:
+      "Loja virtual de moda feminina que mantém a marca funcionando 24 horas por dia, permitindo compras a qualquer momento.",
+    fullDescription:
+      "Vitrine digital feita para dar autonomia total à cliente: mesmo de madrugada, às 3h da manhã, é possível explorar as peças, escolher tamanhos, montar a sacola e fechar o pedido sem depender de atendimento humano na hora.",
     description:
-      "Loja virtual de moda feminina construída para unir vitrine editorial organizada, seleção de peças e tamanhos, sacola de compras e fluxo integrado de pedidos.",
+      "Vitrine digital feita para dar autonomia total à cliente: mesmo de madrugada, às 3h da manhã, é possível explorar as peças, escolher tamanhos, montar a sacola e fechar o pedido sem depender de atendimento humano na hora.",
     origin:
-      "Criada para estruturar a presença digital e simplificar a jornada de compra online de uma operação real de moda feminina.",
+      "Loja virtual de moda feminina que mantém a marca funcionando 24 horas por dia, permitindo compras a qualquer momento.",
     solution:
-      "Vitrine organizada por categorias com experiência de navegação limpa e integração comercial.",
+      "Vitrine digital feita para dar autonomia total à cliente: explorar peças, escolher tamanhos, montar a sacola e fechar o pedido a qualquer hora.",
     originalUrl: STUDIO_LINKS.lidimoda,
   },
 ];
