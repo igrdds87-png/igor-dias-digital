@@ -1,12 +1,7 @@
-"use client";
-
-import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { STUDIO_ASSETS, STUDIO_LINKS } from "@/data/projects";
+import { STUDIO_LINKS } from "@/data/projects";
 
 export function LidimodaDemo() {
-  const [loaded, setLoaded] = useState(false);
-
   return (
     <div className="border border-[#DDDAD1] bg-[#FFFFFF] shadow-[0_18px_50px_rgba(23,25,28,0.06)]">
       {/* Frame Header */}
@@ -26,15 +21,8 @@ export function LidimodaDemo() {
         </span>
       </div>
 
-      {/* Non-Interactive Visual Showcase of the True LidiModa Homepage — poster + matching card bg prevents black flash */}
-      <div className="relative h-[480px] sm:h-[600px] lg:h-[660px] w-full overflow-hidden bg-[#FFFFFF]">
-        {/* Poster image matching card tone while iframe loads or scrolls */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={STUDIO_ASSETS.lidimodaPoster}
-          alt="Prévia da vitrine Lidimoda"
-          className="absolute inset-0 h-full w-full object-cover object-top bg-[#FFFFFF]"
-        />
+      {/* Non-Interactive Visual Showcase of the True LidiModa Homepage — rendered immediately */}
+      <div className="relative h-[540px] sm:h-[640px] lg:h-[700px] w-full overflow-hidden bg-[#F3EEE7]">
         <iframe
           src={STUDIO_LINKS.lidimoda}
           title="Prévia visual da página inicial da LidiModa"
@@ -42,13 +30,13 @@ export function LidimodaDemo() {
           tabIndex={-1}
           scrolling="no"
           referrerPolicy="strict-origin-when-cross-origin"
-          onLoad={() => setLoaded(true)}
-          className={`relative z-10 h-full w-full border-0 block pointer-events-none select-none bg-[#FFFFFF] transition-opacity duration-500 ${
-            loaded ? "opacity-100" : "opacity-0"
-          }`}
+          className="h-full w-full border-0 block pointer-events-none select-none bg-[#F3EEE7]"
         />
         {/* Transparent protective shield ensuring strictly non-interactive visual showcase */}
-        <div aria-hidden="true" className="absolute inset-0 z-20" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-20 bg-gradient-to-t from-[#111214]/12 via-transparent to-transparent"
+        />
       </div>
 
       {/* External Original Store Footer */}

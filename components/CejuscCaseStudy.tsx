@@ -92,7 +92,6 @@ export function CejuscCaseStudy() {
   }, [isInView, isHovered, isTabVisible, interactionTick]);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest("button")) return;
     dragStartX.current = e.clientX;
   };
 
@@ -170,28 +169,18 @@ export function CejuscCaseStudy() {
         {/* Left / Right Navigation Arrows */}
         <button
           type="button"
-          onPointerDown={(e) => e.stopPropagation()}
-          onPointerUp={(e) => e.stopPropagation()}
-          onClick={(e) => {
-            e.stopPropagation();
-            prev();
-          }}
+          onClick={prev}
           aria-label="Captura anterior do CEJUSC"
-          className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center border border-[#DDDAD1] bg-[#F4F2ED]/92 text-[#17191C] hover:border-[#A58D68] hover:text-[#A58D68] transition-colors cursor-pointer"
+          className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center border border-[#DDDAD1] bg-[#F4F2ED]/92 text-[#17191C] hover:border-[#A58D68] hover:text-[#A58D68] transition-colors cursor-pointer"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
 
         <button
           type="button"
-          onPointerDown={(e) => e.stopPropagation()}
-          onPointerUp={(e) => e.stopPropagation()}
-          onClick={(e) => {
-            e.stopPropagation();
-            next();
-          }}
+          onClick={next}
           aria-label="Próxima captura do CEJUSC"
-          className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center border border-[#DDDAD1] bg-[#F4F2ED]/92 text-[#17191C] hover:border-[#A58D68] hover:text-[#A58D68] transition-colors cursor-pointer"
+          className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center border border-[#DDDAD1] bg-[#F4F2ED]/92 text-[#17191C] hover:border-[#A58D68] hover:text-[#A58D68] transition-colors cursor-pointer"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
