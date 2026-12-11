@@ -25,9 +25,9 @@ export function Process() {
                 <span className="text-[#A58D68]">.</span>
               </h2>
               <p className="text-sm leading-[1.8] text-[#9A9994] max-w-md">
-                Uma boa solução começa entendendo o que precisa melhorar. O
-                desenvolvimento acompanha esse objetivo do primeiro desenho à
-                publicação.
+                Nada de código jogado sem rumo. Cada projeto começa entendendo
+                onde você perde tempo ou clientes hoje e vai até a entrega
+                funcionando.
               </p>
             </div>
 

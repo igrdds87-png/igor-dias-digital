@@ -11,15 +11,14 @@ const CEJUSC_SLIDES = [
     src: STUDIO_ASSETS.cejuscSlide1,
     alt: "Tela inicial do CEJUSC Empresarial — Assistente de Termos de Audiência",
     label: "01 / 02 · Tela inicial do sistema",
-    caption:
-      "Abertura limpa voltada ao início rápido da sessão de preparação de audiências.",
+    caption: "Tela inicial limpa para iniciar o atendimento em segundos.",
   },
   {
     src: STUDIO_ASSETS.cejuscSlide2,
     alt: "Tela interna do CEJUSC Empresarial exibindo etapas de horário, partes e prévia do termo de audiência",
     label: "02 / 02 · Preparação de audiência e prévia do termo",
     caption:
-      "Fluxo guiado por etapas para organização de horário, partes e composição do termo padronizado, sem dados reais.",
+      "Fluxo guiado para organizar horário, partes e gerar o termo pronto para copiar e colar, sem dados reais.",
   },
 ];
 
@@ -92,6 +91,7 @@ export function CejuscCaseStudy() {
   }, [isInView, isHovered, isTabVisible, interactionTick]);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("button")) return;
     dragStartX.current = e.clientX;
   };
 
@@ -169,18 +169,28 @@ export function CejuscCaseStudy() {
         {/* Left / Right Navigation Arrows */}
         <button
           type="button"
-          onClick={prev}
+          onPointerDown={(e) => e.stopPropagation()}
+          onPointerUp={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+            prev();
+          }}
           aria-label="Captura anterior do CEJUSC"
-          className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center border border-[#DDDAD1] bg-[#F4F2ED]/92 text-[#17191C] hover:border-[#A58D68] hover:text-[#A58D68] transition-colors cursor-pointer"
+          className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center border border-[#DDDAD1] bg-[#F4F2ED]/92 text-[#17191C] hover:border-[#A58D68] hover:text-[#A58D68] transition-colors cursor-pointer"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
 
         <button
           type="button"
-          onClick={next}
+          onPointerDown={(e) => e.stopPropagation()}
+          onPointerUp={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+            next();
+          }}
           aria-label="Próxima captura do CEJUSC"
-          className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center border border-[#DDDAD1] bg-[#F4F2ED]/92 text-[#17191C] hover:border-[#A58D68] hover:text-[#A58D68] transition-colors cursor-pointer"
+          className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center border border-[#DDDAD1] bg-[#F4F2ED]/92 text-[#17191C] hover:border-[#A58D68] hover:text-[#A58D68] transition-colors cursor-pointer"
         >
           <ChevronRight className="h-4 w-4" />
         </button>

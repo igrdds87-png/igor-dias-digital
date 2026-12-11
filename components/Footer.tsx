@@ -42,7 +42,7 @@ export function Footer() {
             </span>
           </Link>
           <p className="text-xs text-[#A8A7A2]">
-            Software, automação e experiências digitais.
+            Software, automação e sites feitos para quem não pode perder tempo.
           </p>
         </div>
 

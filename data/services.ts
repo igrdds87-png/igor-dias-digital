@@ -11,27 +11,27 @@ export const services: ServiceItem[] = [
     id: "sistemas-personalizados",
     title: "Sistemas personalizados",
     description:
-      "Aplicações construídas em torno das regras e necessidades de uma operação.",
+      "Ferramentas desenhadas para as regras exatas da sua operação — sem planilhas soltas nem gambiarras.",
   },
   {
     number: "02",
     id: "aplicacoes-web",
     title: "Aplicações web",
     description:
-      "Ferramentas acessíveis pelo navegador, organizadas para uso diário.",
+      "Painéis, catálogos e sistemas rápidos que rodam direto no navegador, no celular ou no computador.",
   },
   {
     number: "03",
     id: "automacao-de-processos",
     title: "Automação de processos",
     description:
-      "Fluxos digitais que reduzem repetição, retrabalho e etapas manuais.",
+      "Fluxos digitais que cortam tarefas manuais repetitivas pela raiz e devolvem horas da sua semana.",
   },
   {
     number: "04",
-    id: "sites-experiencias-comerciais",
-    title: "Sites e experiências comerciais",
+    id: "sites-lojas-que-convertem",
+    title: "Sites e lojas que convertem",
     description:
-      "Presença digital, landing pages e e-commerce com foco em clareza e conversão.",
+      "Páginas institucionais e e-commerces feitos para passar autoridade na primeira olhada e levar ao pedido.",
   },
 ];

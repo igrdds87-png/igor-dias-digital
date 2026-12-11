@@ -8,21 +8,25 @@ export const processSteps: ProcessStep[] = [
   {
     number: "01",
     title: "Entendimento",
-    description: "Contexto, usuários, restrições e problema central.",
+    description:
+      "Mapeio onde a sua rotina trava hoje, quem vai usar e qual resultado precisa aparecer.",
   },
   {
     number: "02",
     title: "Estrutura",
-    description: "Escopo, arquitetura, fluxos e prioridades.",
+    description:
+      "Desenho o caminho mais simples e eficiente antes de escrever a primeira linha de código.",
   },
   {
     number: "03",
     title: "Construção",
-    description: "Interface, funcionalidades e integrações necessárias.",
+    description:
+      "Desenvolvo a interface e as integrações com foco em velocidade, uso real e visual limpo.",
   },
   {
     number: "04",
     title: "Validação e entrega",
-    description: "Testes, refinamento, publicação e orientação de uso.",
+    description:
+      "Testo, ajusto os detalhes com você, publico e deixo tudo pronto para usar no dia a dia.",
   },
 ];

@@ -12,7 +12,7 @@ export function Services() {
       <div className="section-shell">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#DDDAD1] mono text-[#858580]">
           <span className="text-[#A58D68]">03 / O QUE POSSO CONSTRUIR</span>
-          <span>MENOS MODELO PRONTO. MAIS SOLUÇÃO CERTA.</span>
+          <span>MENOS MODELO PRONTO. MAIS SOLUÇÃO QUE SE PAGA.</span>
         </div>
 
         <Reveal>
@@ -26,8 +26,9 @@ export function Services() {
                 <span className="text-[#A58D68]">.</span>
               </h2>
               <p className="text-sm leading-[1.8] text-[#858580]">
-                O formato vem depois do problema. A solução pode ser um sistema,
-                um site, uma automação ou a combinação desses elementos.
+                O formato vem depois do problema. Seja um sistema interno, um
+                site profissional ou uma loja virtual, o foco é economizar tempo
+                e gerar resultado.
               </p>
             </div>
 

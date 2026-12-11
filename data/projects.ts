@@ -14,6 +14,8 @@ export interface StudioProject {
   short: string;
   subtitle: string;
   category: string;
+  shortDescription: string;
+  fullDescription: string;
   description: string;
   origin: string;
   solution: string;
@@ -27,6 +29,7 @@ export const STUDIO_ASSETS = {
   meridianHome: "/images/real/meridian-home-anon.png",
   cejuscSlide1: "/images/real/cejusc-slide-1.png",
   cejuscSlide2: "/images/real/cejusc-slide-2.png",
+  lidimodaPoster: "/images/lidimoda-cover.jpg",
 };
 
 export const STUDIO_LINKS = {
@@ -42,14 +45,18 @@ export const projects: StudioProject[] = [
     number: "01",
     title: "CEJUSC EMPRESARIAL",
     short: "CEJUSC EMPRESARIAL",
-    subtitle: "Sistema de organização e preparação de audiências.",
+    subtitle: "Automação de audiências e termos.",
     category: "AUTOMAÇÃO DE ROTINA JURÍDICA",
+    shortDescription:
+      "Sistema criado no estágio que eliminou a digitação repetitiva e entrega termos de audiência prontos em segundos.",
+    fullDescription:
+      "Criado a partir de um gargalo real no setor jurídico e adotado na rotina diária de trabalho. Em vez de redigir termos de audiência do zero a cada atendimento, o sistema organiza os dados em etapas e gera o documento formatado automaticamente — basta copiar, colar e seguir para a próxima audiência, poupando tempo e zerando retrabalho.",
     description:
-      "Uma ferramenta criada a partir da experiência prática no estágio, para organizar informações e otimizar tarefas relacionadas à rotina de audiências de conciliação.",
+      "Criado a partir de um gargalo real no setor jurídico e adotado na rotina diária de trabalho. Em vez de redigir termos de audiência do zero a cada atendimento, o sistema organiza os dados em etapas e gera o documento formatado automaticamente — basta copiar, colar e seguir para a próxima audiência, poupando tempo e zerando retrabalho.",
     origin:
-      "Uma ferramenta criada a partir da experiência prática no estágio, para organizar informações e otimizar tarefas relacionadas à rotina de audiências de conciliação.",
+      "Sistema criado no estágio que eliminou a digitação repetitiva e entrega termos de audiência prontos em segundos.",
     solution:
-      "Estruturada em etapas claras para reduzir tarefas repetitivas na preparação de termos e conferência de informações, mantendo previsibilidade e agilidade no atendimento.",
+      "Em vez de redigir termos de audiência do zero a cada atendimento, o sistema organiza os dados em etapas e gera o documento formatado automaticamente.",
     originalUrl: null,
   },
   {
@@ -60,12 +67,16 @@ export const projects: StudioProject[] = [
     short: "MERIDIAN",
     subtitle: "Personal Command Center",
     category: "PROJETO AUTORAL",
+    shortDescription:
+      "Central pessoal criada para reunir finanças, faculdade, agenda, lembretes e viagens em um único painel.",
+    fullDescription:
+      "Uma proposta única e diferente dos projetos comerciais: a Meridian nasceu para ser o meu próprio centro de comando no dia a dia. Ela reúne controle financeiro, rotina acadêmica, compromissos, lembretes e viagens em um só ambiente, com assistente contextual integrada para decidir mais rápido.",
     description:
-      "A Meridian é meu Personal Command Center, criado para reunir em um único ambiente minhas finanças, faculdade, agenda, lembretes e viagens, com uma assistente contextual integrada.",
+      "Uma proposta única e diferente dos projetos comerciais: a Meridian nasceu para ser o meu próprio centro de comando no dia a dia. Ela reúne controle financeiro, rotina acadêmica, compromissos, lembretes e viagens em um só ambiente, com assistente contextual integrada para decidir mais rápido.",
     origin:
-      "A Meridian é meu Personal Command Center, criado para reunir em um único ambiente minhas finanças, faculdade, agenda, lembretes e viagens, com uma assistente contextual integrada.",
+      "Central pessoal criada para reunir finanças, faculdade, agenda, lembretes e viagens em um único painel.",
     solution:
-      "Interface própria construída para centralizar a rotina diária com clareza visual e uma assistente contextual operando apenas sobre o ambiente interno.",
+      "Reúne controle financeiro, rotina acadêmica, compromissos, lembretes e viagens em um só ambiente, com assistente contextual integrada.",
     originalUrl: null,
   },
   {
@@ -76,12 +87,16 @@ export const projects: StudioProject[] = [
     short: "PAES SERVIÇOS",
     subtitle: "Website institucional e qualificação comercial",
     category: "GESTÃO DE FACILITIES B2B",
+    shortDescription:
+      "Site institucional que posiciona a empresa com seriedade e leva o cliente direto para o orçamento no WhatsApp.",
+    fullDescription:
+      "Projetado para transmitir credibilidade imediata a empresas contratantes no setor de facilities e terceirização. O site organiza as frentes de serviço de forma clara e conduz o visitante sem atritos direto para um atendimento comercial estruturado no WhatsApp.",
     description:
-      "Site institucional para gestão de facilities e terceirização de serviços, combinando identidade corporativa, apresentação das frentes de atuação e fluxo estruturado de solicitação comercial.",
+      "Projetado para transmitir credibilidade imediata a empresas contratantes no setor de facilities e terceirização. O site organiza as frentes de serviço de forma clara e conduz o visitante sem atritos direto para um atendimento comercial estruturado no WhatsApp.",
     origin:
-      "Desenvolvido para apresentar a operação da empresa com clareza e permitir que potenciais clientes especificassem o perfil do estabelecimento e os serviços desejados.",
+      "Site institucional que posiciona a empresa com seriedade e leva o cliente direto para o orçamento no WhatsApp.",
     solution:
-      "Presença digital corporativa com navegação fluida, apresentação dos serviços e qualificação comercial integrada.",
+      "Organiza as frentes de serviço de forma clara e conduz o visitante sem atritos direto para um atendimento comercial estruturado no WhatsApp.",
     originalUrl: STUDIO_LINKS.paesExternal,
   },
   {
@@ -92,12 +107,16 @@ export const projects: StudioProject[] = [
     short: "LIDIMODA",
     subtitle: "E-commerce de moda feminina",
     category: "COMÉRCIO DIGITAL",
+    shortDescription:
+      "Loja virtual que mantém a marca vendendo 24 horas por dia — inclusive de madrugada, sem depender de atendimento.",
+    fullDescription:
+      "Vitrine digital pensada para dar autonomia total à cliente e escala à loja. Mesmo às 3h da manhã, é possível explorar as peças, escolher tamanhos, montar a sacola e fechar o pedido sozinho — transformando visitas fora do horário comercial em vendas reais.",
     description:
-      "Loja virtual de moda feminina construída para unir vitrine editorial organizada, seleção de peças e tamanhos, sacola de compras e fluxo integrado de pedidos.",
+      "Vitrine digital pensada para dar autonomia total à cliente e escala à loja. Mesmo às 3h da manhã, é possível explorar as peças, escolher tamanhos, montar a sacola e fechar o pedido sozinho — transformando visitas fora do horário comercial em vendas reais.",
     origin:
-      "Criada para estruturar a presença digital e simplificar a jornada de compra online de uma operação real de moda feminina.",
+      "Loja virtual que mantém a marca vendendo 24 horas por dia — inclusive de madrugada, sem depender de atendimento.",
     solution:
-      "Vitrine organizada por categorias com experiência de navegação limpa e integração comercial.",
+      "Vitrine digital pensada para dar autonomia total à cliente e transformar visitas fora do horário comercial em vendas reais.",
     originalUrl: STUDIO_LINKS.lidimoda,
   },
 ];

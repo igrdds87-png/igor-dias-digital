@@ -23,13 +23,13 @@ export function Contact() {
             id="contact-title"
             className="font-display font-medium text-[#F4F2ED] tracking-[-0.03em] leading-[1.1] text-[clamp(2rem,4vw,3.25rem)]"
           >
-            Pode começar com uma conversa
-            <span className="text-[#A58D68]">.</span>
+            Tem um gargalo para resolver ou um projeto para tirar do papel
+            <span className="text-[#A58D68]">?</span>
           </h2>
 
           <p className="mx-auto max-w-xl text-sm sm:text-base leading-[1.8] text-[#B6B5B0]">
-            Conte o que precisa funcionar melhor. A primeira etapa é entender o
-            cenário e alinhar a solução ideal para o seu projeto.
+            Me chame e conte em poucas linhas o que precisa funcionar melhor. A
+            gente alinha o melhor caminho e o orçamento direto na conversa.
           </p>
 
           <div className="pt-3 flex justify-center">
