@@ -1,66 +1,17 @@
-import { ArrowDown } from "lucide-react";
-import { HeroIconCascade } from "@/components/HeroIconCascade";
-
+import { existsSync } from "node:fs";
+import path from "node:path";
+import Image from "next/image";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { getWhatsAppUrl } from "@/config/site";
 export function Hero() {
-  return (
-    <section
-      aria-labelledby="hero-title"
-      className="bg-[#F4F2ED] text-[#17191C] min-h-[calc(100svh-78px)] flex flex-col justify-between pt-8 pb-6 sm:pt-14 sm:pb-10 lg:pt-16"
-    >
-      <div className="section-shell my-auto py-6 sm:py-10 lg:py-12">
-        <div className="grid grid-cols-[minmax(0,1fr)_92px] sm:grid-cols-[minmax(0,1fr)_160px] lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-12 items-center">
-          {/* Left Editorial Hierarchy */}
-          <div className="min-w-0 lg:col-span-7">
-            <h1
-              id="hero-title"
-              className="font-display font-medium text-[#17191C] tracking-[-0.03em] leading-[1.12] text-[clamp(1.65rem,6.5vw,2.2rem)] sm:text-[clamp(2.2rem,4.3vw,3.6rem)]"
-            >
-              Sistemas e sites feitos para quem não pode perder tempo
-              <span className="text-[#A58D68]">.</span>
-            </h1>
-
-            <div className="mt-4 sm:mt-5 inline-flex items-center gap-2 sm:gap-3">
-              <span className="h-[1px] w-4 sm:w-7 shrink-0 bg-[#A58D68]" aria-hidden="true" />
-              <p className="mono !text-[9.5px] sm:!text-[11px] text-[#17191C] font-medium">
-                ESTÚDIO DIGITAL INDEPENDENTE
-              </p>
-            </div>
-
-            <p className="mt-4 sm:mt-7 max-w-xl text-[13.5px] sm:text-base lg:text-lg leading-relaxed text-[#858580]">
-              Da automação de audiências à loja aberta 24h: tecnologia sob
-              medida construída a partir de necessidades reais.
-            </p>
-
-            <div className="mt-7 sm:mt-10">
-              <a
-                href="#origem"
-                className="group inline-flex items-center gap-2.5 sm:gap-4 text-xs sm:text-sm font-medium text-[#17191C] hover:text-[#A58D68] transition-colors whitespace-nowrap"
-              >
-                <span className="border-b border-[#17191C]/35 pb-1 group-hover:border-[#A58D68] transition-colors">
-                  Conhecer a história
-                </span>
-                <span className="led-arrow-badge shrink-0" aria-hidden="true">
-                  <ArrowDown className="h-3.5 w-3.5 led-arrow-icon" />
-                </span>
-              </a>
-            </div>
-          </div>
-
-          {/* Right Organic Vertical Icon Cascade */}
-          <div className="lg:col-span-5">
-            <HeroIconCascade />
-          </div>
-        </div>
-      </div>
-
-      {/* Discreet Bottom 3-Pillar Strip */}
-      <div className="section-shell pt-6">
-        <div className="border-t border-[#DDDAD1] pt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 mono text-[10px] sm:text-[11px] text-[#858580]">
-          <span>SISTEMAS SOB MEDIDA</span>
-          <span>AUTOMAÇÃO DE PROCESSOS</span>
-          <span>SITES E LOJAS VIRTUAIS</span>
-        </div>
-      </div>
-    </section>
-  );
+  const hasPortrait = existsSync(path.join(process.cwd(), "public/images/igor-dias.jpg"));
+  return <section id="inicio" className="hero-editorial" aria-labelledby="hero-title">
+    <span id="top" className="anchor-alias" />
+    <div className="section-kicker"><span>ESTÚDIO DIGITAL INDEPENDENTE</span><span className="availability">Disponível para novos projetos</span></div>
+    <div className="hero-grid"><div className="hero-copy"><p className="eyebrow">Olá, eu sou Igor Dias.</p><h1 id="hero-title">Tecnologia para<br /><em>problemas</em><br />reais<span className="gold">.</span></h1><p className="hero-description">Sistemas, automação e experiências digitais que nascem de necessidades concretas. Da minha rotina para a sua próxima ideia.</p><div className="hero-actions"><a className="btn-primary" href="#projetos">Explorar projetos <ArrowDown size={17} /></a>{getWhatsAppUrl() && <a className="text-link" href={getWhatsAppUrl()!} target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp <ArrowUpRight size={17} /></a>}</div></div>
+    <div className={`portrait-composition ${hasPortrait ? "has-portrait" : ""}`}>
+      {hasPortrait ? <Image src="/images/igor-dias.jpg" alt="Igor Dias, criador da IGOR DIAS DIGITAL" fill sizes="(max-width: 700px) 90vw, 35vw" preload className="portrait-image" /> : <><span className="portrait-top mono">IDEIAS QUE VIRAM FERRAMENTAS</span><span className="portrait-monogram" aria-hidden="true">ig<span>or.</span></span><span className="portrait-orbit" aria-hidden="true">↗</span></>}
+      <div className="portrait-signature"><span>Igor Dias</span><small>DESENVOLVIMENTO & VISÃO DE PRODUTO</small></div>
+    </div></div><div className="hero-foot mono"><span>FEITO A PARTIR DA VIDA REAL</span><a href="#sobre">Conheça a minha história ↓</a></div>
+  </section>;
 }

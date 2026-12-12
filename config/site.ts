@@ -1,4 +1,6 @@
 export interface ContactConfig {
+  instagram: string | null;
+  github: string | null;
   /** E-mail comercial (ex.: "contato@seudominio.com.br"). Deixe null se ainda não configurado. */
   email: string | null;
   /** Número do WhatsApp em formato internacional apenas com dígitos (ex.: "5511999999999"). Deixe null se ainda não configurado. */
@@ -63,6 +65,8 @@ export const siteConfig: SiteConfig = {
     locale: "pt_BR",
   },
   contact: {
+    instagram: cleanEnv(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
+    github: "https://github.com/igrdds87-png",
     email: cleanEnv(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
     whatsappNumber:
       cleanEnv(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) ?? "5596992089782",

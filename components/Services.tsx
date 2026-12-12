@@ -1,3 +1,4 @@
+import { getWhatsAppUrl } from "@/config/site";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { services } from "@/data/services";
@@ -34,10 +35,10 @@ export function Services() {
 
             <div className="lg:col-span-8 border-t border-[#DDDAD1]">
               {services.map((service) => {
-                const serviceMessage = encodeURIComponent(
+                const serviceMessage = (
                   `Olá, Igor! Visitei o site da IGOR DIAS DIGITAL e gostaria de conversar sobre ${service.title}.`
                 );
-                const whatsappHref = `https://wa.me/5596992089782?text=${serviceMessage}`;
+                const whatsappHref = getWhatsAppUrl(serviceMessage) ?? "#contato";
 
                 return (
                   <a

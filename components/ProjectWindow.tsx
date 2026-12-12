@@ -45,7 +45,7 @@ export function ProjectWindow({ isOpen, onClose }: ProjectWindowProps) {
       <div className="dialog-shell">
         <div className="flex items-center justify-between border-b border-[#DDDAD1] bg-[#F4F2ED] px-5 py-3.5">
           <div className="flex items-center gap-3">
-            <span className="mono text-[10px] text-[#A58D68]">03 / 04</span>
+            <span className="mono text-[10px] text-[#A58D68]">PAES SERVIÇOS</span>
             <span className="font-display text-xs font-semibold tracking-[0.12em] text-[#17191C]">
               PAES SERVIÇOS — VISUALIZAÇÃO AMPLIADA
             </span>

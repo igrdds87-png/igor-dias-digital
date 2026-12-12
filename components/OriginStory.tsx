@@ -1,6 +1,6 @@
-"use client";
 
-import { useRef, useState } from "react";
+
+
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 
@@ -32,44 +32,14 @@ const TIMELINE_STEPS = [
 ];
 
 export function OriginStory() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [isDragging, setIsDragging] = useState(false);
-  const dragState = useRef({ active: false, startX: 0, scrollLeft: 0 });
-
-  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse" || !trackRef.current) return;
-    dragState.current = {
-      active: true,
-      startX: e.clientX,
-      scrollLeft: trackRef.current.scrollLeft,
-    };
-    setIsDragging(true);
-    trackRef.current.setPointerCapture(e.pointerId);
-  };
-
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragState.current.active || !trackRef.current) return;
-    const dx = e.clientX - dragState.current.startX;
-    trackRef.current.scrollLeft = dragState.current.scrollLeft - dx;
-  };
-
-  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragState.current.active || !trackRef.current) return;
-    dragState.current.active = false;
-    setIsDragging(false);
-    if (trackRef.current.hasPointerCapture(e.pointerId)) {
-      trackRef.current.releasePointerCapture(e.pointerId);
-    }
-  };
-
   return (
     <section
-      id="origem"
+      id="sobre"
       aria-labelledby="origin-title"
       className="bg-[#FFFFFF] text-[#17191C] py-24 sm:py-32 border-t border-[#DDDAD1]"
     >
       <div className="section-shell">
-        {/* Section Header */}
+        <span id="origem" className="anchor-alias" />
         <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#DDDAD1] mono text-[#858580]">
           <span className="text-[#A58D68]">01 / A ORIGEM</span>
           <span>COMO O ESTÚDIO NASCEU</span>
@@ -98,11 +68,11 @@ export function OriginStory() {
               <p>
                 Ao lidar todos os dias com tarefas repetitivas que tomavam tempo
                 demais, decidi parar de fazer no braço e construir minha própria
-                saída — assim nasceu o CEJUSC Empresarial.
+                saída — assim nasceu o <a className="story-link" href="/projetos/cejusc-empresarial">CEJUSC Empresarial</a>.
               </p>
               <p className="text-[#17191C] font-medium">
-                Daí em diante, uma ideia puxou a outra: veio a Meridian, vieram
-                novos projetos para negócios reais e todo esse repertório ganhou
+                Daí em diante, uma ideia puxou a outra: veio a <a className="story-link" href="/projetos/meridian">Meridian</a>, vieram
+                <a className="story-link" href="#projetos">novos projetos para negócios reais</a> e todo esse repertório ganhou
                 casa própria na IGOR DIAS DIGITAL.
               </p>
 
@@ -125,20 +95,20 @@ export function OriginStory() {
             <div className="flex items-center justify-between gap-4 mb-6">
               <span className="mono text-[#858580]">LINHA DO TEMPO</span>
               <span className="mono text-[#A58D68] text-[10px]">
-                ARRASTE PARA PERCORRER →
+                DA ROTINA AO ESTÚDIO
               </span>
             </div>
 
             <div
-              ref={trackRef}
-              onPointerDown={onPointerDown}
-              onPointerMove={onPointerMove}
-              onPointerUp={onPointerUp}
-              onPointerCancel={onPointerUp}
+              
+              
+              
+              
+              
               role="region"
-              aria-label="Linha do tempo da trajetória — arraste horizontalmente para ver as 4 etapas"
+              aria-label="Quatro etapas da trajetória"
               tabIndex={0}
-              className={`timeline-track ${isDragging ? "is-dragging" : ""}`}
+              className="timeline-track"
             >
               {TIMELINE_STEPS.map((step) => (
                 <article key={step.number} className="timeline-card">

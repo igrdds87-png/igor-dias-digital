@@ -82,8 +82,8 @@ export default function RootLayout({
           Pular para o conteúdo principal
         </a>
         <Header />
-        <div className="flex-1">{children}</div>
-        <Footer />
+        <div className="studio-content">{children}<Footer /></div>
+
       </body>
     </html>
   );

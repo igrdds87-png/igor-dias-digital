@@ -1,10 +1,11 @@
+import { getWhatsAppUrl } from "@/config/site";
+import { SocialLinks } from "./SocialLinks";
 import { ArrowUpRight } from "lucide-react";
 
-const WHATSAPP_URL =
-  "https://wa.me/5596992089782?text=Ol%C3%A1%2C%20Igor!%20Visitei%20o%20site%20da%20IGOR%20DIAS%20DIGITAL%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.";
+
 
 export function Contact() {
-  const whatsappUrl = WHATSAPP_URL;
+  const whatsappUrl = getWhatsAppUrl() ?? "#contato";
 
   return (
     <section
@@ -44,7 +45,7 @@ export function Contact() {
             </a>
           </div>
 
-          <p className="pt-4 mono text-[11px] text-[#A58D68]">
+          <div className="flex justify-center"><SocialLinks /></div><p className="pt-4 mono text-[11px] text-[#A58D68]">
             MACAPÁ, AP · ATENDIMENTO EM TODO O BRASIL
           </p>
         </div>

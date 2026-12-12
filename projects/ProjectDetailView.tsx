@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { StudioProject } from "@/data/projects";
-import { STUDIO_ASSETS } from "@/data/projects";
+import { STUDIO_ASSETS, projects, projectPresentation } from "@/data/projects";
 import { CejuscCaseStudy } from "@/components/CejuscCaseStudy";
 import { MeridianDemo } from "@/components/MeridianDemo";
 import { PaesDemo } from "@/components/PaesDemo";
@@ -32,7 +32,7 @@ export function ProjectDetailView({
             <span>Voltar aos projetos</span>
           </Link>
           <span>
-            {project.number} / 04 · {project.category}
+            {project.number} / {String(projects.length).padStart(2, "0")} · {project.category}
           </span>
         </div>
 
@@ -78,7 +78,12 @@ export function ProjectDetailView({
           </div>
         </div>
 
-        <div className="pb-10">
+        <div className="case-facts">
+  <article><span className="eyebrow">{projectPresentation[project.id].kind}</span><h2>O problema</h2><p>{project.origin}</p></article>
+  <article><h2>A solução</h2><p>{project.solution}</p></article>
+  <article><h2>Funcionalidades</h2><ul>{projectPresentation[project.id].features.map(feature => <li key={feature}>{feature}</li>)}</ul></article>
+</div>
+<div className="pb-10">
           {project.id === "cejusc" && <CejuscCaseStudy />}
           {project.id === "meridian" && <MeridianDemo />}
           {project.id === "paes" && <PaesDemo />}
