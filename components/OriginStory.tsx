@@ -1,65 +1,65 @@
+"use client";
 
-
-
+import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 
 const TIMELINE_STEPS = [
   {
     number: "01",
-    title: "A ROTINA",
+    title: "A rotina",
     description:
       "Sentir na pele o peso de tarefas repetitivas e falhas de organização no dia a dia do estágio.",
   },
   {
     number: "02",
-    title: "A PRIMEIRA SOLUÇÃO",
+    title: "A primeira solução",
     description:
       "Transformar uma dor real em código: criar o CEJUSC Empresarial e acelerar o que antes era lento.",
   },
   {
     number: "03",
-    title: "A EXPANSÃO",
+    title: "A expansão",
     description:
       "Dar vida à Meridian e levar essa mesma visão prática para empresas e negócios digitais.",
   },
   {
     number: "04",
-    title: "O ESTÚDIO",
+    title: "O estúdio",
     description:
       "Reunir experiência prática, visão de produto e desenvolvimento sob a IGOR DIAS DIGITAL.",
   },
 ];
 
 export function OriginStory() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const currentStep = TIMELINE_STEPS[activeIndex] ?? TIMELINE_STEPS[0];
+
   return (
     <section
-      id="sobre"
+      id="origem"
       aria-labelledby="origin-title"
-      className="bg-[#FFFFFF] text-[#17191C] py-24 sm:py-32 border-t border-[#DDDAD1]"
+      className="bg-[#F5F4F0] text-[#141413] py-24 sm:py-32 border-t border-[#DCD8CE]"
     >
-      <div className="section-shell">
-        <span id="origem" className="anchor-alias" />
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#DDDAD1] mono text-[#858580]">
-          <span className="text-[#A58D68]">01 / A ORIGEM</span>
-          <span>COMO O ESTÚDIO NASCEU</span>
-        </div>
-
-        {/* Two-Column Editorial Composition */}
+      <div className="section-shell space-y-24">
+        {/* Sobre / Origem — Clean Editorial Spread */}
         <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 py-14 sm:py-20 items-start">
-            <div className="lg:col-span-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            <div className="lg:col-span-5 space-y-4">
+              <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#0047FF]">
+                Sobre / Origem
+              </p>
               <h2
                 id="origin-title"
-                className="font-display font-medium text-[#17191C] tracking-[-0.03em] leading-[1.14] text-[clamp(1.75rem,3.1vw,2.65rem)]"
+                className="font-display font-semibold text-[#141413] tracking-[-0.035em] leading-[1.1] text-[clamp(1.9rem,3.4vw,2.9rem)]"
               >
                 Antes de criar soluções para outras pessoas, precisei resolver
                 os problemas da minha própria rotina
-                <span className="text-[#A58D68]">.</span>
+                <span className="text-[#0047FF]">.</span>
               </h2>
             </div>
 
-            <div className="lg:col-span-6 space-y-5 text-[15px] leading-[1.8] text-[#555652] max-w-xl">
+            <div className="lg:col-span-7 space-y-6 text-base leading-[1.85] text-[#5C5B56] max-w-2xl">
               <p>
                 A tecnologia sempre fez parte do meu caminho, mas foi entre a
                 faculdade de Direito e a prática do estágio que ela ganhou
@@ -68,63 +68,114 @@ export function OriginStory() {
               <p>
                 Ao lidar todos os dias com tarefas repetitivas que tomavam tempo
                 demais, decidi parar de fazer no braço e construir minha própria
-                saída — assim nasceu o <a className="story-link" href="/projetos/cejusc-empresarial">CEJUSC Empresarial</a>.
+                saída — assim nasceu o CEJUSC Empresarial.
               </p>
-              <p className="text-[#17191C] font-medium">
-                Daí em diante, uma ideia puxou a outra: veio a <a className="story-link" href="/projetos/meridian">Meridian</a>, vieram
-                <a className="story-link" href="#projetos">novos projetos para negócios reais</a> e todo esse repertório ganhou
+              <p className="text-[#141413] font-medium">
+                Daí em diante, uma ideia puxou a outra: veio a Meridian, vieram
+                novos projetos para negócios reais e todo esse repertório ganhou
                 casa própria na IGOR DIAS DIGITAL.
               </p>
 
-              <div className="pt-3">
+              <div className="pt-2">
                 <a
                   href="#projetos"
-                  className="inline-flex items-center gap-2.5 text-sm font-medium text-[#17191C] border-b border-[#DDDAD1] pb-1.5 hover:border-[#A58D68] hover:text-[#A58D68] transition-colors"
+                  className="group inline-flex items-center gap-2.5 text-sm font-medium text-[#141413] hover:text-[#0047FF] transition-colors"
                 >
-                  <span>Ver essa trajetória nos projetos</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#A58D68]" />
+                  <span className="border-b border-[#141413]/25 pb-1 group-hover:border-[#0047FF] transition-colors">
+                    Ver essa trajetória nos projetos
+                  </span>
+                  <ArrowRight
+                    className="h-4 w-4 text-[#0047FF] transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </a>
               </div>
             </div>
           </div>
         </Reveal>
 
-        {/* Horizontal Draggable Timeline (Native Touch Scroll + Desktop Mouse Drag) */}
+        {/* Trajetória — Interactive Narrative Rail (No repetitive boxes) */}
         <Reveal>
-          <div className="pt-8 border-t border-[#DDDAD1]">
-            <div className="flex items-center justify-between gap-4 mb-6">
-              <span className="mono text-[#858580]">LINHA DO TEMPO</span>
-              <span className="mono text-[#A58D68] text-[10px]">
-                DA ROTINA AO ESTÚDIO
+          <div
+            id="trajetoria"
+            className="pt-16 border-t border-[#DCD8CE] scroll-mt-20 space-y-10"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-2">
+                <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#0047FF]">
+                  Trajetória
+                </p>
+                <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#141413]">
+                  Quatro marcos que moldaram o estúdio
+                  <span className="text-[#0047FF]">.</span>
+                </h3>
+              </div>
+
+              <span className="font-mono text-xs text-[#5C5B56]">
+                {currentStep.number} / 04
               </span>
             </div>
 
+            {/* Interactive Step Tabs */}
             <div
-              
-              
-              
-              
-              
-              role="region"
-              aria-label="Quatro etapas da trajetória"
-              tabIndex={0}
-              className="timeline-track"
+              role="tablist"
+              aria-label="Etapas da trajetória"
+              className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3"
             >
-              {TIMELINE_STEPS.map((step) => (
-                <article key={step.number} className="timeline-card">
-                  <div className="flex items-center justify-between border-b border-[#DDDAD1] pb-4">
-                    <span className="mono text-[#A58D68] font-medium">
+              {TIMELINE_STEPS.map((step, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={step.number}
+                    type="button"
+                    role="tab"
+                    id={`traj-tab-${step.number}`}
+                    aria-selected={isActive}
+                    aria-controls={`traj-panel-${step.number}`}
+                    onClick={() => setActiveIndex(idx)}
+                    onMouseEnter={() => setActiveIndex(idx)}
+                    onFocus={() => setActiveIndex(idx)}
+                    className={`relative text-left pb-4 pt-3 px-1 border-b-2 transition-all duration-200 cursor-pointer ${
+                      isActive
+                        ? "border-[#0047FF] text-[#141413]"
+                        : "border-[#DCD8CE] text-[#5C5B56] hover:text-[#141413] hover:border-[#141413]/40"
+                    }`}
+                  >
+                    <span
+                      className={`block font-mono text-[11px] mb-1 ${
+                        isActive ? "text-[#0047FF]" : "text-[#5C5B56]/70"
+                      }`}
+                    >
                       {step.number}
                     </span>
-                    <span className="mono text-[#858580] text-[10px]">
+                    <span className="font-display text-sm sm:text-base font-semibold tracking-[-0.01em]">
                       {step.title}
                     </span>
-                  </div>
-                  <p className="mt-6 text-sm leading-relaxed text-[#555652]">
-                    {step.description}
-                  </p>
-                </article>
-              ))}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Active Stage Spotlight */}
+            <div
+              role="tabpanel"
+              id={`traj-panel-${currentStep.number}`}
+              aria-labelledby={`traj-tab-${currentStep.number}`}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center py-6 sm:py-8"
+            >
+              <div className="lg:col-span-3">
+                <span className="font-display text-6xl sm:text-7xl font-semibold tracking-[-0.05em] text-[#0047FF]/20 select-none">
+                  {currentStep.number}
+                </span>
+              </div>
+              <div className="lg:col-span-9 space-y-2">
+                <h4 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#141413]">
+                  {currentStep.title}
+                </h4>
+                <p className="text-base sm:text-lg leading-[1.75] text-[#5C5B56] max-w-2xl">
+                  {currentStep.description}
+                </p>
+              </div>
             </div>
           </div>
         </Reveal>

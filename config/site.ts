@@ -1,6 +1,4 @@
 export interface ContactConfig {
-  instagram: string | null;
-  github: string | null;
   /** E-mail comercial (ex.: "contato@seudominio.com.br"). Deixe null se ainda não configurado. */
   email: string | null;
   /** Número do WhatsApp em formato internacional apenas com dígitos (ex.: "5511999999999"). Deixe null se ainda não configurado. */
@@ -9,6 +7,24 @@ export interface ContactConfig {
   whatsappDefaultMessage: string;
   /** Endpoint opcional (POST JSON) para envio real do formulário de contato (ex.: Formspree, Resend API route). */
   formEndpoint: string | null;
+}
+
+export interface SocialConfig {
+  /**
+   * Endereço completo do Instagram (ex.: "https://instagram.com/seuusuario").
+   * Pode ser definido via variável NEXT_PUBLIC_INSTAGRAM_URL ou diretamente aqui.
+   * Deixe null enquanto o perfil não estiver configurado.
+   */
+  instagramUrl: string | null;
+}
+
+export interface PortraitConfig {
+  /**
+   * Caminho da foto real do Igor em /public (ex.: "/images/igor-portrait.jpg").
+   * Deixe null para exibir o espaço editorial preparado para receber a fotografia.
+   */
+  imagePath: string | null;
+  alt: string;
 }
 
 export interface SiteConfig {
@@ -32,6 +48,8 @@ export interface SiteConfig {
     locale: string;
   };
   contact: ContactConfig;
+  social: SocialConfig;
+  portrait: PortraitConfig;
 }
 
 const cleanEnv = (value: string | undefined): string | null => {
@@ -65,14 +83,19 @@ export const siteConfig: SiteConfig = {
     locale: "pt_BR",
   },
   contact: {
-    instagram: cleanEnv(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
-    github: "https://github.com/igrdds87-png",
     email: cleanEnv(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
     whatsappNumber:
       cleanEnv(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) ?? "5596992089782",
     whatsappDefaultMessage:
       "Olá, Igor! Visitei o site da IGOR DIAS DIGITAL e gostaria de conversar sobre um projeto.",
     formEndpoint: cleanEnv(process.env.NEXT_PUBLIC_CONTACT_ENDPOINT),
+  },
+  social: {
+    instagramUrl: cleanEnv(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
+  },
+  portrait: {
+    imagePath: "/images/igor-portrait.jpg",
+    alt: "Retrato de Igor Dias, fundador da IGOR DIAS DIGITAL",
   },
 };
 

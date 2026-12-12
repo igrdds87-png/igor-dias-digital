@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { DM_Mono, Inter, Sora } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
-import { Header } from "@/components/Header";
+import { SideNav } from "@/components/SideNav";
 import { Footer } from "@/components/Footer";
 
 const sora = Sora({
@@ -27,7 +27,7 @@ const dmMono = DM_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#F4F2ED",
+  themeColor: "#F5F4F0",
   width: "device-width",
   initialScale: 1,
 };
@@ -77,13 +77,15 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col">
         <a
           href="#conteudo-principal"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:bg-[#17191C] focus:text-[#F4F2ED] focus:px-4 focus:py-2 focus:text-xs focus:font-medium"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:bg-[#0047FF] focus:text-white focus:px-4 focus:py-2 focus:rounded-full focus:text-xs focus:font-medium"
         >
           Pular para o conteúdo principal
         </a>
-        <Header />
-        <div className="studio-content">{children}<Footer /></div>
-
+        <SideNav />
+        <div className="flex-1 flex flex-col min-w-0">
+          <div className="flex-1">{children}</div>
+          <Footer />
+        </div>
       </body>
     </html>
   );

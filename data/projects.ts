@@ -1,10 +1,10 @@
-export type ProjectId = "cejusc" | "meridian" | "paes" | "lidimoda" | "mandados";
+export type ProjectId = "cejusc" | "meridian" | "paes" | "lidimoda";
 
 export type ProjectSlug =
   | "cejusc-empresarial"
   | "meridian"
   | "paes-servicos"
-  | "lidimoda" | "raffael-reis-mandados";
+  | "lidimoda";
 
 export interface StudioProject {
   id: ProjectId;
@@ -120,25 +120,6 @@ export const projects: StudioProject[] = [
     originalUrl: STUDIO_LINKS.lidimoda,
   },
 ];
-
-projects.push({
-  id: "mandados", slug: "raffael-reis-mandados", number: "05",
-  title: "SISTEMA DE MANDADOS", short: "MANDADOS", subtitle: "Raffael Reis · apoio à rotina do oficial de justiça",
-  category: "FERRAMENTA JURÍDICA",
-  shortDescription: "Sistema de apoio à elaboração de certidões e autos para oficial de justiça.",
-  fullDescription: "Sistema de Mandados — Raffael Reis. Uma ferramenta de apoio à elaboração de certidões e autos para oficial de justiça.",
-  description: "Sistema de Mandados — Raffael Reis. Uma ferramenta de apoio à elaboração de certidões e autos para oficial de justiça.",
-  origin: "A elaboração de certidões e autos faz parte da rotina do oficial de justiça.",
-  solution: "Reúne apoio à elaboração desses documentos em um sistema dedicado.",
-  originalUrl: "https://igrdds87-png.github.io/raffael-reis-mandados/",
-});
-export const projectPresentation: Record<ProjectId, { image: string | null; alt: string; kind: string; features: string[] }> = {
-  cejusc: { image: STUDIO_ASSETS.cejuscSlide1, alt: "Tela inicial do CEJUSC Empresarial", kind: "Criado no estágio", features: ["Dados organizados em etapas", "Geração de termos de audiência", "Documento formatado para copiar"] },
-  meridian: { image: STUDIO_ASSETS.meridianHome, alt: "Painel anonimizado da Meridian", kind: "Projeto pessoal", features: ["Finanças e rotina acadêmica", "Agenda, lembretes e viagens", "Assistente contextual integrada"] },
-  paes: { image: "/images/paes-cover.jpg", alt: "Imagem de apresentação do projeto PAES Serviços", kind: "Projeto comercial", features: ["Apresentação das frentes de serviço", "Site institucional", "Contato comercial pelo WhatsApp"] },
-  lidimoda: { image: "/images/real/lidi-conjunto-casual.jpg", alt: "Conjunto de moda feminina do catálogo Lidimoda", kind: "Projeto comercial", features: ["Catálogo de peças", "Escolha de tamanhos", "Sacola e fechamento de pedido"] },
-  mandados: { image: null, alt: "", kind: "Sistema para Raffael Reis", features: ["Apoio à elaboração de certidões", "Apoio à elaboração de autos"] },
-};
 
 export function getProjectBySlug(slug: string): StudioProject | undefined {
   return projects.find((p) => p.slug === slug);

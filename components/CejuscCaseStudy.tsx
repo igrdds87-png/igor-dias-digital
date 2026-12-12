@@ -81,7 +81,7 @@ export function CejuscCaseStudy() {
 
   // Single controlled 5-second autoplay interval — resets cleanly after manual interaction
   useEffect(() => {
-    if (!isInView || isHovered || !isTabVisible || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!isInView || isHovered || !isTabVisible) return;
 
     const timer = window.setInterval(() => {
       setIndex((i) => (i + 1) % CEJUSC_SLIDES.length);

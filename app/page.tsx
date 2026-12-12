@@ -1,3 +1,4 @@
+import { GreetingIntro } from "@/components/GreetingIntro";
 import { Hero } from "@/components/Hero";
 import { OriginStory } from "@/components/OriginStory";
 import { ProjectExplorer } from "@/components/ProjectExplorer";
@@ -8,6 +9,7 @@ import { Contact } from "@/components/Contact";
 export default function HomePage() {
   return (
     <main id="conteudo-principal">
+      <GreetingIntro />
       <Hero />
       <OriginStory />
       <ProjectExplorer />

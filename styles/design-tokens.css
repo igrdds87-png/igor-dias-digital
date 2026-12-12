@@ -1,17 +1,12 @@
 :root {
-  /* Paleta oficial — IGOR DIAS DIGITAL */
-  --bg-canvas: #F4F2ED;
-  --bg-surface: #FFFFFF;
-  --bg-graphite: #17191C;
-  --bg-black: #111214;
-  --text-primary: #17191C;
-  --text-secondary: #858580;
-  --text-on-dark: #F4F2ED;
-  --text-on-dark-muted: #9A9994;
-  --accent-bronze: #A58D68;
-  --accent-bronze-deep: #8C7552;
-  --border-subtle: #DDDAD1;
-  --border-dark: rgba(244, 242, 237, 0.14);
+  /* Paleta clara editorial — IGOR DIAS DIGITAL */
+  --bg-page: #F5F4F0;
+  --bg-surface: #EAE7DF;
+  --border-subtle: #DCD8CE;
+  --text-primary: #141413;
+  --text-secondary: #5C5B56;
+  --accent: #0047FF;
+  --accent-hover: #0039CC;
 
   --font-display: var(--font-sora), "Sora", system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;

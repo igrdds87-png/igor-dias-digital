@@ -1,34 +1,33 @@
-import { getWhatsAppUrl } from "@/config/site";
-import { SocialLinks } from "./SocialLinks";
 import { ArrowUpRight } from "lucide-react";
-
-
+import { getWhatsAppUrl } from "@/config/site";
+import { WhatsAppIcon } from "@/components/SocialIcons";
 
 export function Contact() {
-  const whatsappUrl = getWhatsAppUrl() ?? "#contato";
+  const whatsappUrl =
+    getWhatsAppUrl() ??
+    "https://wa.me/5596992089782?text=Ol%C3%A1%2C%20Igor!%20Visitei%20o%20site%20da%20IGOR%20DIAS%20DIGITAL%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.";
 
   return (
     <section
       id="contato"
       aria-labelledby="contact-title"
-      className="bg-[#111214] text-[#F4F2ED] py-20 sm:py-24 border-t border-white/10"
+      className="bg-[#F5F4F0] text-[#141413] py-24 sm:py-32 border-t border-[#DCD8CE]"
     >
       <div className="section-shell">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10 mono text-[#A8A7A2]">
-          <span className="text-[#A58D68]">05 / CONTATO</span>
-          <span>PRÓXIMO PASSO</span>
-        </div>
+        <div className="rounded-3xl bg-[#EAE7DF] border border-[#DCD8CE] px-6 py-14 sm:px-14 sm:py-20 text-center space-y-6">
+          <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#0047FF]">
+            Contato
+          </p>
 
-        <div className="mx-auto max-w-2xl pt-14 pb-6 text-center space-y-6">
           <h2
             id="contact-title"
-            className="font-display font-medium text-[#F4F2ED] tracking-[-0.03em] leading-[1.1] text-[clamp(2rem,4vw,3.25rem)]"
+            className="mx-auto max-w-2xl font-display font-semibold text-[#141413] tracking-[-0.035em] leading-[1.08] text-[clamp(2rem,4.2vw,3.4rem)]"
           >
             Tem um gargalo para resolver ou um projeto para tirar do papel
-            <span className="text-[#A58D68]">?</span>
+            <span className="text-[#0047FF]">?</span>
           </h2>
 
-          <p className="mx-auto max-w-xl text-sm sm:text-base leading-[1.8] text-[#B6B5B0]">
+          <p className="mx-auto max-w-xl text-sm sm:text-base leading-[1.8] text-[#5C5B56]">
             Me chame e conte em poucas linhas o que precisa funcionar melhor. A
             gente alinha o melhor caminho e o orçamento direto na conversa.
           </p>
@@ -38,15 +37,16 @@ export function Contact() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-on-dark !px-7 !py-3.5"
+              className="btn-primary-pill !px-8 !py-4 !text-[15px]"
             >
+              <WhatsAppIcon className="h-4 w-4" />
               <span>Conversar pelo WhatsApp</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
 
-          <div className="flex justify-center"><SocialLinks /></div><p className="pt-4 mono text-[11px] text-[#A58D68]">
-            MACAPÁ, AP · ATENDIMENTO EM TODO O BRASIL
+          <p className="pt-2 text-xs font-medium tracking-[0.12em] uppercase text-[#5C5B56]">
+            Macapá, AP · Atendimento em todo o Brasil
           </p>
         </div>
       </div>
