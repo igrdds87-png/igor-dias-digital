@@ -1,11 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { getWhatsAppUrl } from "@/config/site";
+import { ArrowDownRight, Mail } from "lucide-react";
+import { getWhatsAppUrl, siteConfig } from "@/config/site";
+import { InstagramIcon, WhatsAppIcon } from "@/components/SocialIcons";
 
 export function Hero() {
   const whatsappUrl = getWhatsAppUrl();
+  const instagramUrl =
+    siteConfig.social.instagramUrl ?? "https://instagram.com/igrddsdev";
+  const email = siteConfig.contact.email ?? "igrddsdigital@gmail.com";
+
+  const iconCircleClass =
+    "w-11 h-11 rounded-full flex items-center justify-center bg-black/35 backdrop-blur-md border border-white/25 text-white hover:bg-[#F5F4F0] hover:text-[#141413] transition-all duration-200";
 
   return (
     <section
@@ -56,7 +63,7 @@ export function Hero() {
             Sistemas e sites feitos para quem não pode perder tempo.
           </p>
 
-          <div className="hero-rise-delay-2 mt-5 flex flex-wrap gap-3">
+          <div className="hero-rise-delay-2 mt-5 flex flex-wrap items-center gap-3">
             <a
               href="#projetos"
               style={{ color: "#141413" }}
@@ -72,18 +79,49 @@ export function Hero() {
               />
             </a>
 
-            {whatsappUrl && (
+            <span
+              aria-hidden="true"
+              className="hidden sm:inline-block h-5 w-px bg-white/25 mx-1"
+            />
+
+            <div className="flex items-center gap-2.5">
+              {whatsappUrl && (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                  title="WhatsApp"
+                  className={iconCircleClass}
+                >
+                  <WhatsAppIcon className="w-[18px] h-[18px]" />
+                </a>
+              )}
+
               <a
-                href={whatsappUrl}
+                href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: "#FFFFFF" }}
-                className="inline-flex items-center gap-2 rounded-full bg-black/35 backdrop-blur-md border border-white/25 !text-white font-medium px-5 py-2.5 text-sm hover:bg-white/15 transition-colors"
+                aria-label="Instagram @igrddsdev"
+                title="@igrddsdev"
+                className={iconCircleClass}
               >
-                <span>Conversar pelo WhatsApp</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <InstagramIcon className="w-[18px] h-[18px]" />
               </a>
-            )}
+
+              <a
+                href={`mailto:${email}`}
+                aria-label={`Enviar e-mail para ${email}`}
+                title={email}
+                className={iconCircleClass}
+              >
+                <Mail
+                  className="w-[18px] h-[18px]"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
           </div>
         </div>
       </div>

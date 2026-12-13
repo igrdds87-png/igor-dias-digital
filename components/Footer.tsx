@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Mail } from "lucide-react";
 import { STUDIO_ASSETS } from "@/data/projects";
 import { siteConfig } from "@/config/site";
 import { InstagramIcon } from "@/components/SocialIcons";
@@ -69,6 +69,7 @@ export function Footer() {
   const [localTime, setLocalTime] = useState<string>("");
   const instagramUrl =
     siteConfig.social.instagramUrl ?? "https://instagram.com/igrddsdev";
+  const email = siteConfig.contact.email ?? "igrddsdigital@gmail.com";
 
   useEffect(() => {
     const raf = window.requestAnimationFrame(() => {
@@ -148,7 +149,15 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col sm:items-end gap-2">
-            <div className="flex items-center gap-5">
+            <div className="flex flex-wrap items-center gap-5">
+              <a
+                href={`mailto:${email}`}
+                aria-label={`Enviar e-mail para ${email}`}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#141413] hover:text-[#0047FF] transition-colors"
+              >
+                <Mail className="h-3.5 w-3.5 text-[#0047FF]" strokeWidth={1.7} aria-hidden="true" />
+                <span>{email}</span>
+              </a>
               {instagramUrl && (
                 <a
                   href={instagramUrl}
