@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowUp, Mail } from "lucide-react";
 import { STUDIO_ASSETS } from "@/data/projects";
 import { siteConfig } from "@/config/site";
@@ -66,6 +67,7 @@ function BrazilFlagIcon() {
 }
 
 export function Footer() {
+  const router = useRouter();
   const [year, setYear] = useState(2026);
   const [localTime, setLocalTime] = useState<string>("");
   const instagramUrl =
@@ -178,7 +180,10 @@ export function Footer() {
                 <ArrowUp className="h-3.5 w-3.5 text-[#0047FF]" aria-hidden="true" />
               </a>
             </div>
-            <p className="text-xs text-[#5C5B56]">
+            <p
+              onDoubleClick={() => router.push("/admin")}
+              className="text-xs text-[#5C5B56]"
+            >
               © {year} IGOR DIAS DIGITAL. Todos os direitos reservados.
             </p>
           </div>
