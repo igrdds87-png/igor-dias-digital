@@ -1,11 +1,13 @@
 import { ArrowUpRight } from "lucide-react";
-import { getWhatsAppUrl } from "@/config/site";
-import { WhatsAppIcon } from "@/components/SocialIcons";
+import { getWhatsAppUrl, siteConfig } from "@/config/site";
+import { InstagramIcon, WhatsAppIcon } from "@/components/SocialIcons";
 
 export function Contact() {
   const whatsappUrl =
     getWhatsAppUrl() ??
     "https://wa.me/5596992089782?text=Ol%C3%A1%2C%20Igor!%20Visitei%20o%20site%20da%20IGOR%20DIAS%20DIGITAL%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.";
+  const instagramUrl =
+    siteConfig.social.instagramUrl ?? "https://instagram.com/igrddsdev";
 
   return (
     <section
@@ -32,7 +34,7 @@ export function Contact() {
             gente alinha o melhor caminho e o orçamento direto na conversa.
           </p>
 
-          <div className="pt-3 flex justify-center">
+          <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <a
               href={whatsappUrl}
               target="_blank"
@@ -42,6 +44,17 @@ export function Contact() {
               <WhatsAppIcon className="h-4 w-4" />
               <span>Conversar pelo WhatsApp</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outline-pill !px-6 !py-3.5 !text-sm"
+            >
+              <InstagramIcon className="h-4 w-4 text-[#141413]" />
+              <span>@igrddsdev</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#5C5B56]" aria-hidden="true" />
             </a>
           </div>
 

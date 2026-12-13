@@ -8,6 +8,7 @@ import { Menu, X } from "lucide-react";
 const TOP_LINKS = [
   { id: "origem", label: "Sobre" },
   { id: "projetos", label: "Projetos" },
+  { id: "servicos", label: "Serviços" },
   { id: "contato", label: "Contato" },
 ];
 

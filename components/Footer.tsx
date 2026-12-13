@@ -9,7 +9,8 @@ import { InstagramIcon } from "@/components/SocialIcons";
 
 export function Footer() {
   const [year, setYear] = useState(2026);
-  const instagramUrl = siteConfig.social.instagramUrl;
+  const instagramUrl =
+    siteConfig.social.instagramUrl ?? "https://instagram.com/igrddsdev";
 
   useEffect(() => {
     const raf = window.requestAnimationFrame(() => {
@@ -61,7 +62,7 @@ export function Footer() {
                 className="inline-flex items-center gap-1.5 text-xs font-medium text-[#141413] hover:text-[#0047FF] transition-colors"
               >
                 <InstagramIcon className="h-3.5 w-3.5 text-[#0047FF]" />
-                <span>Instagram</span>
+                <span>@igrddsdev</span>
               </a>
             )}
             <a

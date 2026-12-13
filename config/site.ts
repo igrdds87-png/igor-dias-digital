@@ -91,7 +91,9 @@ export const siteConfig: SiteConfig = {
     formEndpoint: cleanEnv(process.env.NEXT_PUBLIC_CONTACT_ENDPOINT),
   },
   social: {
-    instagramUrl: cleanEnv(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
+    instagramUrl:
+      cleanEnv(process.env.NEXT_PUBLIC_INSTAGRAM_URL) ??
+      "https://instagram.com/igrddsdev",
   },
   portrait: {
     imagePath: "/images/igor-portrait.jpg",

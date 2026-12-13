@@ -15,19 +15,67 @@ import { PaesDemo } from "@/components/PaesDemo";
 import { LidimodaDemo } from "@/components/LidimodaDemo";
 import { ProjectWindow } from "@/components/ProjectWindow";
 
-const PROJECT_PREVIEW_IMAGE: Record<ProjectId, string> = {
-  cejusc: STUDIO_ASSETS.cejuscSlide1,
-  meridian: STUDIO_ASSETS.meridianHome,
-  paes: "/images/paes-cover.jpg",
-  lidimoda: STUDIO_ASSETS.lidimodaPoster,
+const PROJECT_STACK_TAGS: Record<ProjectId, string[]> = {
+  cejusc: ["Automação", "Fluxo por etapas", "Geração de termos"],
+  meridian: ["Next.js", "TypeScript", "PWA Local-First"],
+  paes: ["HTML / CSS", "Design B2B", "Qualificação WhatsApp"],
+  lidimoda: ["Next.js", "E-commerce", "Catálogo interativo"],
 };
 
-const PROJECT_SCOPE_PILLS: Record<ProjectId, string[]> = {
-  cejusc: ["Sistema sob medida", "Automação jurídica"],
-  meridian: ["Aplicação web", "Projeto autoral"],
-  paes: ["Site institucional", "Qualificação comercial"],
-  lidimoda: ["Loja virtual", "E-commerce 24h"],
-};
+function ProjectLogoMark({ id }: { id: ProjectId }) {
+  if (id === "meridian") {
+    return (
+      <div className="inline-flex items-center gap-3">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={STUDIO_ASSETS.meridianLogo}
+          alt="Meridian"
+          className="h-9 w-9 rounded-lg object-contain shrink-0"
+        />
+        <span className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.03em] text-[#141413]">
+          Meridian
+        </span>
+      </div>
+    );
+  }
+
+  if (id === "cejusc") {
+    return (
+      <div className="inline-flex flex-col items-center leading-none">
+        <span className="font-display text-xl sm:text-2xl font-bold tracking-[-0.03em] text-[#141413]">
+          CEJUSC
+        </span>
+        <span className="mt-1 font-mono text-[10px] tracking-[0.22em] uppercase text-[#5C5B56]">
+          EMPRESARIAL
+        </span>
+      </div>
+    );
+  }
+
+  if (id === "paes") {
+    return (
+      <div className="inline-flex flex-col items-center leading-none">
+        <span className="font-display text-xl sm:text-2xl font-semibold tracking-[0.08em] text-[#141413]">
+          PAES
+        </span>
+        <span className="mt-1 font-mono text-[10px] tracking-[0.24em] uppercase text-[#5C5B56]">
+          SERVIÇOS
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="inline-flex flex-col items-center leading-none">
+      <span className="font-display text-xl sm:text-2xl font-medium tracking-[0.14em] text-[#141413]">
+        LIDIMODA
+      </span>
+      <span className="mt-1 font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#5C5B56]">
+        MODA FEMININA
+      </span>
+    </div>
+  );
+}
 
 export function ProjectExplorer() {
   const [selectedProject, setSelectedProject] = useState<StudioProject | null>(
@@ -61,11 +109,12 @@ export function ProjectExplorer() {
       className="bg-[#F5F4F0] text-[#141413] py-24 sm:py-32 border-t border-[#DCD8CE]"
     >
       <div className="section-shell">
+        {/* Top 2-Column Editorial Header (Ramotion reference) */}
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-14">
             <div className="space-y-3">
               <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#0047FF]">
-                Projetos selecionados
+                PROJETOS
               </p>
               <h2
                 id="projects-title"
@@ -76,93 +125,41 @@ export function ProjectExplorer() {
             </div>
 
             <p className="text-sm sm:text-[15px] leading-relaxed text-[#5C5B56] max-w-md">
-              Quatro projetos reais que mostram como problemas de rotina e
-              negócio viram soluções práticas.
+              Sistemas, automações e sites criados sob medida para negócios e
+              operações reais. Clique em uma marca para explorar o projeto.
             </p>
           </div>
         </Reveal>
 
-        {/* Ramotion-inspired Editorial 2-Column Case Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
-          {projects.map((project) => (
-            <Reveal key={project.id}>
-              <article
-                aria-labelledby={`proj-${project.id}-title`}
-                className="group flex flex-col gap-5"
+        {/* Clean Spacious Clickable Logo Wall */}
+        <Reveal>
+          <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-[#DCD8CE]">
+            {projects.map((project) => (
+              <button
+                key={project.id}
+                type="button"
+                onClick={() => setSelectedProject(project)}
+                aria-label={`Explorar projeto ${project.title}`}
+                className="group relative flex flex-col items-center justify-center min-h-[190px] sm:min-h-[220px] px-6 py-12 bg-[#F5F4F0] border-r border-b border-[#DCD8CE] hover:bg-[#EAE7DF]/65 transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0047FF] focus-visible:z-10"
               >
-                {/* Large Visual Preview Container with Soft Hover Zoom */}
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(project)}
-                  aria-label={`Ver mais sobre o projeto ${project.title}`}
-                  className="block w-full text-left aspect-[16/10] overflow-hidden rounded-2xl bg-[#EAE7DF] border border-[#DCD8CE] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0047FF]"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={PROJECT_PREVIEW_IMAGE[project.id]}
-                    alt={`Prévia visual do projeto ${project.title}`}
-                    className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  />
-                </button>
-
-                {/* Editorial Details Below Image */}
-                <div className="space-y-3 px-0.5">
-                  <div className="flex items-start justify-between gap-4">
-                    <h3
-                      id={`proj-${project.id}-title`}
-                      className="font-display text-2xl font-semibold tracking-[-0.025em] text-[#141413]"
-                    >
-                      {project.title}
-                    </h3>
-
-                    {project.originalUrl && (
-                      <a
-                        href={project.originalUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Abrir site publicado de ${project.title}`}
-                        className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#5C5B56] hover:text-[#0047FF] transition-colors shrink-0"
-                      >
-                        <span>Site</span>
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-
-                  <p className="text-sm sm:text-[15px] leading-[1.7] text-[#5C5B56]">
-                    {project.shortDescription}
-                  </p>
-
-                  {/* Discreet Scope Pills + Clean Case Trigger */}
-                  <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      {PROJECT_SCOPE_PILLS[project.id].map((pill) => (
-                        <span
-                          key={pill}
-                          className="rounded-full bg-[#EAE7DF] border border-[#DCD8CE] px-3 py-1 text-[11px] font-medium text-[#5C5B56]"
-                        >
-                          {pill}
-                        </span>
-                      ))}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#141413] hover:text-[#0047FF] transition-colors cursor-pointer"
-                    >
-                      <span>Ver mais sobre o projeto</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  </div>
+                <div className="opacity-85 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-300">
+                  <ProjectLogoMark id={project.id} />
                 </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+
+                <span
+                  aria-hidden="true"
+                  className="mt-4 inline-flex items-center gap-1 text-[11px] font-medium text-[#0047FF] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-200"
+                >
+                  <span>Ver detalhes</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
+              </button>
+            ))}
+          </div>
+        </Reveal>
       </div>
 
-      {/* Project Detail Modal */}
+      {/* Project Detail Modal (preserved with stack tags + external link) */}
       {selectedProject && (
         <div
           role="dialog"
@@ -205,15 +202,29 @@ export function ProjectExplorer() {
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                aria-label="Fechar detalhes do projeto"
-                className="btn-outline-pill !py-2 !px-3.5 !text-xs shrink-0"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-                <span className="hidden sm:inline">Fechar</span>
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                {selectedProject.originalUrl && (
+                  <a
+                    href={selectedProject.originalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-outline-pill !py-2 !px-3.5 !text-xs"
+                  >
+                    <span>Site</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(null)}
+                  aria-label="Fechar detalhes do projeto"
+                  className="btn-outline-pill !py-2 !px-3.5 !text-xs"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                  <span className="hidden sm:inline">Fechar</span>
+                </button>
+              </div>
             </div>
 
             {/* Modal Scrollable Body */}
@@ -222,6 +233,18 @@ export function ProjectExplorer() {
                 <p className="text-sm sm:text-[15px] leading-[1.8] text-[#141413]">
                   {selectedProject.fullDescription}
                 </p>
+
+                {/* Discreet Stack / Technologies Tags */}
+                <div className="flex flex-wrap items-center gap-2">
+                  {PROJECT_STACK_TAGS[selectedProject.id].map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full bg-[#EAE7DF] border border-[#DCD8CE] px-3 py-1 text-[11px] font-medium text-[#5C5B56]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
 
                 {selectedProject.id === "cejusc" && (
                   <p className="text-xs leading-relaxed text-[#5C5B56] border-l-2 border-[#0047FF] pl-3.5">
