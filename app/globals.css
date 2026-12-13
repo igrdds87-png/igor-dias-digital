@@ -165,6 +165,20 @@ select:focus-visible {
   will-change: transform;
 }
 
+/* Subtle vertical scroll indicator line */
+@keyframes exploreLine {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.explore-line-pulse {
+  animation: exploreLine 2.2s var(--ease) infinite;
+}
+
 /* Hero subtle entrance animation */
 @keyframes heroRise {
   from {
