@@ -1,26 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowUpRight, ExternalLink, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  X,
+} from "lucide-react";
 import {
   projects,
   STUDIO_ASSETS,
   type ProjectId,
   type StudioProject,
 } from "@/data/projects";
+import { getWhatsAppUrl } from "@/config/site";
 import { Reveal } from "@/components/Reveal";
-import { CejuscCaseStudy } from "@/components/CejuscCaseStudy";
-import { MeridianDemo } from "@/components/MeridianDemo";
-import { PaesDemo } from "@/components/PaesDemo";
-import { LidimodaDemo } from "@/components/LidimodaDemo";
-import { ProjectWindow } from "@/components/ProjectWindow";
-
-const PROJECT_STACK_TAGS: Record<ProjectId, string[]> = {
-  cejusc: ["Automação", "Fluxo por etapas", "Geração de termos"],
-  meridian: ["Next.js", "TypeScript", "PWA Local-First"],
-  paes: ["HTML / CSS", "Design B2B", "Qualificação WhatsApp"],
-  lidimoda: ["Next.js", "E-commerce", "Catálogo interativo"],
-};
 
 function ProjectLogoMark({ id }: { id: ProjectId }) {
   if (id === "meridian") {
@@ -81,26 +76,60 @@ export function ProjectExplorer() {
   const [selectedProject, setSelectedProject] = useState<StudioProject | null>(
     null
   );
-  const [paesExpanded, setPaesExpanded] = useState(false);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const modalScrollRef = useRef<HTMLDivElement>(null);
+
+  const openProject = (project: StudioProject) => {
+    setSelectedProject(project);
+    setSlideIndex(0);
+    if (modalScrollRef.current) {
+      modalScrollRef.current.scrollTop = 0;
+    }
+  };
 
   useEffect(() => {
     if (!selectedProject) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !paesExpanded) {
+      if (e.key === "Escape") {
         setSelectedProject(null);
+      } else if (
+        e.key === "ArrowRight" &&
+        selectedProject.slides.length > 1
+      ) {
+        setSlideIndex((prev) => (prev + 1) % selectedProject.slides.length);
+      } else if (e.key === "ArrowLeft" && selectedProject.slides.length > 1) {
+        setSlideIndex(
+          (prev) =>
+            (prev - 1 + selectedProject.slides.length) %
+            selectedProject.slides.length
+        );
       }
     };
 
     document.body.classList.add("modal-open");
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      if (!paesExpanded) {
-        document.body.classList.remove("modal-open");
-      }
+      document.body.classList.remove("modal-open");
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [selectedProject, paesExpanded]);
+  }, [selectedProject]);
+
+  const nextProject = selectedProject
+    ? projects[
+        (projects.findIndex((p) => p.id === selectedProject.id) + 1) %
+          projects.length
+      ]
+    : null;
+
+  const activeSlide =
+    selectedProject?.slides[slideIndex] ?? selectedProject?.slides[0];
+
+  const similarProjectWhatsApp = selectedProject
+    ? getWhatsAppUrl(
+        `Olá, Igor! Vi o projeto ${selectedProject.title} no site da IGOR DIAS DIGITAL e gostaria de conversar sobre algo nessa linha.`
+      )
+    : null;
 
   return (
     <section
@@ -138,7 +167,7 @@ export function ProjectExplorer() {
               <button
                 key={project.id}
                 type="button"
-                onClick={() => setSelectedProject(project)}
+                onClick={() => openProject(project)}
                 aria-label={`Explorar projeto ${project.title}`}
                 className="group relative flex flex-col items-center justify-center min-h-[190px] sm:min-h-[220px] px-6 py-12 bg-[#F5F4F0] border-r border-b border-[#DCD8CE] hover:bg-[#EAE7DF]/65 transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0047FF] focus-visible:z-10"
               >
@@ -159,8 +188,8 @@ export function ProjectExplorer() {
         </Reveal>
       </div>
 
-      {/* Project Detail Modal (preserved with stack tags + external link) */}
-      {selectedProject && (
+      {/* Editorial Case Study Modal (Dennis Snellenberg + Ramotion inspired) */}
+      {selectedProject && activeSlide && (
         <div
           role="dialog"
           aria-modal="true"
@@ -172,105 +201,238 @@ export function ProjectExplorer() {
           }}
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#141413]/75 backdrop-blur-md"
         >
-          <div className="w-full max-w-[1120px] max-h-[calc(100dvh-24px)] sm:max-h-[calc(100dvh-48px)] bg-[#F5F4F0] text-[#141413] rounded-2xl border border-[#DCD8CE] shadow-[0_30px_90px_rgba(20,20,19,0.35)] flex flex-col overflow-hidden">
-            {/* Modal Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-[#DCD8CE] bg-[#EAE7DF]/70 px-5 sm:px-8 py-4 sm:py-5 shrink-0">
-              <div className="space-y-1 min-w-0">
-                <span className="text-[11px] font-medium tracking-[0.12em] uppercase text-[#0047FF]">
+          <div
+            ref={modalScrollRef}
+            className="w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-[#F5F4F0] text-[#141413] rounded-2xl border border-[#141413]/10 shadow-[0_32px_96px_rgba(20,20,19,0.42)]"
+          >
+            {/* 1. Discreet Sticky Top Bar */}
+            <div className="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 md:px-12 py-4 backdrop-blur-md bg-[#F5F4F0]/90 border-b border-[#141413]/10">
+              <span className="font-display text-xs font-medium tracking-wide text-[#5C5B56] truncate">
+                {selectedProject.title}
+              </span>
+
+              <button
+                type="button"
+                onClick={() => setSelectedProject(null)}
+                aria-label="Fechar detalhes do projeto"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#141413] hover:text-[#0047FF] transition-colors cursor-pointer"
+              >
+                <span>Fechar</span>
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* 2. Editorial Header + 4-Column Metadata Strip */}
+            <div className="px-6 md:px-12 pt-10 pb-8">
+              <div className="flex items-center gap-3 mb-4">
+                {selectedProject.id === "meridian" && (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={STUDIO_ASSETS.meridianLogo}
+                    alt="Meridian"
+                    className="h-7 w-7 rounded-md object-contain shrink-0"
+                  />
+                )}
+                <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#0047FF]">
                   {selectedProject.category}
                 </span>
-                <div className="flex items-center gap-3">
-                  {selectedProject.id === "meridian" && (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img
-                      src={STUDIO_ASSETS.meridianLogo}
-                      alt="Logomarca oficial da Meridian"
-                      className="h-8 w-8 rounded-lg object-contain shrink-0"
-                    />
-                  )}
-                  <div>
-                    <h3
-                      id="project-modal-title"
-                      className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#141413]"
-                    >
-                      {selectedProject.title}
-                    </h3>
-                    <p className="text-xs text-[#5C5B56]">
-                      {selectedProject.subtitle}
-                    </p>
+              </div>
+
+              <h3
+                id="project-modal-title"
+                className="font-display text-4xl md:text-5xl font-semibold tracking-tight text-[#141413] leading-[1.04]"
+              >
+                {selectedProject.title}
+              </h3>
+
+              <p className="mt-4 text-lg text-[#5C5B56] max-w-2xl leading-relaxed">
+                {selectedProject.subtitle}
+              </p>
+
+              {/* 4-Column Metadata Strip (No gray pills) */}
+              <dl className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-6 mt-8 border-t border-[#141413]/12">
+                <div className="space-y-1">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5C5B56]">
+                    ESCOPO
+                  </dt>
+                  <dd className="text-sm font-medium text-[#141413]">
+                    {selectedProject.scope}
+                  </dd>
+                </div>
+
+                <div className="space-y-1">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5C5B56]">
+                    TIPO
+                  </dt>
+                  <dd className="text-sm font-medium text-[#141413]">
+                    {selectedProject.type}
+                  </dd>
+                </div>
+
+                <div className="space-y-1">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5C5B56]">
+                    TECNOLOGIAS
+                  </dt>
+                  <dd className="text-sm font-medium text-[#141413]">
+                    {selectedProject.technologies}
+                  </dd>
+                </div>
+
+                <div className="space-y-1">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5C5B56]">
+                    ACESSO
+                  </dt>
+                  <dd className="text-sm font-medium">
+                    {selectedProject.originalUrl ? (
+                      <a
+                        href={selectedProject.originalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[#0047FF] hover:underline"
+                      >
+                        <span>Visitar site</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <span className="text-[#141413]">
+                        {selectedProject.accessLabel}
+                      </span>
+                    )}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            {/* 3. High-Contrast Dark Visual Stage */}
+            <div className="bg-[#161615] rounded-2xl p-5 md:p-10 mx-6 md:mx-12">
+              {/* Minimalist Browser Window Frame */}
+              <div className="overflow-hidden rounded-xl border border-white/10 bg-[#1F1F1E] shadow-2xl">
+                <div className="flex items-center justify-between gap-4 px-4 py-2.5 bg-[#1B1B1A] border-b border-white/10">
+                  <div className="flex items-center gap-1.5" aria-hidden="true">
+                    <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
                   </div>
+                  <span className="font-mono text-[11px] text-white/50 truncate">
+                    {selectedProject.domainLabel}
+                  </span>
+                  <span className="w-9" aria-hidden="true" />
+                </div>
+
+                <div className="bg-[#111110]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    key={activeSlide.src}
+                    src={activeSlide.src}
+                    alt={`${selectedProject.title} — ${activeSlide.caption}`}
+                    className="w-full h-auto max-h-[540px] object-cover object-top block"
+                  />
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
-                {selectedProject.originalUrl && (
-                  <a
-                    href={selectedProject.originalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-outline-pill !py-2 !px-3.5 !text-xs"
-                  >
-                    <span>Site</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                )}
+              {/* Clean Caption + High-Contrast Carousel Controls */}
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+                <p className="text-xs text-white/60 leading-relaxed max-w-2xl">
+                  {activeSlide.caption}
+                </p>
 
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(null)}
-                  aria-label="Fechar detalhes do projeto"
-                  className="btn-outline-pill !py-2 !px-3.5 !text-xs"
-                >
-                  <X className="h-4 w-4" aria-hidden="true" />
-                  <span className="hidden sm:inline">Fechar</span>
-                </button>
+                {selectedProject.slides.length > 1 && (
+                  <div className="flex items-center gap-2.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSlideIndex(
+                          (prev) =>
+                            (prev - 1 + selectedProject.slides.length) %
+                            selectedProject.slides.length
+                        )
+                      }
+                      aria-label="Tela anterior"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10 transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                    </button>
+
+                    <span className="font-mono text-xs text-white/75 min-w-[46px] text-center">
+                      {String(slideIndex + 1).padStart(2, "0")} /{" "}
+                      {String(selectedProject.slides.length).padStart(2, "0")}
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSlideIndex(
+                          (prev) => (prev + 1) % selectedProject.slides.length
+                        )
+                      }
+                      aria-label="Próxima tela"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10 transition-colors cursor-pointer"
+                    >
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
 
-            {/* Modal Scrollable Body */}
-            <div className="overflow-y-auto p-5 sm:p-8 space-y-6">
-              <div className="space-y-4 max-w-3xl">
-                <p className="text-sm sm:text-[15px] leading-[1.8] text-[#141413]">
-                  {selectedProject.fullDescription}
-                </p>
-
-                {/* Discreet Stack / Technologies Tags */}
-                <div className="flex flex-wrap items-center gap-2">
-                  {PROJECT_STACK_TAGS[selectedProject.id].map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-[#EAE7DF] border border-[#DCD8CE] px-3 py-1 text-[11px] font-medium text-[#5C5B56]"
-                    >
-                      {tag}
-                    </span>
+            {/* 4. 2-Column Editorial Case Body + 3 Concrete Highlights */}
+            <div className="px-6 md:px-12 py-10">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div className="md:col-span-4">
+                  <h4 className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-[#141413]">
+                    Sobre o projeto
+                  </h4>
+                </div>
+                <div className="md:col-span-8 space-y-4 text-[15px] leading-[1.85] text-[#5C5B56]">
+                  {selectedProject.editorialParagraphs.map((paragraph, i) => (
+                    <p key={i}>{paragraph}</p>
                   ))}
                 </div>
-
-                {selectedProject.id === "cejusc" && (
-                  <p className="text-xs leading-relaxed text-[#5C5B56] border-l-2 border-[#0047FF] pl-3.5">
-                    Apresentação visual segura da tela inicial. Nenhum dado
-                    processual, nome ou documento real é exposto.
-                  </p>
-                )}
               </div>
 
-              <div>
-                {selectedProject.id === "cejusc" && <CejuscCaseStudy />}
-                {selectedProject.id === "meridian" && <MeridianDemo />}
-                {selectedProject.id === "paes" && (
-                  <PaesDemo onExpand={() => setPaesExpanded(true)} />
-                )}
-                {selectedProject.id === "lidimoda" && <LidimodaDemo />}
+              {/* 3 Concrete Highlights */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 mt-8 border-t border-[#141413]/12">
+                {selectedProject.highlights.map((item) => (
+                  <div key={item.title} className="space-y-1.5">
+                    <h5 className="font-display text-sm font-semibold text-[#141413]">
+                      {item.title}
+                    </h5>
+                    <p className="text-sm leading-relaxed text-[#5C5B56]">
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
               </div>
+            </div>
+
+            {/* 5. Case Study Footer with WhatsApp CTA + Next Project */}
+            <div className="px-6 md:px-12 py-6 border-t border-[#141413]/12 flex flex-wrap items-center justify-between gap-4 bg-[#ECEAE2]/50">
+              {similarProjectWhatsApp && (
+                <a
+                  href={similarProjectWhatsApp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#141413] hover:text-[#0047FF] transition-colors"
+                >
+                  <span>Quero um projeto nessa linha</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              )}
+
+              {nextProject && (
+                <button
+                  type="button"
+                  onClick={() => openProject(nextProject)}
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#141413] hover:text-[#0047FF] transition-colors cursor-pointer ml-auto"
+                >
+                  <span>Próximo projeto: {nextProject.title}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
             </div>
           </div>
         </div>
       )}
-
-      <ProjectWindow
-        isOpen={paesExpanded}
-        onClose={() => setPaesExpanded(false)}
-      />
     </section>
   );
 }
