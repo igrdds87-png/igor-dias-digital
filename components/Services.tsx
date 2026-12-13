@@ -21,13 +21,11 @@ export function Services() {
                 id="services-title"
                 className="font-display font-semibold text-[#141413] tracking-[-0.035em] leading-[1.08] text-[clamp(2rem,3.4vw,2.9rem)]"
               >
-                Tecnologia com função definida
-                <span className="text-[#0047FF]">.</span>
+                Como posso ajudar<span className="text-[#0047FF]">.</span>
               </h2>
               <p className="text-sm sm:text-[15px] leading-[1.8] text-[#5C5B56]">
-                O formato vem depois do problema. Seja um sistema interno, um
-                site profissional ou uma loja virtual, o foco é economizar tempo
-                e gerar resultado.
+                Primeiro entendo o que trava sua rotina hoje. Depois escolho o
+                formato mais simples e direto para resolver o problema.
               </p>
             </div>
 

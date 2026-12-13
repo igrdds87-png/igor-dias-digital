@@ -120,13 +120,13 @@ export function ProjectExplorer() {
                 id="projects-title"
                 className="font-display text-[clamp(2rem,4vw,3.4rem)] font-semibold tracking-[-0.035em] leading-[1.06] text-[#141413]"
               >
-                Trabalho real, em uso<span className="text-[#0047FF]">.</span>
+                O que já foi feito<span className="text-[#0047FF]">.</span>
               </h2>
             </div>
 
             <p className="text-sm sm:text-[15px] leading-relaxed text-[#5C5B56] max-w-md">
-              Sistemas, automações e sites criados sob medida para negócios e
-              operações reais. Clique em uma marca para explorar o projeto.
+              Sistemas, automações e sites que rodam no dia a dia de empresas e
+              profissionais. Clique em uma marca para ver o projeto em detalhes.
             </p>
           </div>
         </Reveal>

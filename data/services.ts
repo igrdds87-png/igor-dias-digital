@@ -8,30 +8,30 @@ export interface ServiceItem {
 export const services: ServiceItem[] = [
   {
     number: "01",
-    id: "sistemas-personalizados",
-    title: "Sistemas personalizados",
+    id: "sistemas-sob-medida",
+    title: "Sistemas sob medida",
     description:
-      "Ferramentas desenhadas para as regras exatas da sua operação — sem planilhas soltas nem gambiarras.",
+      "Ferramentas feitas para a rotina real do seu negócio, sem depender de planilhas confusas ou softwares engessados.",
   },
   {
     number: "02",
-    id: "aplicacoes-web",
-    title: "Aplicações web",
+    id: "sites-e-paginas-comerciais",
+    title: "Sites e páginas comerciais",
     description:
-      "Painéis, catálogos e sistemas rápidos que rodam direto no navegador, no celular ou no computador.",
+      "Sites rápidos, claros e bem resolvidos para apresentar seu trabalho e gerar contato direto.",
   },
   {
     number: "03",
-    id: "automacao-de-processos",
-    title: "Automação de processos",
+    id: "automacao-de-tarefas",
+    title: "Automação de tarefas",
     description:
-      "Fluxos digitais que cortam tarefas manuais repetitivas pela raiz e devolvem horas da sua semana.",
+      "Rotinas que eliminam trabalho manual repetitivo e evitam erro no dia a dia.",
   },
   {
     number: "04",
-    id: "sites-lojas-que-convertem",
-    title: "Sites e lojas que convertem",
+    id: "catalogos-e-lojas-leves",
+    title: "Catálogos e lojas leves",
     description:
-      "Páginas institucionais e e-commerces feitos para passar autoridade na primeira olhada e levar ao pedido.",
+      "Lojas simples de atualizar, feitas para abrir rápido no celular e fechar pedido no WhatsApp.",
   },
 ];

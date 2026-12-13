@@ -19,13 +19,11 @@ export function Process() {
                 id="process-title"
                 className="font-display font-semibold text-[#141413] tracking-[-0.035em] leading-[1.08] text-[clamp(2rem,3.4vw,2.9rem)]"
               >
-                Clareza antes do código
-                <span className="text-[#0047FF]">.</span>
+                Como funciona<span className="text-[#0047FF]">.</span>
               </h2>
               <p className="text-sm sm:text-[15px] leading-[1.8] text-[#5C5B56] max-w-md">
-                Nada de código jogado sem rumo. Cada projeto começa entendendo
-                onde você perde tempo ou clientes hoje e vai até a entrega
-                funcionando.
+                Um caminho direto do primeiro papo até o projeto funcionando no
+                seu dia a dia, sem burocracia nem surpresas.
               </p>
             </div>
 

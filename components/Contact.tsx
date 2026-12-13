@@ -25,13 +25,13 @@ export function Contact() {
             id="contact-title"
             className="mx-auto max-w-2xl font-display font-semibold text-[#141413] tracking-[-0.035em] leading-[1.08] text-[clamp(2rem,4.2vw,3.4rem)]"
           >
-            Tem um gargalo para resolver ou um projeto para tirar do papel
+            Vamos conversar sobre o seu projeto
             <span className="text-[#0047FF]">?</span>
           </h2>
 
           <p className="mx-auto max-w-xl text-sm sm:text-base leading-[1.8] text-[#5C5B56]">
-            Me chame e conte em poucas linhas o que precisa funcionar melhor. A
-            gente alinha o melhor caminho e o orçamento direto na conversa.
+            Me chama no WhatsApp, conta o que você precisa e a gente vê o melhor
+            caminho.
           </p>
 
           <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3.5">

@@ -9,25 +9,25 @@ const TIMELINE_STEPS = [
     number: "01",
     title: "A rotina",
     description:
-      "Sentir na pele o peso de tarefas repetitivas e falhas de organização no dia a dia do estágio.",
+      "Sentir de perto o peso das tarefas repetitivas e da falta de organização no dia a dia do estágio.",
   },
   {
     number: "02",
     title: "A primeira solução",
     description:
-      "Transformar uma dor real em código: criar o CEJUSC Empresarial e acelerar o que antes era lento.",
+      "Criar o CEJUSC Empresarial para resolver um problema real e acelerar o que antes tomava tempo demais.",
   },
   {
     number: "03",
     title: "A expansão",
     description:
-      "Dar vida à Meridian e levar essa mesma visão prática para empresas e negócios digitais.",
+      "Criar a Meridian para o meu uso pessoal e levar essa mesma forma prática de trabalhar para projetos de empresas e negócios.",
   },
   {
     number: "04",
     title: "O estúdio",
     description:
-      "Reunir experiência prática, visão de produto e desenvolvimento sob a IGOR DIAS DIGITAL.",
+      "Reunir essa prática toda na IGOR DIAS DIGITAL, atendendo empresas e profissionais em todo o Brasil.",
   },
 ];
 
@@ -61,19 +61,19 @@ export function OriginStory() {
 
             <div className="lg:col-span-7 space-y-6 text-base leading-[1.85] text-[#5C5B56] max-w-2xl">
               <p>
-                A tecnologia sempre fez parte do meu caminho, mas foi entre a
-                faculdade de Direito e a prática do estágio que ela ganhou
-                propósito de verdade.
+                A tecnologia sempre esteve presente na minha vida, mas foi entre
+                a faculdade de Direito e a rotina do estágio que ela passou a
+                fazer sentido na prática.
               </p>
               <p>
-                Ao lidar todos os dias com tarefas repetitivas que tomavam tempo
-                demais, decidi parar de fazer no braço e construir minha própria
-                saída — assim nasceu o CEJUSC Empresarial.
+                Cansado de repetir as mesmas tarefas manuais todos os dias,
+                decidi construir minha própria ferramenta. Foi assim que nasceu
+                o CEJUSC Empresarial.
               </p>
               <p className="text-[#141413] font-medium">
-                Daí em diante, uma ideia puxou a outra: veio a Meridian, vieram
-                novos projetos para negócios reais e todo esse repertório ganhou
-                casa própria na IGOR DIAS DIGITAL.
+                Depois disso, um projeto puxou o outro. Veio a Meridian, vieram
+                os primeiros trabalhos para empresas e profissionais, e hoje
+                atendo clientes de todo o Brasil pela IGOR DIAS DIGITAL.
               </p>
 
               <div className="pt-2">
