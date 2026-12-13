@@ -84,6 +84,7 @@ export function AdminPanel() {
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [todayISO, setTodayISO] = useState("");
 
   const loadClientes = useCallback(async () => {
     setLoadingList(true);
@@ -109,6 +110,7 @@ export function AdminPanel() {
   }, []);
 
   useEffect(() => {
+    setTodayISO(getTodayISO());
     (async () => {
       try {
         const res = await fetch("/api/admin/auth", { cache: "no-store" });
@@ -247,8 +249,6 @@ export function AdminPanel() {
     () => clientes.reduce((acc, item) => acc + (Number(item.valor) || 0), 0),
     [clientes]
   );
-
-  const todayISO = getTodayISO();
 
   if (checking) {
     return (
@@ -463,8 +463,8 @@ export function AdminPanel() {
         ) : (
           <ul className="divide-y divide-[#141413]/12 border-b border-[#141413]/12">
             {clientes.map((cliente) => {
-              const isOverdue = cliente.data_fatura < todayISO;
-              const isDueToday = cliente.data_fatura === todayISO;
+              const isOverdue = Boolean(todayISO) && cliente.data_fatura < todayISO;
+              const isDueToday = Boolean(todayISO) && cliente.data_fatura === todayISO;
               const isBusy = busyId === cliente.id;
 
               return (
