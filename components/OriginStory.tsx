@@ -39,7 +39,7 @@ export function OriginStory() {
     <section
       id="origem"
       aria-labelledby="origin-title"
-      className="bg-[#F5F4F0] text-[#141413] py-24 sm:py-32 border-t border-[#DCD8CE]"
+      className="bg-[#F5F4F0] text-[#141413] py-14 sm:py-24 lg:py-32 border-t border-[#DCD8CE]"
     >
       <div className="section-shell space-y-24">
         {/* Sobre / Origem — Clean Editorial Spread */}

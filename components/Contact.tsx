@@ -1,6 +1,7 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
 import { InstagramIcon, WhatsAppIcon } from "@/components/SocialIcons";
+import { EmailLink } from "@/components/EmailLink";
 
 export function Contact() {
   const whatsappUrl =
@@ -14,10 +15,10 @@ export function Contact() {
     <section
       id="contato"
       aria-labelledby="contact-title"
-      className="bg-[#F5F4F0] text-[#141413] py-24 sm:py-32 border-t border-[#DCD8CE]"
+      className="bg-[#F5F4F0] text-[#141413] py-14 sm:py-24 lg:py-32 border-t border-[#DCD8CE]"
     >
       <div className="section-shell">
-        <div className="rounded-3xl bg-[#EAE7DF] border border-[#DCD8CE] px-6 py-14 sm:px-14 sm:py-20 text-center space-y-6">
+        <div className="mx-auto max-w-2xl text-center space-y-6">
           <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#0047FF]">
             Contato
           </p>
@@ -55,21 +56,24 @@ export function Contact() {
             >
               <InstagramIcon className="h-4 w-4 text-[#141413]" />
               <span>@igrddsdev</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#5C5B56]" aria-hidden="true" />
+              <ArrowUpRight
+                className="h-3.5 w-3.5 text-[#5C5B56]"
+                aria-hidden="true"
+              />
             </a>
 
-            <a
-              href={`mailto:${email}`}
+            <EmailLink
+              email={email}
               className="btn-outline-pill !px-6 !py-3.5 !text-sm"
             >
-              <Mail className="h-4 w-4 text-[#141413]" strokeWidth={1.7} aria-hidden="true" />
+              <Mail
+                className="h-4 w-4 text-[#141413]"
+                strokeWidth={1.7}
+                aria-hidden="true"
+              />
               <span>{email}</span>
-            </a>
+            </EmailLink>
           </div>
-
-          <p className="pt-2 text-xs font-medium tracking-[0.12em] uppercase text-[#5C5B56]">
-            Macapá, AP · Atendimento em todo o Brasil
-          </p>
         </div>
       </div>
     </section>

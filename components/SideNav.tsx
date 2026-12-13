@@ -109,7 +109,7 @@ export function SideNav() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? "Fechar menu" : "Abrir menu de navegação"}
-            className={`md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+            className={`md:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors ${
               overHero
                 ? "border-white/25 bg-black/25 text-white"
                 : "border-[#DCD8CE] bg-[#EAE7DF] text-[#141413]"

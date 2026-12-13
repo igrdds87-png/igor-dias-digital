@@ -193,7 +193,7 @@ export const projects: StudioProject[] = [
     domainLabel: "paes-servicos",
     slides: [
       {
-        src: "/images/paes-cover.jpg",
+        src: "/images/real/paes-home.png",
         caption:
           "Apresentação institucional voltada para empresas contratantes de facilities.",
       },
@@ -246,7 +246,7 @@ export const projects: StudioProject[] = [
     domainLabel: "lidimoda.vercel.app",
     slides: [
       {
-        src: STUDIO_ASSETS.lidimodaPoster,
+        src: "/images/real/lidimoda-home.png",
         caption:
           "Vitrine digital de moda feminina com escolha de tamanhos e sacola integrada.",
       },

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowDownRight, Mail } from "lucide-react";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
 import { InstagramIcon, WhatsAppIcon } from "@/components/SocialIcons";
+import { EmailLink } from "@/components/EmailLink";
 
 function AmapaFlagIcon() {
   return (
@@ -68,7 +69,7 @@ export function Hero() {
     <section
       id="inicio"
       aria-labelledby="hero-title"
-      className="relative min-h-screen w-full overflow-hidden bg-[#141413] text-[#F5F4F0] flex flex-col justify-end"
+      className="relative min-h-[100svh] w-full overflow-hidden bg-[#141413] text-[#F5F4F0] flex flex-col justify-end"
     >
       {/* Full-Screen Cover Photo — Editorial B&W via CSS */}
       <Image
@@ -92,29 +93,22 @@ export function Hero() {
       />
 
       {/* Bottom Content Row */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-6 md:px-12 pb-10 flex flex-col md:flex-row md:items-end justify-between gap-8">
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-6 md:px-12 pb-8 sm:pb-10 flex flex-col md:flex-row md:items-end justify-between gap-8">
         <div>
           <p className="hero-rise text-[11px] uppercase tracking-[0.22em] text-white/75 mb-2">
             DESIGNER &amp; DESENVOLVEDOR
           </p>
 
-          <div className="hero-rise-delay-1 flex flex-wrap items-baseline gap-x-3.5 gap-y-2">
-            <h1
-              id="hero-title"
-              className="font-display text-5xl md:text-6xl font-semibold tracking-tight leading-none text-[#F5F4F0]"
-            >
-              Igor Dias
-              <span
-                aria-hidden="true"
-                className="inline-block w-[0.14em] h-[0.14em] bg-[#0047FF] ml-[0.06em] align-baseline"
-              />
-            </h1>
-
-            <span className="inline-flex items-center gap-2 self-center translate-y-[2px]">
-              <AmapaFlagIcon />
-              <BrazilFlagIcon />
-            </span>
-          </div>
+          <h1
+            id="hero-title"
+            className="hero-rise-delay-1 font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-none text-[#F5F4F0]"
+          >
+            Igor Dias
+            <span
+              aria-hidden="true"
+              className="inline-block w-[0.14em] h-[0.14em] bg-[#0047FF] ml-[0.06em] align-baseline"
+            />
+          </h1>
 
           <p className="hero-rise-delay-1 font-display text-base md:text-lg font-normal text-white/90 mt-3 max-w-md leading-snug">
             Sistemas e sites feitos para quem não pode perder tempo.
@@ -166,38 +160,40 @@ export function Hero() {
                 <InstagramIcon className="w-[18px] h-[18px]" />
               </a>
 
-              <a
-                href={`mailto:${email}`}
-                aria-label={`Enviar e-mail para ${email}`}
-                title={email}
-                className={iconCircleClass}
-              >
+              <EmailLink email={email} className={iconCircleClass}>
                 <Mail
                   className="w-[18px] h-[18px]"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
-              </a>
+              </EmailLink>
             </div>
           </div>
         </div>
 
-        {/* Bottom-Right Scroll Indicator ("EXPLORE" + animated thin vertical line) */}
-        <a
-          href="#origem"
-          aria-label="Explorar próxima seção"
-          className="hero-rise-delay-2 hidden sm:inline-flex flex-col items-center gap-3 self-end text-white/80 hover:text-white transition-colors"
-        >
-          <span className="font-mono text-[10px] tracking-[0.26em] uppercase">
-            EXPLORE
-          </span>
-          <span
-            aria-hidden="true"
-            className="relative h-12 w-px overflow-hidden bg-white/25"
+        {/* Bottom-Right: Flags aligned at base to the left of EXPLORE */}
+        <div className="hero-rise-delay-2 hidden sm:flex items-end gap-5 self-end">
+          <div className="inline-flex items-center gap-2">
+            <AmapaFlagIcon />
+            <BrazilFlagIcon />
+          </div>
+
+          <a
+            href="#origem"
+            aria-label="Explorar próxima seção"
+            className="inline-flex flex-col items-center gap-3 text-white/80 hover:text-white transition-colors"
           >
-            <span className="explore-line-pulse absolute inset-0 bg-[#F5F4F0]" />
-          </span>
-        </a>
+            <span className="font-mono text-[10px] tracking-[0.26em] uppercase">
+              EXPLORE
+            </span>
+            <span
+              aria-hidden="true"
+              className="relative h-12 w-px overflow-hidden bg-white/25"
+            >
+              <span className="explore-line-pulse absolute inset-0 bg-[#F5F4F0]" />
+            </span>
+          </a>
+        </div>
       </div>
     </section>
   );
