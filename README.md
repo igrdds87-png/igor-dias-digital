@@ -7,28 +7,36 @@ Site institucional, portfólio interativo e presença comercial da marca **IGOR 
 - **Next.js 16** (App Router + TypeScript)
 - **React 19**
 - **Tailwind CSS 4**
-- **GSAP + ScrollTrigger** (com suporte a `prefers-reduced-motion`)
 - **Lucide React**
+- **Supabase** (banco de dados para o painel administrativo `/admin`)
 
 ## Estrutura do Projeto
 
-- `app/` — Rotas, layout global, SEO (`sitemap.ts`, `robots.ts`), `icon.svg`, `not-found.tsx` e `error.tsx`.
-- `components/` — Navegação (`Navbar`), rodapé (`Footer`), abertura (`OpeningReveal`), cursor editorial (`EditorialCursor`).
-- `sections/` — Seções da Home (`Hero`, `Projects`, `Services`, `Process`, `About`, `Contact`).
-- `projects/` — Página detalhada de cada projeto (`/projetos/[slug]`).
-- `demos/` — Demonstrações interativas independentes (Meridian, CEJUSC Empresarial, Paes Serviços, Lidimoda).
-- `animations/` — Registro centralizado do GSAP/ScrollTrigger e detecção de `prefers-reduced-motion`.
-- `data/` — Conteúdo centralizado de projetos, serviços e processo.
-- `config/site.ts` — Configuração central da marca, SEO e canais de contato.
+- `app/` — Rotas públicas (`page.tsx`, `projetos/[slug]/page.tsx`), painel administrativo (`admin/`), rotas de API (`api/admin/`), layout global, imagens de compartilhamento (`opengraph-image.jpg`, `twitter-image.jpg`), SEO (`sitemap.ts`, `robots.ts`), `icon.svg`, `not-found.tsx` e `error.tsx`.
+- `components/` — Interface e seções (`SideNav`, `Header`, `Hero`, `GreetingIntro`, `OriginStory`, `ProjectExplorer`, `ProjectGenericCase`, `Services`, `Process`, `Contact`, `Footer`, `EmailLink`, `SocialIcons`, `Reveal` e demonstrações de projetos).
+- `projects/` — Visualização detalhada de cada projeto (`ProjectDetailView.tsx`).
+- `data/` — Conteúdo centralizado de `projects.ts`, `services.ts` e `process.ts`.
+- `config/site.ts` — Configuração central da marca, SEO, retrato e canais de contato.
+- `lib/` — Utilitários exclusivos de servidor para autenticação do painel (`admin-auth.ts`) e cliente Supabase (`supabase-admin.ts`).
+- `supabase/` — Scripts SQL das tabelas usadas no painel administrativo.
 
-## Configuração de Contato (Opcional)
+## Variáveis de Ambiente
 
-Nenhum e-mail ou telefone foi inventado. Para ativar o envio direto do formulário ou o atalho do WhatsApp, configure as variáveis de ambiente na Vercel (ou diretamente em `config/site.ts`):
+Copie `.env.example` para `.env.local` (nunca versione `.env.local`) e configure as variáveis conforme necessário:
 
-- `NEXT_PUBLIC_SITE_URL` — URL de produção (ex.: `https://igor-dias-digital.vercel.app`)
-- `NEXT_PUBLIC_CONTACT_EMAIL` — E-mail comercial (ex.: `contato@seudominio.com.br`)
-- `NEXT_PUBLIC_WHATSAPP_NUMBER` — WhatsApp apenas com dígitos internacionais (ex.: `5511999999999`)
-- `NEXT_PUBLIC_CONTACT_ENDPOINT` — Endpoint POST JSON opcional para envio automático do formulário
+### Públicas (cliente/SEO)
+- `NEXT_PUBLIC_SITE_URL` — URL pública do site
+- `NEXT_PUBLIC_CONTACT_EMAIL` — E-mail comercial exibido nos links de contato
+- `NEXT_PUBLIC_WHATSAPP_NUMBER` — WhatsApp internacional apenas com dígitos
+- `NEXT_PUBLIC_INSTAGRAM_URL` — URL completa do perfil no Instagram
+- `NEXT_PUBLIC_CONTACT_ENDPOINT` — Endpoint POST JSON opcional para formulário
+
+### Privadas (exclusivas do servidor — nunca usar `NEXT_PUBLIC_`)
+- `ADMIN_PASSWORD` — Senha de acesso ao painel `/admin`
+- `ADMIN_SESSION_SECRET` — Segredo independente usado para assinar o cookie de sessão do `/admin`
+- `ADMIN_PIX_KEY` — Chave Pix opcional incluída na mensagem de cobrança
+- `SUPABASE_URL` — URL do projeto Supabase
+- `SUPABASE_SERVICE_ROLE_KEY` — Chave `service_role` do Supabase
 
 ## Execução Local
 
