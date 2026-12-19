@@ -60,6 +60,45 @@ function ProjectLogoMark({ id }: { id: ProjectId }) {
     );
   }
 
+  if (id === "marcus") {
+    return (
+      <div className="inline-flex flex-col items-center leading-none text-center">
+        <span className="font-display text-lg sm:text-xl font-semibold tracking-[0.04em] text-[#141413]">
+          MARCUS COSTA
+        </span>
+        <span className="mt-1 font-mono text-[10px] tracking-[0.24em] uppercase text-[#5C5B56]">
+          ADVOCACIA
+        </span>
+      </div>
+    );
+  }
+
+  if (id === "certidoes") {
+    return (
+      <div className="inline-flex flex-col items-center leading-none text-center">
+        <span className="font-display text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#141413]">
+          CERTIDÕES
+        </span>
+        <span className="mt-1 font-mono text-[9.5px] tracking-[0.2em] uppercase text-[#5C5B56]">
+          OFICIAL DE JUSTIÇA
+        </span>
+      </div>
+    );
+  }
+
+  if (id === "milklandia") {
+    return (
+      <div className="inline-flex flex-col items-center leading-none text-center">
+        <span className="font-display text-lg sm:text-xl font-medium tracking-[0.12em] text-[#141413]">
+          MILKLANDIA
+        </span>
+        <span className="mt-1 font-mono text-[9.5px] tracking-[0.22em] uppercase text-[#5C5B56]">
+          CONCEITO
+        </span>
+      </div>
+    );
+  }
+
   return (
     <div className="inline-flex flex-col items-center leading-none">
       <span className="font-display text-xl sm:text-2xl font-medium tracking-[0.14em] text-[#141413]">
@@ -77,6 +116,7 @@ export function ProjectExplorer() {
     null
   );
   const [slideIndex, setSlideIndex] = useState(0);
+  const [failedSlides, setFailedSlides] = useState<Record<string, boolean>>({});
   const modalScrollRef = useRef<HTMLDivElement>(null);
 
   const openProject = (project: StudioProject) => {
@@ -154,8 +194,8 @@ export function ProjectExplorer() {
             </div>
 
             <p className="text-sm sm:text-[15px] leading-relaxed text-[#5C5B56] max-w-md">
-              Sistemas, automações e sites que rodam no dia a dia de empresas e
-              profissionais. Clique em uma marca para ver o projeto em detalhes.
+              Sistemas, automações, sites e estudos visuais feitos sob medida.
+              Clique em uma marca para ver o projeto em detalhes.
             </p>
           </div>
         </Reveal>
@@ -290,7 +330,7 @@ export function ProjectExplorer() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-[#0047FF] hover:underline"
                       >
-                        <span>Visitar site</span>
+                        <span>{selectedProject.accessLabel}</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     ) : (
@@ -320,13 +360,33 @@ export function ProjectExplorer() {
                 </div>
 
                 <div className="bg-[#111110]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    key={activeSlide.src}
-                    src={activeSlide.src}
-                    alt={`${selectedProject.title} — ${activeSlide.caption}`}
-                    className="w-full h-auto max-h-[540px] object-cover object-top block"
-                  />
+                  {failedSlides[activeSlide.src] ? (
+                    <div className="aspect-[16/9] w-full flex flex-col items-center justify-center px-6 text-center gap-2 bg-[#161615]">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
+                        {selectedProject.category}
+                      </span>
+                      <span className="font-display text-2xl sm:text-3xl font-semibold text-white/90">
+                        {selectedProject.title}
+                      </span>
+                      <span className="font-mono text-[11px] text-white/40">
+                        Prévia visual em preparação
+                      </span>
+                    </div>
+                  ) : (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      key={activeSlide.src}
+                      src={activeSlide.src}
+                      alt={`${selectedProject.title} — ${activeSlide.caption}`}
+                      onError={() =>
+                        setFailedSlides((prev) => ({
+                          ...prev,
+                          [activeSlide.src]: true,
+                        }))
+                      }
+                      className="w-full h-auto max-h-[540px] object-cover object-top block"
+                    />
+                  )}
                 </div>
               </div>
 

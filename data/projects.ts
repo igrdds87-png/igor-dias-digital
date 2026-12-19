@@ -1,10 +1,20 @@
-export type ProjectId = "cejusc" | "meridian" | "paes" | "lidimoda";
+export type ProjectId =
+  | "cejusc"
+  | "meridian"
+  | "paes"
+  | "lidimoda"
+  | "marcus"
+  | "certidoes"
+  | "milklandia";
 
 export type ProjectSlug =
   | "cejusc-empresarial"
   | "meridian"
   | "paes-servicos"
-  | "lidimoda";
+  | "lidimoda"
+  | "marcus-costa-advocacia"
+  | "sistema-para-oficial-de-justica"
+  | "milklandia-conceito";
 
 export interface ProjectSlide {
   src: string;
@@ -54,6 +64,8 @@ export const STUDIO_LINKS = {
   paesEmbed: "https://igrdds87-png.github.io/paes-servicos/",
   paesExternal: "https://igrdds87-png.github.io/paes-servicos/#metodo",
   lidimoda: "https://lidimoda.vercel.app/",
+  marcus: "https://igrdds87-png.github.io/marcus-costa-advocacia/",
+  milklandia: "https://igrdds87-png.github.io/milklandia-macapa-shopping/",
 };
 
 export const projects: StudioProject[] = [
@@ -273,6 +285,181 @@ export const projects: StudioProject[] = [
       },
     ],
     originalUrl: STUDIO_LINKS.lidimoda,
+  },
+  {
+    id: "marcus",
+    slug: "marcus-costa-advocacia",
+    number: "05",
+    title: "Marcus Costa Advocacia",
+    short: "Marcus Costa",
+    subtitle:
+      "Site de advocacia criminal com contato direto pelo WhatsApp, 24 horas.",
+    category: "SITE COMERCIAL JURÍDICO",
+    shortDescription:
+      "Site de um escritório de advocacia criminal que apresenta a equipe, a trajetória e o plantão 24h, e leva o cliente urgente direto ao advogado certo.",
+    fullDescription:
+      "Em advocacia criminal, quem procura ajuda muitas vezes está numa urgência. O site reúne credenciais, equipe, áreas de atuação, obra publicada e imprensa em uma única página, e coloca o contato com cada advogado a um toque de distância, a qualquer hora.",
+    description:
+      "Em advocacia criminal, quem procura ajuda muitas vezes está numa urgência. O site reúne credenciais, equipe, áreas de atuação, obra publicada e imprensa em uma única página, e coloca o contato com cada advogado a um toque de distância, a qualquer hora.",
+    origin:
+      "Escritório que precisava transmitir autoridade e ser encontrado rápido em situações de urgência.",
+    solution:
+      "Página única com credenciais, equipe e plantão 24h, com WhatsApp direto para cada advogado.",
+    scope: "Design & Desenvolvimento",
+    type: "Site comercial",
+    technologies: "HTML, CSS, JavaScript",
+    accessLabel: "Visitar site",
+    domainLabel: "marcus-costa-advocacia",
+    slides: [
+      {
+        src: "/images/real/marcus-home.png",
+        caption:
+          "Abertura do site com a identidade do escritório e o plantão 24h em destaque.",
+      },
+      {
+        src: "/images/real/marcus-obra.png",
+        caption:
+          "Seção da obra publicada, com apresentação interativa do livro.",
+      },
+    ],
+    editorialParagraphs: [
+      "Um escritório de defesa criminal vive de confiança e de velocidade. A página precisava mostrar trajetória, equipe e presença na imprensa, sem parecer pesada, e deixar claro que há plantão a qualquer hora.",
+      "Organizei tudo numa página única com seções numeradas e botões de WhatsApp separados por advogado, cada um com a mensagem inicial já preenchida, para o contato começar sem atrito.",
+    ],
+    highlights: [
+      {
+        title: "Plantão 24h em um toque",
+        description:
+          "Botões de WhatsApp por advogado, com mensagem pronta para urgências.",
+      },
+      {
+        title: "Autoridade em uma página",
+        description:
+          "Trajetória, equipe, áreas de atuação, obra publicada e imprensa organizadas por seções.",
+      },
+      {
+        title: "Livro em destaque",
+        description:
+          "Seção dedicada à obra do advogado, com links de compra impresso e e-book.",
+      },
+    ],
+    originalUrl: STUDIO_LINKS.marcus,
+  },
+  {
+    id: "certidoes",
+    slug: "sistema-para-oficial-de-justica",
+    number: "06",
+    title: "Sistema para Oficial de Justiça",
+    short: "Oficial de Justiça",
+    subtitle: "Do registro da diligência à certidão pronta para o PJe.",
+    category: "SISTEMA PROFISSIONAL",
+    shortDescription:
+      "Ferramenta de uso restrito que transforma o registro de uma diligência em uma certidão formatada, pronta para copiar ao PJe.",
+    fullDescription:
+      "Depois de cada diligência, o oficial de justiça precisa redigir uma certidão. O sistema reúne o tipo de ato, o resultado e os dados do mandado em um formulário e gera o documento formatado, pronto para copiar para o PJe, exportar ou enviar por e-mail.",
+    description:
+      "Depois de cada diligência, o oficial de justiça precisa redigir uma certidão. O sistema reúne o tipo de ato, o resultado e os dados do mandado em um formulário e gera o documento formatado, pronto para copiar para o PJe, exportar ou enviar por e-mail.",
+    origin:
+      "Profissional do Judiciário que repetia a redação de certidões parecidas a cada mandado cumprido.",
+    solution:
+      "Formulário guiado que gera a certidão formatada, com exportação em PDF e Word e cópia direta para o PJe.",
+    scope: "Design & Desenvolvimento",
+    type: "Sistema interno",
+    technologies: "HTML, CSS, JavaScript",
+    accessLabel: "Uso restrito",
+    domainLabel: "sistema-restrito",
+    slides: [
+      {
+        src: "/images/real/mandados-form.png",
+        caption:
+          "Formulário de diligência: tipo de ato, resultado, mandado, destinatário, data e hora.",
+      },
+      {
+        src: "/images/real/mandados-certidao.png",
+        caption:
+          "Certidão gerada com opções de PDF, Word, e-mail e cópia para o PJe.",
+      },
+    ],
+    editorialParagraphs: [
+      "Cada mandado cumprido termina em uma certidão, e boa parte do texto se repete de um caso para o outro. O tempo gasto redigindo à mão é tempo tirado do trabalho de campo.",
+      "O sistema organiza a diligência em um formulário simples e monta a certidão automaticamente. O acesso é protegido por PIN e o rascunho fica salvo só no próprio aparelho, que pode ser apagado quando o profissional quiser.",
+    ],
+    highlights: [
+      {
+        title: "Da diligência à certidão",
+        description:
+          "Registra o ato e o resultado e gera o documento formatado em segundos.",
+      },
+      {
+        title: "Pronto para o PJe",
+        description:
+          "Copia direto para o sistema, ou exporta em PDF e Word, ou envia por e-mail.",
+      },
+      {
+        title: "Acesso restrito",
+        description:
+          "Protegido por PIN, com rascunho local que o próprio usuário pode limpar.",
+      },
+    ],
+    originalUrl: null,
+  },
+  {
+    id: "milklandia",
+    slug: "milklandia-conceito",
+    number: "07",
+    title: "Milklandia, conceito 3D",
+    short: "Milklandia",
+    subtitle:
+      "Conceito visual de um quiosque de chocolates, com rolagem e 3D.",
+    category: "CONCEITO VISUAL",
+    shortDescription:
+      "Estudo visual de um quiosque de chocolates no Macapá Shopping, com abertura animada, vitrine arrastável e comparador entre render 3D e foto real.",
+    fullDescription:
+      "Um exercício de apresentação: como contar a história de um quiosque ainda em projeto de um jeito que dê vontade de visitar. A página usa rolagem animada, uma vitrine que se explora arrastando e um comparador entre o render 3D e a foto do espaço real.",
+    description:
+      "Um exercício de apresentação: como contar a história de um quiosque ainda em projeto de um jeito que dê vontade de visitar. A página usa rolagem animada, uma vitrine que se explora arrastando e um comparador entre o render 3D e a foto do espaço real.",
+    origin:
+      "Ideia de apresentar o quiosque antes da inauguração, mostrando como ele ficaria no espaço real.",
+    solution:
+      "Página de rolagem com 3D, vitrine interativa e comparador entre render e foto do local.",
+    scope: "Design & Desenvolvimento",
+    type: "Conceito visual",
+    technologies: "HTML, CSS, JavaScript, 3D",
+    accessLabel: "Ver conceito",
+    domainLabel: "milklandia-conceito",
+    slides: [
+      {
+        src: "/images/real/milklandia-hero.png",
+        caption: "Abertura da página, com a rolagem que desmonta o produto.",
+      },
+      {
+        src: "/images/real/milklandia-comparador.png",
+        caption:
+          "Comparador entre o render 3D e a foto real do espaço no shopping.",
+      },
+    ],
+    editorialParagraphs: [
+      "Este é um conceito visual, criado para mostrar o que uma página de apresentação pode fazer por um negócio que ainda não abriu. Não é um site de vendas e não representa a marca oficialmente.",
+      "A ideia foi unir movimento e realidade: uma abertura animada, uma vitrine que se explora arrastando e um comparador que coloca o render 3D ao lado da foto do local.",
+    ],
+    highlights: [
+      {
+        title: "Rolagem que conta a história",
+        description:
+          "O produto se desmonta e se revela conforme a página é percorrida.",
+      },
+      {
+        title: "Vitrine interativa",
+        description:
+          "Os produtos podem ser explorados arrastando ou clicando.",
+      },
+      {
+        title: "Render x espaço real",
+        description:
+          "Um comparador mostra como o quiosque ficaria no local de verdade.",
+      },
+    ],
+    originalUrl: STUDIO_LINKS.milklandia,
   },
 ];
 

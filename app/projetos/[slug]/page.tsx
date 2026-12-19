@@ -32,6 +32,9 @@ export async function generateMetadata({
   return {
     title: `${project.title} — ${project.subtitle}`,
     description: project.description,
+    ...(project.id === "certidoes"
+      ? { robots: { index: false, follow: false } }
+      : {}),
     openGraph: {
       title: `${project.title} | IGOR DIAS DIGITAL`,
       description: project.description,
