@@ -391,7 +391,7 @@ export function ProjectExplorer() {
                             [activeSlide.src]: true,
                           }))
                         }
-                        className="w-full h-auto max-h-[540px] object-cover object-top block"
+                        className="w-full h-auto block"
                       />
                     )}
                   </div>

@@ -66,7 +66,7 @@ export function ProjectGenericCase({ project }: ProjectGenericCaseProps) {
                           [slide.src]: true,
                         }))
                       }
-                      className="w-full h-auto max-h-[580px] object-cover object-top block"
+                      className="w-full h-auto block"
                     />
                   )}
                 </div>
