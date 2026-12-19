@@ -74,7 +74,7 @@ export function ProjectDetailView({
                 style={{ color: "#F4F2ED" }}
                 className="inline-flex items-center gap-2 rounded-full bg-[#17191C] !text-[#F4F2ED] px-5 py-2.5 text-sm font-medium hover:bg-[#A58D68] transition-colors"
               >
-                <span>Explorar projeto original</span>
+                <span>{project.accessLabel}</span>
                 <ArrowUpRight className="h-4 w-4 shrink-0" />
               </a>
             )}

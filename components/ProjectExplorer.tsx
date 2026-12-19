@@ -203,27 +203,33 @@ export function ProjectExplorer() {
         {/* Clean Borderless Clickable Logo Wall (Ramotion style) */}
         <Reveal>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-2 sm:gap-y-4">
-            {projects.map((project) => (
-              <button
-                key={project.id}
-                type="button"
-                onClick={() => openProject(project)}
-                aria-label={`Explorar projeto ${project.title}`}
-                className="group relative flex flex-col items-center justify-center px-3 py-8 sm:px-6 sm:py-12 bg-transparent transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0047FF]"
-              >
-                <div className="opacity-85 group-hover:opacity-100 group-hover:scale-[1.04] transition-all duration-300">
-                  <ProjectLogoMark id={project.id} />
-                </div>
-
-                <span
-                  aria-hidden="true"
-                  className="mt-3.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#0047FF] opacity-65 sm:opacity-0 sm:translate-y-1 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-200"
+            {projects.map((project, idx) => {
+              const isOddLast =
+                projects.length % 2 === 1 && idx === projects.length - 1;
+              return (
+                <button
+                  key={project.id}
+                  type="button"
+                  onClick={() => openProject(project)}
+                  aria-label={`Explorar projeto ${project.title}`}
+                  className={`group relative flex flex-col items-center justify-center px-3 py-8 sm:px-6 sm:py-12 bg-transparent transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0047FF] ${
+                    isOddLast ? "col-span-2 lg:col-span-1" : ""
+                  }`}
                 >
-                  <span>Ver detalhes</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </span>
-              </button>
-            ))}
+                  <div className="opacity-85 group-hover:opacity-100 group-hover:scale-[1.04] transition-all duration-300">
+                    <ProjectLogoMark id={project.id} />
+                  </div>
+
+                  <span
+                    aria-hidden="true"
+                    className="mt-3.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#0047FF] opacity-65 sm:opacity-0 sm:translate-y-1 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-200"
+                  >
+                    <span>Ver detalhes</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </Reveal>
       </div>
