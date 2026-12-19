@@ -229,7 +229,7 @@ export function ProjectExplorer() {
       </div>
 
       {/* Editorial Case Study Modal (Dennis Snellenberg + Ramotion inspired) */}
-      {selectedProject && activeSlide && (
+      {selectedProject && (
         <div
           role="dialog"
           aria-modal="true"
@@ -343,97 +343,99 @@ export function ProjectExplorer() {
               </dl>
             </div>
 
-            {/* 3. High-Contrast Dark Visual Stage */}
-            <div className="bg-[#161615] rounded-2xl p-2.5 sm:p-5 md:p-10 mx-3 sm:mx-6 md:mx-12">
-              {/* Minimalist Browser Window Frame */}
-              <div className="overflow-hidden rounded-xl border border-white/10 bg-[#1F1F1E] shadow-2xl">
-                <div className="flex items-center justify-between gap-4 px-4 py-2.5 bg-[#1B1B1A] border-b border-white/10">
-                  <div className="flex items-center gap-1.5" aria-hidden="true">
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+            {/* 3. High-Contrast Dark Visual Stage (only when slides exist) */}
+            {activeSlide && (
+              <div className="bg-[#161615] rounded-2xl p-2.5 sm:p-5 md:p-10 mx-3 sm:mx-6 md:mx-12">
+                {/* Minimalist Browser Window Frame */}
+                <div className="overflow-hidden rounded-xl border border-white/10 bg-[#1F1F1E] shadow-2xl">
+                  <div className="flex items-center justify-between gap-4 px-4 py-2.5 bg-[#1B1B1A] border-b border-white/10">
+                    <div className="flex items-center gap-1.5" aria-hidden="true">
+                      <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                    </div>
+                    <span className="font-mono text-[11px] text-white/50 truncate">
+                      {selectedProject.domainLabel}
+                    </span>
+                    <span className="w-9" aria-hidden="true" />
                   </div>
-                  <span className="font-mono text-[11px] text-white/50 truncate">
-                    {selectedProject.domainLabel}
-                  </span>
-                  <span className="w-9" aria-hidden="true" />
+
+                  <div className="bg-[#111110]">
+                    {failedSlides[activeSlide.src] ? (
+                      <div className="aspect-[16/9] w-full flex flex-col items-center justify-center px-6 text-center gap-2 bg-[#161615]">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
+                          {selectedProject.category}
+                        </span>
+                        <span className="font-display text-2xl sm:text-3xl font-semibold text-white/90">
+                          {selectedProject.title}
+                        </span>
+                        <span className="font-mono text-[11px] text-white/40">
+                          Prévia visual indisponível
+                        </span>
+                      </div>
+                    ) : (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        key={activeSlide.src}
+                        src={activeSlide.src}
+                        alt={`${selectedProject.title} — ${activeSlide.caption}`}
+                        onError={() =>
+                          setFailedSlides((prev) => ({
+                            ...prev,
+                            [activeSlide.src]: true,
+                          }))
+                        }
+                        className="w-full h-auto max-h-[540px] object-cover object-top block"
+                      />
+                    )}
+                  </div>
                 </div>
 
-                <div className="bg-[#111110]">
-                  {failedSlides[activeSlide.src] ? (
-                    <div className="aspect-[16/9] w-full flex flex-col items-center justify-center px-6 text-center gap-2 bg-[#161615]">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
-                        {selectedProject.category}
+                {/* Clean Caption + High-Contrast Carousel Controls */}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+                  <p className="text-xs text-white/60 leading-relaxed max-w-2xl">
+                    {activeSlide.caption}
+                  </p>
+
+                  {selectedProject.slides.length > 1 && (
+                    <div className="flex items-center gap-2.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSlideIndex(
+                            (prev) =>
+                              (prev - 1 + selectedProject.slides.length) %
+                              selectedProject.slides.length
+                          )
+                        }
+                        aria-label="Tela anterior"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10 transition-colors cursor-pointer"
+                      >
+                        <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                      </button>
+
+                      <span className="font-mono text-xs text-white/75 min-w-[46px] text-center">
+                        {String(slideIndex + 1).padStart(2, "0")} /{" "}
+                        {String(selectedProject.slides.length).padStart(2, "0")}
                       </span>
-                      <span className="font-display text-2xl sm:text-3xl font-semibold text-white/90">
-                        {selectedProject.title}
-                      </span>
-                      <span className="font-mono text-[11px] text-white/40">
-                        Prévia visual em preparação
-                      </span>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSlideIndex(
+                            (prev) => (prev + 1) % selectedProject.slides.length
+                          )
+                        }
+                        aria-label="Próxima tela"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10 transition-colors cursor-pointer"
+                      >
+                        <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
                     </div>
-                  ) : (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img
-                      key={activeSlide.src}
-                      src={activeSlide.src}
-                      alt={`${selectedProject.title} — ${activeSlide.caption}`}
-                      onError={() =>
-                        setFailedSlides((prev) => ({
-                          ...prev,
-                          [activeSlide.src]: true,
-                        }))
-                      }
-                      className="w-full h-auto max-h-[540px] object-cover object-top block"
-                    />
                   )}
                 </div>
               </div>
-
-              {/* Clean Caption + High-Contrast Carousel Controls */}
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-                <p className="text-xs text-white/60 leading-relaxed max-w-2xl">
-                  {activeSlide.caption}
-                </p>
-
-                {selectedProject.slides.length > 1 && (
-                  <div className="flex items-center gap-2.5 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setSlideIndex(
-                          (prev) =>
-                            (prev - 1 + selectedProject.slides.length) %
-                            selectedProject.slides.length
-                        )
-                      }
-                      aria-label="Tela anterior"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10 transition-colors cursor-pointer"
-                    >
-                      <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                    </button>
-
-                    <span className="font-mono text-xs text-white/75 min-w-[46px] text-center">
-                      {String(slideIndex + 1).padStart(2, "0")} /{" "}
-                      {String(selectedProject.slides.length).padStart(2, "0")}
-                    </span>
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setSlideIndex(
-                          (prev) => (prev + 1) % selectedProject.slides.length
-                        )
-                      }
-                      aria-label="Próxima tela"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10 transition-colors cursor-pointer"
-                    >
-                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
+            )}
 
             {/* 4. 2-Column Editorial Case Body + 3 Concrete Highlights */}
             <div className="px-5 sm:px-8 md:px-12 py-8 sm:py-10">

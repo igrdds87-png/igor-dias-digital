@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { StudioProject } from "@/data/projects";
-import { STUDIO_ASSETS } from "@/data/projects";
+import { projects, STUDIO_ASSETS } from "@/data/projects";
 import { CejuscCaseStudy } from "@/components/CejuscCaseStudy";
 import { MeridianDemo } from "@/components/MeridianDemo";
 import { PaesDemo } from "@/components/PaesDemo";
 import { LidimodaDemo } from "@/components/LidimodaDemo";
+import { ProjectGenericCase } from "@/components/ProjectGenericCase";
 
 interface ProjectDetailViewProps {
   project: StudioProject;
@@ -22,7 +23,7 @@ export function ProjectDetailView({
 }: ProjectDetailViewProps) {
   return (
     <main id="conteudo-principal" className="bg-[#F4F2ED] text-[#17191C]">
-      <section className="section-shell py-14 sm:py-20">
+      <section className="section-shell pt-28 pb-14 sm:pt-32 sm:pb-20">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#DDDAD1] mono text-[#858580]">
           <Link
             href="/#projetos"
@@ -32,7 +33,8 @@ export function ProjectDetailView({
             <span>Voltar aos projetos</span>
           </Link>
           <span>
-            {project.number} / 04 · {project.category}
+            {project.number} / {String(projects.length).padStart(2, "0")} ·{" "}
+            {project.category}
           </span>
         </div>
 
@@ -69,10 +71,11 @@ export function ProjectDetailView({
                 href={project.originalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary"
+                style={{ color: "#F4F2ED" }}
+                className="inline-flex items-center gap-2 rounded-full bg-[#17191C] !text-[#F4F2ED] px-5 py-2.5 text-sm font-medium hover:bg-[#A58D68] transition-colors"
               >
                 <span>Explorar projeto original</span>
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4 shrink-0" />
               </a>
             )}
           </div>
@@ -83,15 +86,27 @@ export function ProjectDetailView({
           {project.id === "meridian" && <MeridianDemo />}
           {project.id === "paes" && <PaesDemo />}
           {project.id === "lidimoda" && <LidimodaDemo />}
+          {(project.id === "marcus" ||
+            project.id === "certidoes" ||
+            project.id === "milklandia") && (
+            <ProjectGenericCase project={project} />
+          )}
         </div>
 
         <div className="pt-10 border-t border-[#DDDAD1] flex flex-wrap items-center justify-between gap-4">
-          <Link href={`/projetos/${previous.slug}`} className="btn-outline">
+          <Link
+            href={`/projetos/${previous.slug}`}
+            className="inline-flex items-center gap-2 rounded-full border border-[#DDDAD1] px-5 py-2.5 text-sm font-medium text-[#17191C] hover:border-[#17191C] transition-colors"
+          >
             <span>← {previous.number} · {previous.title}</span>
           </Link>
-          <Link href={`/projetos/${next.slug}`} className="btn-primary">
+          <Link
+            href={`/projetos/${next.slug}`}
+            style={{ color: "#F4F2ED" }}
+            className="inline-flex items-center gap-2 rounded-full bg-[#17191C] !text-[#F4F2ED] px-5 py-2.5 text-sm font-medium hover:bg-[#A58D68] transition-colors"
+          >
             <span>{next.number} · {next.title}</span>
-            <ArrowUpRight className="h-4 w-4" />
+            <ArrowUpRight className="h-4 w-4 shrink-0" />
           </Link>
         </div>
       </section>

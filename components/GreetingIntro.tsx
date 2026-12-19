@@ -20,11 +20,11 @@ export function GreetingIntro() {
     const alreadySeen = window.sessionStorage.getItem(STORAGE_KEY) === "1";
 
     if (reducedMotion || alreadySeen) {
-      setPhase("done");
-      return;
+      const raf = window.requestAnimationFrame(() => setPhase("done"));
+      return () => window.cancelAnimationFrame(raf);
     }
 
-    setPhase("playing");
+    const startRaf = window.requestAnimationFrame(() => setPhase("playing"));
 
     const timers: number[] = [];
     const stepDurations = [420, 170, 170, 170, 360];
@@ -55,6 +55,7 @@ export function GreetingIntro() {
     );
 
     return () => {
+      window.cancelAnimationFrame(startRaf);
       timers.forEach((t) => window.clearTimeout(t));
     };
   }, []);

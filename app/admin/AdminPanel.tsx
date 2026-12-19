@@ -110,7 +110,9 @@ export function AdminPanel() {
   }, []);
 
   useEffect(() => {
-    setTodayISO(getTodayISO());
+    const raf = window.requestAnimationFrame(() => {
+      setTodayISO(getTodayISO());
+    });
     (async () => {
       try {
         const res = await fetch("/api/admin/auth", { cache: "no-store" });
@@ -123,6 +125,7 @@ export function AdminPanel() {
         setChecking(false);
       }
     })();
+    return () => window.cancelAnimationFrame(raf);
   }, [loadClientes]);
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -377,7 +380,7 @@ export function AdminPanel() {
                   required
                   value={form.nome}
                   onChange={(e) => setForm({ ...form, nome: e.target.value })}
-                  placeholder="Ex.: Rafael Reis"
+                  placeholder="Ex.: Maria Silva"
                   className="w-full bg-transparent border-b border-[#141413]/25 py-2 text-sm text-[#141413] focus:border-[#0047FF] focus:outline-none"
                 />
               </label>

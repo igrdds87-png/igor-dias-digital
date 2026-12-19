@@ -368,18 +368,7 @@ export const projects: StudioProject[] = [
     technologies: "HTML, CSS, JavaScript",
     accessLabel: "Uso restrito",
     domainLabel: "sistema-restrito",
-    slides: [
-      {
-        src: "/images/real/mandados-form.png",
-        caption:
-          "Formulário de diligência: tipo de ato, resultado, mandado, destinatário, data e hora.",
-      },
-      {
-        src: "/images/real/mandados-certidao.png",
-        caption:
-          "Certidão gerada com opções de PDF, Word, e-mail e cópia para o PJe.",
-      },
-    ],
+    slides: [],
     editorialParagraphs: [
       "Cada mandado cumprido termina em uma certidão, e boa parte do texto se repete de um caso para o outro. O tempo gasto redigindo à mão é tempo tirado do trabalho de campo.",
       "O sistema organiza a diligência em um formulário simples e monta a certidão automaticamente. O acesso é protegido por PIN e o rascunho fica salvo só no próprio aparelho, que pode ser apagado quando o profissional quiser.",
