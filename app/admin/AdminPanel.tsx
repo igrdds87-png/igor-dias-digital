@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Check, Plus } from "lucide-react";
+import { RevisoesPanel } from "@/app/admin/RevisoesPanel";
 
 interface Cliente {
   id: string;
@@ -85,6 +86,8 @@ export function AdminPanel() {
   const [saving, setSaving] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [todayISO, setTodayISO] = useState("");
+
+  const handleUnauthorized = useCallback(() => setAuthenticated(false), []);
 
   const loadClientes = useCallback(async () => {
     setLoadingList(true);
@@ -542,6 +545,12 @@ export function AdminPanel() {
             })}
           </ul>
         )}
+
+        <RevisoesPanel
+          clientes={clientes}
+          todayISO={todayISO}
+          onUnauthorized={handleUnauthorized}
+        />
       </div>
     </main>
   );
